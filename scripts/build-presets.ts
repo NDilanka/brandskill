@@ -171,14 +171,14 @@ BrandSkill extracts live computed design systems from any public domain—includ
 No \`npm install\` needed—stream directly from the deployed edge script:
 
 \`\`\`bash
-curl -fsSL https://brandskill.vercel.app/cli.mjs | node - stripe.com
-curl -fsSL https://brandskill.vercel.app/cli.mjs | node - linear.app --mode dark --out .claude/skills
+curl -fsSL https://brandskill.vercel.app/cli.js | node - stripe.com
+curl -fsSL https://brandskill.vercel.app/cli.js | node - linear.app --mode dark --out .claude/skills
 \`\`\`
 
 Or run locally from this repo:
 
 \`\`\`bash
-node bin/brandskill.mjs anthropic.com --out .claude/skills
+node bin/brandskill.cjs anthropic.com --out .claude/skills
 \`\`\`
 
 ## Live 7-Domain Extraction Audit (Dec 10, 2026)

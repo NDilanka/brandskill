@@ -4,15 +4,16 @@ export const runtime = "nodejs";
 export const maxDuration = 15;
 
 const ALLOWED_HOSTS = new Set(["media.brand.dev", "fonts.gstatic.com"]);
+const ALLOWED_FONT_EXT = /\.(woff2|woff|ttf|otf)$/i;
 const MAX_FONT_BYTES = 5 * 1024 * 1024;
 
-function inferContentType(pathname: string, upstreamType: string | null): string {
+function inferContentType(pathname: string): string | null {
   const lower = pathname.toLowerCase();
   if (lower.endsWith(".woff2")) return "font/woff2";
   if (lower.endsWith(".woff")) return "font/woff";
   if (lower.endsWith(".ttf")) return "font/ttf";
   if (lower.endsWith(".otf")) return "font/otf";
-  return upstreamType || "application/octet-stream";
+  return null;
 }
 
 export async function GET(req: NextRequest) {
@@ -34,9 +35,14 @@ export async function GET(req: NextRequest) {
   if (target.hostname === "media.brand.dev" && !target.pathname.startsWith("/fonts/")) {
     return NextResponse.json({ error: "Only /fonts/ assets may be proxied." }, { status: 403 });
   }
+  const contentType = inferContentType(target.pathname);
+  if (!ALLOWED_FONT_EXT.test(target.pathname) || !contentType) {
+    return NextResponse.json({ error: "Only font binaries (.woff2, .woff, .ttf, .otf) are allowed." }, { status: 403 });
+  }
 
   try {
     const upstream = await fetch(target.toString(), {
+      redirect: "error",
       signal: AbortSignal.timeout(10_000),
       headers: { Accept: "font/woff2,font/woff,font/ttf,*/*" },
     });
@@ -51,7 +57,7 @@ export async function GET(req: NextRequest) {
     return new NextResponse(buf, {
       status: 200,
       headers: {
-        "Content-Type": inferContentType(target.pathname, upstream.headers.get("content-type")),
+        "Content-Type": contentType,
         "Access-Control-Allow-Origin": "*",
         "Cache-Control": "public, max-age=31536000, s-maxage=31536000, immutable",
         "X-Content-Type-Options": "nosniff",

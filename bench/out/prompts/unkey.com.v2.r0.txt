@@ -1,0 +1,175 @@
+Build a pricing page for Unkey (unkey.com).
+
+Write one complete, self-contained HTML file: inline <style>, no JavaScript frameworks, no Tailwind CDN. The page needs a top navigation bar, a hero headline with a short intro, three pricing tiers with feature lists and a button each, a short FAQ, and a footer. Use placeholder prices. Output only the HTML document, starting with <!doctype html>, with no commentary before or after it.
+
+Match Unkey's real visual brand as closely as you can: its colours, fonts, shapes and overall feel.
+
+Use this brand skill:
+
+<skill>
+---
+name: unkey-com-design-system
+description: Build UI that looks like Unkey (unkey.com). Use for any page, component or mockup in the Unkey brand. Ships paste-ready CSS with working brand fonts, colour roles, component recipes and a finish checklist, measured live via Context.dev.
+---
+
+# Unkey brand skill (`unkey.com` · dark mode)
+
+Work in this order: paste section 1 into the page, build with the roles in sections 2 and 3, then run the checklist in section 5 before you finish.
+
+## 1. Paste this first
+Put this CSS at the top of the page's stylesheet. The font URLs are CORS-enabled, so the real brand fonts load on any site. Use the `.btn-primary`, `.btn-secondary` and `.card` classes instead of inventing new component styles.
+
+```css
+@font-face {
+  font-family: "articulat-cf";
+  src: url("https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2Fa1509b249da65255fcb917aedbdd0f38058dfe1650da1e92bccaeee87445ccf4.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "articulat-cf";
+  src: url("https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2Fc88f730ee4741904fad07e561488ad72d5357b3ec645e637c853a736e0934116.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "articulat-cf";
+  src: url("https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F6244ad41bf8cc5c0af3f17a504fcda81944d988ddaf75df52e6ead127fc9812f.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "articulat-cf";
+  src: url("https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2Fbe0923da0dea1b390f55424e1ea71846c93a02801af965e1aa0eec8263e463bb.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8lqxjPVmUsaaDhw.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8FqtjPVmUsaaDhw.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8L6tjPVmUsaaDhw.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F9343de2ca5d9549f792e7962375af8efb0f320c7643bfd36c884b5a30e5c396f.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F9343de2ca5d9549f792e7962375af8efb0f320c7643bfd36c884b5a30e5c396f.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("https://fonts.gstatic.com/s/inter/v21/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuOKfMZhrib2Bg-4.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("https://fonts.gstatic.com/s/inter/v21/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuFuYMZhrib2Bg-4.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2Ffccca918fea40089dacadc7045861314d1a6bc91f1f323cc1eeb22ebcdb321b5.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --brand-canvas: #040406;
+  --brand-surface: #040406;
+  --brand-ink: #ffffff;
+  --brand-accent: #def135;
+  --brand-accent-text: #def135;
+  --brand-border: #374151;
+  --brand-cta-bg: #ffffff;
+  --brand-cta-ink: #040406;
+  --font-display: "articulat-cf", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --radius-button: 0px;
+  --radius-card: 8px;
+  --space-xs: 8px; --space-sm: 16px; --space-md: 32px; --space-lg: 80px; --space-xl: 138px;
+}
+html, body { background: var(--brand-canvas); color: var(--brand-ink); }
+body { font-family: var(--font-body); font-size: 16px; font-weight: 400; line-height: 24px; letter-spacing: 0px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; letter-spacing: 0px; }
+h1 { font-size: clamp(32px, 5vw, 64px); line-height: 1.13; }
+a { color: var(--brand-accent-text); }
+.btn-primary { background: var(--brand-cta-bg); color: var(--brand-cta-ink); border: 0; border-radius: var(--radius-button); padding: 14px 20px; box-shadow: none; font: inherit; font-weight: 500; }
+.btn-secondary { background: transparent; color: var(--brand-ink); border: 1px solid var(--brand-border); border-radius: var(--radius-button); padding: 14px 20px; font: inherit; }
+.card { background: var(--brand-surface); border: 1px solid var(--brand-border); border-radius: var(--radius-card); padding: 16px; box-shadow: none; }
+```
+
+## 2. Colour roles
+- **Canvas** `#040406` fills the page. This is a dark brand: do not switch to a light theme.
+- **Surface** `#040406` is for cards and panels, separated by `1px solid #374151` borders.
+- **Ink** `#ffffff` is for all text. For secondary text, lower the opacity of ink; do not introduce a new grey.
+- **Accent** `#def135` is a highlight, not a fill: links, focus rings, small labels. Never use it for section backgrounds, large panels or gradients.
+- **Primary button** `#ffffff` with `#040406` text. Use one primary button per screen; everything else is `.btn-secondary`.
+- **Allowed colours:** `#040406`, `#ffffff`, `#def135`, `#7c7c7c`, `#a7a7a7`. Any other hue is off-brand.
+
+## 3. Type, shape and space
+- **Display:** `articulat-cf`, H1 up to `64px`, weight `400`, tracking `0px`.
+- **Body:** `Inter` at `16px` / `24px`, weight `400`.
+- **Radius:** buttons `0px`, cards `8px`. Do not use other radii.
+- **Spacing scale:** 8px, 16px, 32px, 80px, 138px. Section padding uses the two largest steps.
+- **Elevation:** card shadow `none`. No large blurred shadows.
+
+## 4. Never
+- NEVER switch to a light canvas or generic Tailwind slate-900 (#0f172a); anchor strictly to #040406 (OKLCH L=0.11, C=0.0070).
+- NEVER apply blurry drop shadows (shadow-lg / shadow-xl); md, lg, xl are explicitly none — separate layers with 1px #374151 borders.
+- NEVER use bubbly rounded-full or rounded-2xl AI-slop buttons — primary CTAs use crisp 0px geometry.
+- NEVER flood primary CTA buttons with brand accent (#def135) — primary CTAs use #ffffff with #040406 ink; reserve #def135 strictly for focused highlights.
+- NEVER introduce generic purple/indigo gradients (from-indigo-500 to-purple-600) or glowing orbs — anchor accents to #def135.
+- Never use emoji as icons, stock gradient meshes, or glassmorphism unless the brand already does.
+
+## 5. Check before you finish
+- [ ] The section 1 CSS is in the page, and the H1's computed font-family starts with the display font.
+- [ ] The page background is `#040406` and the text is `#ffffff`.
+- [ ] Every colour in your CSS is in the allowed list in section 2.
+- [ ] Buttons are `0px` and cards are `8px`.
+- [ ] The accent appears only in the roles listed in section 2.
+
+</skill>

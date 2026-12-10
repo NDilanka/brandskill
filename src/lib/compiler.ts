@@ -303,7 +303,7 @@ export function parseColor(input: string | null | undefined, fallback = "#000000
     const parts = mainPart.trim().split(/\s+/).filter(Boolean);
     if (parts.length >= 3) {
       const L = parts[0].endsWith("%") ? parseFloat(parts[0]) / 100 : parseFloat(parts[0]);
-      const C = parseFloat(parts[1]);
+      const C = parts[1].endsWith("%") ? (parseFloat(parts[1]) / 100) * 0.4 : parseFloat(parts[1]);
       const H = (parseFloat(parts[2]) * Math.PI) / 180;
       const [r, g, b] = oklabToSrgb(L, C * Math.cos(H), C * Math.sin(H));
       return [r, g, b, parseAlpha(alphaPart)];
@@ -540,12 +540,21 @@ function roundCssDimension(raw: string | undefined, fallback: string): string {
   });
 }
 
-function parseDimensionObj(raw: string | undefined, fallbackPx = 0): { value: number; unit: "px" | "rem" } {
+function parseDimensionObj(
+  raw: string | undefined,
+  fallbackPx = 0,
+  emBasePx = 16
+): { value: number; unit: "px" | "rem" } {
   if (!raw) return { value: fallbackPx, unit: "px" };
-  const m = String(raw).trim().match(/^(-?\d+(?:\.\d+)?)\s*(px|rem)?/i);
+  const m = String(raw).trim().match(/^(-?\d+(?:\.\d+)?)\s*(px|rem|em)?/i);
   if (!m) return { value: fallbackPx, unit: "px" };
-  const val = Math.round(parseFloat(m[1]) * 100) / 100;
-  const unit = m[2]?.toLowerCase() === "rem" ? "rem" : "px";
+  const rawVal = parseFloat(m[1]);
+  const rawUnit = m[2]?.toLowerCase();
+  if (rawUnit === "em") {
+    return { value: Math.round(rawVal * emBasePx * 100) / 100, unit: "px" };
+  }
+  const val = Math.round(rawVal * 100) / 100;
+  const unit = rawUnit === "rem" ? "rem" : "px";
   return { value: val, unit };
 }
 
@@ -573,27 +582,36 @@ function toDtcgColor(colorStr: string) {
 
 function parseDtcgShadow(raw: string | undefined) {
   if (!raw || raw.trim().toLowerCase() === "none") return null;
-  // Parse first shadow layer cleanly: [inset] color ox oy [blur] [spread] OR ox oy [blur] [spread] color
-  const firstLayer = raw.split(/,(?![^(]*\))/)[0]?.trim();
-  if (!firstLayer || firstLayer.toLowerCase() === "none") return null;
-  const inset = /\binset\b/i.test(firstLayer);
-  const withoutInset = firstLayer.replace(/\binset\b/gi, "").trim();
-  const colorMatch = withoutInset.match(/(rgba?\([^)]+\)|oklch\([^)]+\)|oklab\([^)]+\)|color\([^)]+\)|#[0-9a-f]{3,8})/i);
-  const colorStr = colorMatch ? colorMatch[1] : "rgba(0,0,0,0.2)";
-  const nums = withoutInset
-    .replace(colorStr, "")
-    .trim()
-    .split(/\s+/)
-    .filter((t) => /^-?\d/.test(t));
-  if (nums.length < 2) return null;
-  return {
-    color: toDtcgColor(colorStr),
-    offsetX: parseDimensionObj(nums[0], 0),
-    offsetY: parseDimensionObj(nums[1], 0),
-    blur: parseDimensionObj(nums[2] || "0px", 0),
-    spread: parseDimensionObj(nums[3] || "0px", 0),
-    ...(inset ? { inset: true } : {}),
-  };
+  const layers = raw
+    .split(/,(?![^(]*\))/)
+    .map((s) => s.trim())
+    .filter((s) => s && s.toLowerCase() !== "none");
+  const parsed = layers
+    .map((layer) => {
+      const inset = /\binset\b/i.test(layer);
+      const withoutInset = layer.replace(/\binset\b/gi, "").trim();
+      const colorMatch = withoutInset.match(
+        /(rgba?\([^)]+\)|oklch\([^)]+\)|oklab\([^)]+\)|color\([^)]+\)|#[0-9a-f]{3,8})/i
+      );
+      const colorStr = colorMatch ? colorMatch[1] : "rgba(0,0,0,0.2)";
+      const nums = withoutInset
+        .replace(colorStr, "")
+        .trim()
+        .split(/\s+/)
+        .filter((t) => /^-?\d/.test(t));
+      if (nums.length < 2) return null;
+      return {
+        color: toDtcgColor(colorStr),
+        offsetX: parseDimensionObj(nums[0], 0),
+        offsetY: parseDimensionObj(nums[1], 0),
+        blur: parseDimensionObj(nums[2] || "0px", 0),
+        spread: parseDimensionObj(nums[3] || "0px", 0),
+        ...(inset ? { inset: true } : {}),
+      };
+    })
+    .filter(Boolean);
+  if (parsed.length === 0) return null;
+  return parsed.length === 1 ? parsed[0] : parsed;
 }
 
 function formatCssFontStack(primary: string, fallbacks: string[]): string {
@@ -719,11 +737,20 @@ function extractSafeFontFaces(fontLinks: Record<string, any> | undefined, active
   return out;
 }
 
+// media.brand.dev serves fonts without CORS headers, so cross-origin @font-face rules
+// must point at the public font proxy instead of the raw URL.
+const PUBLIC_ORIGIN = (process.env.BRANDSKILL_PUBLIC_ORIGIN || "https://brandskill.vercel.app").replace(/\/$/, "");
+const BROWSER_DEFAULT_FONTS = /^(times new roman|times|serif|arial|helvetica)$/i;
+
+function publicFontUrl(f: FontFaceSpec): string {
+  return f.proxy_url.startsWith("/") ? `${PUBLIC_ORIGIN}${f.proxy_url}` : f.url;
+}
+
 function renderFontFaceCss(faces: FontFaceSpec[]): string {
   return faces
     .map(
       (f) =>
-        `@font-face {\n  font-family: "${f.family}";\n  src: url("${f.url}") format("${f.format}");\n  font-weight: ${f.weight};\n  font-style: ${f.style};\n  font-display: swap;\n}`
+        `@font-face {\n  font-family: "${f.family}";\n  src: url("${publicFontUrl(f)}") format("${f.format}");\n  font-weight: ${f.weight};\n  font-style: ${f.style};\n  font-display: swap;\n}`
     )
     .join("\n\n");
 }
@@ -1034,7 +1061,11 @@ export function compileBrandSkill(
         fontSize: fs,
         fontWeight: Math.round(Number(pick(node, "fontWeight", "font_weight") ?? fallbackWeight)),
         lineHeight: lhRatio,
-        letterSpacing: parseDimensionObj(pick<string>(node, "letterSpacing", "letter_spacing"), 0),
+        letterSpacing: parseDimensionObj(
+          pick<string>(node, "letterSpacing", "letter_spacing"),
+          0,
+          fs.unit === "rem" ? fs.value * 16 : fs.value
+        ),
       },
     };
   };
@@ -1060,18 +1091,24 @@ export function compileBrandSkill(
             {
               $type: "color",
               $value: toDtcgColor(c.hex!),
-              $extensions: { oklch: formatOklch(c.hex!), name: c.name || null, source: c.source || null },
+              $extensions: {
+                "dev.context.brandskill": {
+                  oklch: formatOklch(c.hex!),
+                  name: c.name || null,
+                  source: c.source || null,
+                },
+              },
             },
           ])
       ),
       semantic: {
-        canvas: { $type: "color", $value: toDtcgColor(bgHex), $extensions: { oklch: formatOklch(bgHex) } },
-        surface: { $type: "color", $value: toDtcgColor(surfaceHex), $extensions: { oklch: formatOklch(surfaceHex) } },
-        ink: { $type: "color", $value: toDtcgColor(textHex), $extensions: { oklch: formatOklch(textHex) } },
-        accent: { $type: "color", $value: toDtcgColor(accentHex), $extensions: { oklch: formatOklch(accentHex) } },
+        canvas: { $type: "color", $value: toDtcgColor(bgHex), $extensions: { "dev.context.brandskill": { oklch: formatOklch(bgHex) } } },
+        surface: { $type: "color", $value: toDtcgColor(surfaceHex), $extensions: { "dev.context.brandskill": { oklch: formatOklch(surfaceHex) } } },
+        ink: { $type: "color", $value: toDtcgColor(textHex), $extensions: { "dev.context.brandskill": { oklch: formatOklch(textHex) } } },
+        accent: { $type: "color", $value: toDtcgColor(accentHex), $extensions: { "dev.context.brandskill": { oklch: formatOklch(accentHex) } } },
         border: { $type: "color", $value: toDtcgColor(borderHex) },
-        "cta-bg": { $type: "color", $value: toDtcgColor(btnBg), $extensions: { oklch: formatOklch(btnBg) } },
-        "cta-ink": { $type: "color", $value: toDtcgColor(btnFg), $extensions: { oklch: formatOklch(btnFg) } },
+        "cta-bg": { $type: "color", $value: toDtcgColor(btnBg), $extensions: { "dev.context.brandskill": { oklch: formatOklch(btnBg) } } },
+        "cta-ink": { $type: "color", $value: toDtcgColor(btnFg), $extensions: { "dev.context.brandskill": { oklch: formatOklch(btnFg) } } },
       },
     },
     typography: {
@@ -1203,7 +1240,88 @@ ${wcagTable}
 `;
 
   // 5. SKILL.md (agentskills.io)
+  const fontUnverified = BROWSER_DEFAULT_FONTS.test(displayFont);
+  const h1LineRatio = (() => {
+    const r = parseFloat(h1Spec.line_height) / parseFloat(h1Spec.size);
+    return Number.isFinite(r) && r > 0.8 && r < 2 ? Math.round(r * 100) / 100 : 1.1;
+  })();
+  const allowedColours = Array.from(
+    new Set(
+      [bgHex, surfaceHex, textHex, accentHex, btnBg, btnFg, ...brandColors.map((c) => (c.hex ? normalizeHex(c.hex, "") : ""))]
+        .filter((h) => /^#[0-9a-f]{6,8}$/i.test(h))
+        .map((h) => h.toLowerCase())
+    )
+  ).slice(0, 10);
+  const accentIsCta = btnBg.toLowerCase() === accentHex.toLowerCase();
+  const pasteCss = `${fontFaceCss ? `${fontFaceCss}\n\n` : ""}:root {
+  --brand-canvas: ${bgHex};
+  --brand-surface: ${surfaceHex};
+  --brand-ink: ${textHex};
+  --brand-accent: ${accentHex};
+  --brand-accent-text: ${accentTextSafe};
+  --brand-border: ${borderHex};
+  --brand-cta-bg: ${btnBg};
+  --brand-cta-ink: ${btnFg};
+  --font-display: ${fontUnverified ? 'system-ui, -apple-system, "Segoe UI", sans-serif' : displayStack};
+  --font-body: ${BROWSER_DEFAULT_FONTS.test(bodyFont) ? 'system-ui, -apple-system, "Segoe UI", sans-serif' : bodyStack};
+  --font-mono: ${monoStack};
+  --radius-button: ${btnRadius};
+  --radius-card: ${cardRadius};
+  --space-xs: ${spacing.xs}; --space-sm: ${spacing.sm}; --space-md: ${spacing.md}; --space-lg: ${spacing.lg}; --space-xl: ${spacing.xl};
+}
+html, body { background: var(--brand-canvas); color: var(--brand-ink); }
+body { font-family: var(--font-body); font-size: ${bodySpec.size}; font-weight: ${bodySpec.weight}; line-height: ${bodySpec.line_height}; letter-spacing: ${bodySpec.letter_spacing}; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: ${h1Spec.weight}; letter-spacing: ${h1Spec.letter_spacing}; }
+h1 { font-size: clamp(32px, 5vw, ${h1Spec.size}); line-height: ${h1LineRatio}; }
+a { color: var(--brand-accent-text); }
+.btn-primary { background: var(--brand-cta-bg); color: var(--brand-cta-ink); border: 0; border-radius: var(--radius-button); padding: ${btnPadding}; box-shadow: ${btnShadow}; font: inherit; font-weight: 500; }
+.btn-secondary { background: transparent; color: var(--brand-ink); border: 1px solid var(--brand-border); border-radius: var(--radius-button); padding: ${btnPadding}; font: inherit; }
+.card { background: var(--brand-surface); border: 1px solid var(--brand-border); border-radius: var(--radius-card); padding: ${cardPadding}; box-shadow: ${cardShadow}; }`;
+
   const skillMd = `---
+name: ${slug}-design-system
+description: Build UI that looks like ${title} (${domain}). Use for any page, component or mockup in the ${title} brand. Ships paste-ready CSS with working brand fonts, colour roles, component recipes and a finish checklist, measured live via Context.dev.
+---
+
+# ${title} brand skill (\`${domain}\` · ${returnedMode} mode)
+
+Work in this order: paste section 1 into the page, build with the roles in sections 2 and 3, then run the checklist in section 5 before you finish.
+
+## 1. Paste this first
+Put this CSS at the top of the page's stylesheet. The font URLs are CORS-enabled, so the real brand fonts load on any site. Use the \`.btn-primary\`, \`.btn-secondary\` and \`.card\` classes instead of inventing new component styles.
+
+\`\`\`css
+${pasteCss}
+\`\`\`
+
+## 2. Colour roles
+- **Canvas** \`${bgHex}\` fills the page. This is a ${returnedMode} brand: do not switch to ${returnedMode === "dark" ? "a light" : "a dark"} theme.
+- **Surface** \`${surfaceHex}\` is for cards and panels, separated by \`1px solid ${borderHex}\` borders.
+- **Ink** \`${textHex}\` is for all text. For secondary text, lower the opacity of ink; do not introduce a new grey.
+- **Accent** \`${accentHex}\` is a highlight, not a fill: links, focus rings, small labels${accentIsCta ? ", and the primary button" : ""}. Never use it for section backgrounds, large panels or gradients.
+- **Primary button** \`${btnBg}\` with \`${btnFg}\` text. Use one primary button per screen; everything else is \`.btn-secondary\`.
+- **Allowed colours:** ${allowedColours.map((h) => `\`${h}\``).join(", ")}. Any other hue is off-brand.
+
+## 3. Type, shape and space
+- **Display:** ${fontUnverified ? `not verified (the site reported the browser default \`${displayFont}\`, so extraction failed). Use the neutral stack in section 1 and never use Times or another serif unless the brand clearly does.` : `\`${displayFont}\`, H1 up to \`${h1Spec.size}\`, weight \`${h1Spec.weight}\`, tracking \`${h1Spec.letter_spacing}\`.`}
+- **Body:** \`${bodyFont}\` at \`${bodySpec.size}\` / \`${bodySpec.line_height}\`, weight \`${bodySpec.weight}\`.
+- **Radius:** buttons \`${btnRadius}\`, cards \`${cardRadius}\`. Do not use other radii.
+- **Spacing scale:** ${spacing.xs}, ${spacing.sm}, ${spacing.md}, ${spacing.lg}, ${spacing.xl}. Section padding uses the two largest steps.
+- **Elevation:** card shadow \`${cardShadow}\`. ${shadows.lg && shadows.lg !== "none" ? "" : "No large blurred shadows."}
+
+## 4. Never
+${antiSlop.map((r) => `- ${r}`).join("\n")}
+- Never use emoji as icons, stock gradient meshes, or glassmorphism unless the brand already does.
+
+## 5. Check before you finish
+- [ ] The section 1 CSS is in the page, and the H1's computed font-family starts with the display font.
+- [ ] The page background is \`${bgHex}\` and the text is \`${textHex}\`.
+- [ ] Every colour in your CSS is in the allowed list in section 2.
+- [ ] Buttons are \`${btnRadius}\` and cards are \`${cardRadius}\`.
+- [ ] The accent appears only in the roles listed in section 2.
+`;
+
+  const skillMdV1 = `---
 name: ${slug}-design-system
 description: Build ${title} (${domain}) UI components grounded in live computed tokens, typography, and negative anti-slop guardrails extracted via Context.dev.
 ---
@@ -1232,6 +1350,7 @@ ${antiSlop.map((r) => `- ${r}`).join("\n")}
 - Load \`tokens.css\` (${fontFaces.length > 0 ? `${fontFaces.length} extracted @font-face rule(s)` : "CSS custom properties"}) or \`tailwind-theme.css\` (\`@theme\`) first.
 - Use \`tokens.dtcg.json\` (W3C DTCG 2025.10) for programmatic tooling and \`DESIGN.md\` for full contrast specs.
 `;
+  void skillMdV1;
 
   // Honest size & compression metrics against raw Context.dev JSON payload
   const enc = new TextEncoder();

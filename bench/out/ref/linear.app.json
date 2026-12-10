@@ -1,0 +1,20 @@
+{
+ "url": "https://linear.app",
+ "heading_font": "Inter Variable",
+ "body_font": "Inter Variable",
+ "h1_px": 44,
+ "button_radius": 999,
+ "card_radius": 15,
+ "n_buttons": 15,
+ "n_cards": 3,
+ "height": 2700,
+ "title": "Linear – Plan, build, and review software",
+ "ground": [
+  0.141,
+  -0.001,
+  -0.003
+ ],
+ "ground_share": 0.81,
+ "chromatic_share": 0,
+ "chromatic": []
+}

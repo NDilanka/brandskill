@@ -1,0 +1,219 @@
+{
+ "skill_md": "---\nname: e2b-dev-design-system\ndescription: Build UI that looks like E2B (e2b.dev). Use for any page, component or mockup in the E2B brand. Ships paste-ready CSS with working brand fonts, colour roles, component recipes and a finish checklist, measured live via Context.dev.\n---\n\n# E2B brand skill (`e2b.dev` · dark mode)\n\nWork in this order: paste section 1 into the page, build with the roles in sections 2 and 3, then run the checklist in section 5 before you finish.\n\n## 1. Paste this first\nPut this CSS at the top of the page's stylesheet. The font URLs are CORS-enabled, so the real brand fonts load on any site. Use the `.btn-primary`, `.btn-secondary` and `.card` classes instead of inventing new component styles.\n\n```css\n@font-face {\n  font-family: \"PP Supply Sans\";\n  src: url(\"https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F2379cf0141b7715646d80c90b818b0eb6fba2d3d5f86a273fd82cfde1671c3c8.woff2\") format(\"woff2\");\n  font-weight: 300;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"PP Supply Sans\";\n  src: url(\"https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F2f4dcab5451830ad6cae34f20a81a487028a2b961568a58c8c0686584c9f6f81.woff2\") format(\"woff2\");\n  font-weight: 600;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Commit Mono\";\n  src: url(\"https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2Fce332ba631fd3864045d20db3b8743c1525349a17ee611b80dd0dd20d96702a4.woff2\") format(\"woff2\");\n  font-weight: 400 550;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Commit Mono\";\n  src: url(\"https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F95fc89ab46f9a079b196bba6069b925cdc6a3a7c8715d6b4c528bf344fa99212.woff2\") format(\"woff2\");\n  font-weight: 700;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Inter\";\n  src: url(\"https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3.woff2\") format(\"woff2\");\n  font-weight: 100 900;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Inter\";\n  src: url(\"https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2Fe564f652916db6c139570fefb9524a77c4d48f30c92928de9db19b6b5c7a262a.woff2\") format(\"woff2\");\n  font-weight: 100 900;\n  font-style: italic;\n  font-display: swap;\n}\n\n:root {\n  --brand-canvas: #000000;\n  --brand-surface: #2c2c2c;\n  --brand-ink: #f4f4f4;\n  --brand-accent: #e32a01;\n  --brand-accent-text: #f4f4f4;\n  --brand-border: #585858;\n  --brand-cta-bg: #e32a01;\n  --brand-cta-ink: #ffffff;\n  --font-display: \"PP Supply Sans\", system-ui, sans-serif;\n  --font-body: \"Inter\", system-ui, sans-serif;\n  --font-mono: \"Commit Mono\", ui-monospace, monospace;\n  --radius-button: 0px;\n  --radius-card: 8px;\n  --space-xs: 2px; --space-sm: 12px; --space-md: 20px; --space-lg: 24px; --space-xl: 40px;\n}\nhtml, body { background: var(--brand-canvas); color: var(--brand-ink); }\nbody { font-family: var(--font-body); font-size: 16px; font-weight: 300; line-height: 24px; letter-spacing: -0.16px; }\nh1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.72px; }\nh1 { font-size: clamp(32px, 5vw, 72px); line-height: 1.19; }\na { color: var(--brand-accent-text); }\n.btn-primary { background: var(--brand-cta-bg); color: var(--brand-cta-ink); border: 0; border-radius: var(--radius-button); padding: 14px 18px; box-shadow: none; font: inherit; font-weight: 500; }\n.btn-secondary { background: transparent; color: var(--brand-ink); border: 1px solid var(--brand-border); border-radius: var(--radius-button); padding: 14px 18px; font: inherit; }\n.card { background: var(--brand-surface); border: 1px solid var(--brand-border); border-radius: var(--radius-card); padding: 32px; box-shadow: none; }\n```\n\n## 2. Colour roles\n- **Canvas** `#000000` fills the page. This is a dark brand: do not switch to a light theme.\n- **Surface** `#2c2c2c` is for cards and panels, separated by `1px solid #585858` borders.\n- **Ink** `#f4f4f4` is for all text. For secondary text, lower the opacity of ink; do not introduce a new grey.\n- **Accent** `#e32a01` is a highlight, not a fill: links, focus rings, small labels, and the primary button. Never use it for section backgrounds, large panels or gradients.\n- **Primary button** `#e32a01` with `#ffffff` text. Use one primary button per screen; everything else is `.btn-secondary`.\n- **Allowed colours:** `#000000`, `#2c2c2c`, `#f4f4f4`, `#e32a01`, `#ffffff`, `#7c7c7c`, `#b7b7b7`. Any other hue is off-brand.\n\n## 3. Type, shape and space\n- **Display:** `PP Supply Sans`, H1 up to `72px`, weight `600`, tracking `-0.72px`.\n- **Body:** `Inter` at `16px` / `24px`, weight `300`.\n- **Radius:** buttons `0px`, cards `8px`. Do not use other radii.\n- **Spacing scale:** 2px, 12px, 20px, 24px, 40px. Section padding uses the two largest steps.\n- **Elevation:** card shadow `none`. No large blurred shadows.\n\n## 4. Never\n- NEVER switch to a light canvas or generic Tailwind slate-900 (#0f172a); anchor strictly to #000000 (OKLCH L=0.00, C=0.0000).\n- NEVER apply blurry drop shadows (shadow-lg / shadow-xl); lg, xl are explicitly none — separate layers with 1px #585858 borders and subtle inner hairline (rgb(227, 42, 1) 0px 0px 0px 1px inset).\n- NEVER use bubbly rounded-full or rounded-2xl AI-slop buttons — primary CTAs use crisp 0px geometry.\n- NEVER render display headings at default 0px tracking or generic bold 700 — H1 uses weight 600 and tight tracking (-0.72px).\n- NEVER introduce generic purple/indigo gradients (from-indigo-500 to-purple-600) or glowing orbs — anchor accents to #e32a01.\n- Never use emoji as icons, stock gradient meshes, or glassmorphism unless the brand already does.\n\n## 5. Check before you finish\n- [ ] The section 1 CSS is in the page, and the H1's computed font-family starts with the display font.\n- [ ] The page background is `#000000` and the text is `#f4f4f4`.\n- [ ] Every colour in your CSS is in the allowed list in section 2.\n- [ ] Buttons are `0px` and cards are `8px`.\n- [ ] The accent appears only in the roles listed in section 2.\n",
+ "tokens_css": "/* Compiled by BrandSkill v2.0 from Context.dev (e2b.dev · dark mode) */\n@font-face {\n  font-family: \"PP Supply Sans\";\n  src: url(\"https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F2379cf0141b7715646d80c90b818b0eb6fba2d3d5f86a273fd82cfde1671c3c8.woff2\") format(\"woff2\");\n  font-weight: 300;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"PP Supply Sans\";\n  src: url(\"https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F2f4dcab5451830ad6cae34f20a81a487028a2b961568a58c8c0686584c9f6f81.woff2\") format(\"woff2\");\n  font-weight: 600;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Commit Mono\";\n  src: url(\"https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2Fce332ba631fd3864045d20db3b8743c1525349a17ee611b80dd0dd20d96702a4.woff2\") format(\"woff2\");\n  font-weight: 400 550;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Commit Mono\";\n  src: url(\"https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F95fc89ab46f9a079b196bba6069b925cdc6a3a7c8715d6b4c528bf344fa99212.woff2\") format(\"woff2\");\n  font-weight: 700;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Inter\";\n  src: url(\"https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3.woff2\") format(\"woff2\");\n  font-weight: 100 900;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Inter\";\n  src: url(\"https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2Fe564f652916db6c139570fefb9524a77c4d48f30c92928de9db19b6b5c7a262a.woff2\") format(\"woff2\");\n  font-weight: 100 900;\n  font-style: italic;\n  font-display: swap;\n}\n\n:root {\n  --brand-canvas: #000000;\n  --brand-surface: #2c2c2c;\n  --brand-ink: #f4f4f4;\n  --brand-accent: #e32a01;\n  --brand-border: #585858;\n  --brand-cta-bg: #e32a01;\n  --brand-cta-ink: #ffffff;\n\n  /* CSS Color 4 OKLCH equivalents */\n  --brand-canvas-oklch: oklch(0.000 0.0000 0.0);\n  --brand-surface-oklch: oklch(0.293 0.0000 0.0);\n  --brand-ink-oklch: oklch(0.967 0.0000 0.0);\n  --brand-accent-oklch: oklch(0.591 0.2219 32.2);\n\n  /* Typography */\n  --font-display: \"PP Supply Sans\", system-ui, sans-serif;\n  --font-body: \"Inter\", system-ui, sans-serif;\n  --font-mono: \"Commit Mono\", ui-monospace, monospace;\n\n  /* Radii & Spacing */\n  --radius-card: 8px;\n  --radius-button: 0px;\n  --space-xs: 2px;\n  --space-sm: 12px;\n  --space-md: 20px;\n  --space-lg: 24px;\n  --space-xl: 40px;\n\n  /* Elevation */\n  --shadow-inner: rgb(227, 42, 1) 0px 0px 0px 1px inset;\n  --shadow-sm: rgba(0, 0, 0, 0.15) 0px 4px 16px 0px;\n  --shadow-md: rgba(227, 42, 1, 0.5) 0px 4px 8px 0px;\n  --shadow-card: none;\n  --shadow-cta: none;\n}\n",
+ "design_md": "# E2B — Computed Design System Specification (`e2b.dev`)\n\n> Extracted live via **Context.dev** (`brand.retrieve` + `web.extractStyleguide`, mode: `dark`) and compiled to W3C DTCG 2025.10 + CSS Color 4 OKLCH.\n\n## 1. Brand Identity\n- **Brand:** E2B (`e2b.dev`)\n- **Summary:** E2B provides cloud infrastructure for running AI agents, with an isolated microVM for each agent session. Its sandboxes support code execution, browsing, tool use, background jobs, and agent workflows, with lifecycle...\n- **Primary Logo:** https://media.brand.dev/ffc2d9a7-4472-453f-9444-63526a572f7a.svg\n\n## 2. Semantic Color Tokens (Hex + CSS Color 4 OKLCH)\n| Role | Hex / Value | OKLCH |\n|---|---|---|\n| Canvas (`--brand-canvas`) | `#000000` | `oklch(0.000 0.0000 0.0)` |\n| Surface (`--brand-surface`) | `#2c2c2c` | `oklch(0.293 0.0000 0.0)` |\n| Primary Ink (`--brand-ink`) | `#f4f4f4` | `oklch(0.967 0.0000 0.0)` |\n| Brand Accent (`--brand-accent`) | `#e32a01` | `oklch(0.591 0.2219 32.2)` |\n| Primary CTA (`--brand-cta-bg`) | `#e32a01` | `oklch(0.591 0.2219 32.2)` |\n| Primary CTA Ink (`--brand-cta-ink`) | `#ffffff` | `oklch(1.000 0.0000 0.0)` |\n| Hairline Border (`--brand-border`) | `#585858` | — |\n\n## 3. WCAG 2.1 Contrast Verification (SC 1.4.3)\n| Pair | Tokens | Ratio | Grade |\n|---|---|---:|---|\n| Ink on Canvas | `#f4f4f4` on `#000000` | **19.09:1** | **AAA** |\n| Ink on Card Surface | `#f4f4f4` on `#2c2c2c` | **12.7:1** | **AAA** |\n| CTA Ink on CTA Bg | `#ffffff` on `#e32a01` | **4.57:1** | **AA** |\n| Accent on Canvas | `#e32a01` on `#000000` | **4.6:1** | **AA** |\n\n## 4. Computed Typography & Component Geometry\n- **Display Font:** `PP Supply Sans` (font file extracted)\n- **Body Font:** `Inter` | **Mono Font:** `Commit Mono`\n- **H1:** `72px` / weight `600` / line-height `86px` / tracking `-0.72px`\n- **Body:** `16px` / weight `300` / line-height `24px`\n- **Primary CTA:** radius `0px`, padding `14px 18px`, shadow `none`\n- **Secondary CTA:** bg `#000000`, radius `0px`\n- **Card:** radius `8px`, padding `32px`, border `1px solid #585858`, shadow `none`\n- **Spacing Scale:** `xs=2px`, `sm=12px`, `md=20px`, `lg=24px`, `xl=40px`\n",
+ "audit": {
+  "domain": "e2b.dev",
+  "title": "E2B",
+  "mode": "dark",
+  "requested_mode": "auto",
+  "mode_enforced_by_site": false,
+  "logo_url": "https://media.brand.dev/ffc2d9a7-4472-453f-9444-63526a572f7a.svg",
+  "logo_mode": "light",
+  "logo_is_svg": true,
+  "slogan": "Every agent gets a machine.",
+  "description": "E2B provides cloud infrastructure for running AI agents, with an isolated microVM for each agent session. Its sandboxes support code execution, browsing, tool use, background jobs, and agent workflows, with lifecycle...",
+  "extract_latency_sec": 0,
+  "colors": {
+   "canvas": "#000000",
+   "canvas_oklch": "oklch(0.000 0.0000 0.0)",
+   "surface": "#2c2c2c",
+   "surface_oklch": "oklch(0.293 0.0000 0.0)",
+   "ink": "#f4f4f4",
+   "ink_oklch": "oklch(0.967 0.0000 0.0)",
+   "raw_ink": "#f4f4f4",
+   "ink_sanitized": false,
+   "ink_sanitize_reason": null,
+   "accent": "#e32a01",
+   "accent_oklch": "oklch(0.591 0.2219 32.2)",
+   "accent_text_safe": "#f4f4f4",
+   "border": "#585858",
+   "cta_bg": "#e32a01",
+   "cta_bg_oklch": "oklch(0.591 0.2219 32.2)",
+   "cta_ink": "#ffffff",
+   "cta_ink_oklch": "oklch(1.000 0.0000 0.0)",
+   "palette": [
+    {
+     "hex": "#e32a01",
+     "name": "Tomato Red",
+     "oklch": "oklch(0.591 0.2219 32.2)"
+    },
+    {
+     "hex": "#000000",
+     "name": "Black",
+     "oklch": "oklch(0.000 0.0000 0.0)"
+    },
+    {
+     "hex": "#7c7c7c",
+     "name": "Namara Grey",
+     "oklch": "oklch(0.586 0.0000 0.0)"
+    },
+    {
+     "hex": "#b7b7b7",
+     "name": "Fortress Grey",
+     "oklch": "oklch(0.779 0.0000 0.0)"
+    }
+   ]
+  },
+  "typography": {
+   "display_font": "PP Supply Sans",
+   "body_font": "Inter",
+   "mono_font": "Commit Mono",
+   "display_font_loaded": true,
+   "emitted_font_faces": 6,
+   "h1": {
+    "size": "72px",
+    "weight": 600,
+    "line_height": "86px",
+    "letter_spacing": "-0.72px"
+   },
+   "body": {
+    "size": "16px",
+    "weight": 300,
+    "line_height": "24px",
+    "letter_spacing": "-0.16px"
+   }
+  },
+  "geometry": {
+   "button_radius": "0px",
+   "button_padding": "14px 18px",
+   "button_shadow": "none",
+   "card_radius": "8px",
+   "card_padding": "32px",
+   "card_shadow": "none",
+   "spacing": {
+    "xs": "2px",
+    "sm": "12px",
+    "md": "20px",
+    "lg": "24px",
+    "xl": "40px"
+   },
+   "shadows": {
+    "sm": "rgba(0, 0, 0, 0.15) 0px 4px 16px 0px",
+    "md": "rgba(227, 42, 1, 0.5) 0px 4px 8px 0px",
+    "lg": "none",
+    "xl": "none",
+    "inner": "rgb(227, 42, 1) 0px 0px 0px 1px inset"
+   }
+  },
+  "wcag": [
+   {
+    "pair": "Ink on Canvas",
+    "fg": "#f4f4f4",
+    "bg": "#000000",
+    "ratio": 19.09,
+    "grade": "AAA",
+    "wcag_aa": true,
+    "wcag_aa_large": true,
+    "wcag_aaa": true
+   },
+   {
+    "pair": "Ink on Card Surface",
+    "fg": "#f4f4f4",
+    "bg": "#2c2c2c",
+    "ratio": 12.7,
+    "grade": "AAA",
+    "wcag_aa": true,
+    "wcag_aa_large": true,
+    "wcag_aaa": true
+   },
+   {
+    "pair": "CTA Ink on CTA Bg",
+    "fg": "#ffffff",
+    "bg": "#e32a01",
+    "ratio": 4.57,
+    "grade": "AA",
+    "wcag_aa": true,
+    "wcag_aa_large": true,
+    "wcag_aaa": false
+   },
+   {
+    "pair": "Accent on Canvas",
+    "fg": "#e32a01",
+    "bg": "#000000",
+    "ratio": 4.6,
+    "grade": "AA",
+    "wcag_aa": true,
+    "wcag_aa_large": true,
+    "wcag_aaa": false
+   }
+  ],
+  "empirical_metrics": {
+   "baseline_polarity": "dark",
+   "baseline_delta_e_2000": {
+    "canvas": 12.12,
+    "surface": 10.19,
+    "ink": 1.7,
+    "accent": 47.6,
+    "cta_bg": 47.6
+   },
+   "baseline_mean_delta_e": 23.84,
+   "token_coverage_extracted": 8,
+   "token_coverage_total": 8,
+   "token_coverage_missing": [],
+   "skill_bytes": 6299,
+   "skill_est_tokens": 1575,
+   "full_bundle_est_tokens": 5249,
+   "raw_context_json_bytes": 9485,
+   "raw_context_json_est_tokens": 2371,
+   "json_to_skill_compression_pct": 33.6
+  },
+  "anti_slop_rules": [
+   "NEVER switch to a light canvas or generic Tailwind slate-900 (#0f172a); anchor strictly to #000000 (OKLCH L=0.00, C=0.0000).",
+   "NEVER apply blurry drop shadows (shadow-lg / shadow-xl); lg, xl are explicitly none — separate layers with 1px #585858 borders and subtle inner hairline (rgb(227, 42, 1) 0px 0px 0px 1px inset).",
+   "NEVER use bubbly rounded-full or rounded-2xl AI-slop buttons — primary CTAs use crisp 0px geometry.",
+   "NEVER render display headings at default 0px tracking or generic bold 700 — H1 uses weight 600 and tight tracking (-0.72px).",
+   "NEVER introduce generic purple/indigo gradients (from-indigo-500 to-purple-600) or glowing orbs — anchor accents to #e32a01."
+  ],
+  "font_faces": [
+   {
+    "family": "PP Supply Sans",
+    "url": "https://media.brand.dev/fonts/2379cf0141b7715646d80c90b818b0eb6fba2d3d5f86a273fd82cfde1671c3c8.woff2",
+    "proxy_url": "/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F2379cf0141b7715646d80c90b818b0eb6fba2d3d5f86a273fd82cfde1671c3c8.woff2",
+    "format": "woff2",
+    "weight": "300",
+    "style": "normal"
+   },
+   {
+    "family": "PP Supply Sans",
+    "url": "https://media.brand.dev/fonts/2f4dcab5451830ad6cae34f20a81a487028a2b961568a58c8c0686584c9f6f81.woff2",
+    "proxy_url": "/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F2f4dcab5451830ad6cae34f20a81a487028a2b961568a58c8c0686584c9f6f81.woff2",
+    "format": "woff2",
+    "weight": "600",
+    "style": "normal"
+   },
+   {
+    "family": "Commit Mono",
+    "url": "https://media.brand.dev/fonts/ce332ba631fd3864045d20db3b8743c1525349a17ee611b80dd0dd20d96702a4.woff2",
+    "proxy_url": "/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2Fce332ba631fd3864045d20db3b8743c1525349a17ee611b80dd0dd20d96702a4.woff2",
+    "format": "woff2",
+    "weight": "400 550",
+    "style": "normal"
+   },
+   {
+    "family": "Commit Mono",
+    "url": "https://media.brand.dev/fonts/95fc89ab46f9a079b196bba6069b925cdc6a3a7c8715d6b4c528bf344fa99212.woff2",
+    "proxy_url": "/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F95fc89ab46f9a079b196bba6069b925cdc6a3a7c8715d6b4c528bf344fa99212.woff2",
+    "format": "woff2",
+    "weight": "700",
+    "style": "normal"
+   },
+   {
+    "family": "Inter",
+    "url": "https://media.brand.dev/fonts/693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3.woff2",
+    "proxy_url": "/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3.woff2",
+    "format": "woff2",
+    "weight": "100 900",
+    "style": "normal"
+   },
+   {
+    "family": "Inter",
+    "url": "https://media.brand.dev/fonts/e564f652916db6c139570fefb9524a77c4d48f30c92928de9db19b6b5c7a262a.woff2",
+    "proxy_url": "/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2Fe564f652916db6c139570fefb9524a77c4d48f30c92928de9db19b6b5c7a262a.woff2",
+    "format": "woff2",
+    "weight": "100 900",
+    "style": "italic"
+   }
+  ]
+ }
+}

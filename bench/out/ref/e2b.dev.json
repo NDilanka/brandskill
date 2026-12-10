@@ -1,0 +1,30 @@
+{
+ "url": "https://e2b.dev",
+ "heading_font": "PP Supply Sans",
+ "body_font": "Inter",
+ "h1_px": 72,
+ "button_radius": 0,
+ "card_radius": 8,
+ "n_buttons": 8,
+ "n_cards": 2,
+ "height": 2700,
+ "title": "E2B | The Enterprise AI Agent Cloud",
+ "ground": [
+  0,
+  0,
+  0
+ ],
+ "ground_share": 0.922,
+ "chromatic_share": 0.003,
+ "chromatic": [
+  {
+   "w": 0.002,
+   "lab": [
+    0.59,
+    0.187,
+    0.118
+   ],
+   "hex": "#e32a01"
+  }
+ ]
+}

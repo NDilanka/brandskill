@@ -1,0 +1,20 @@
+{
+ "url": "https://linear.app/pricing",
+ "heading_font": "Inter Variable",
+ "body_font": "Inter Variable",
+ "h1_px": 48,
+ "button_radius": 999,
+ "card_radius": null,
+ "n_buttons": 6,
+ "n_cards": 0,
+ "height": 2700,
+ "title": "Pricing – Linear",
+ "ground": [
+  0.139,
+  -0.001,
+  -0.003
+ ],
+ "ground_share": 0.951,
+ "chromatic_share": 0,
+ "chromatic": []
+}

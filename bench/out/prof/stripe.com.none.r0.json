@@ -1,0 +1,48 @@
+{
+ "url": "file:///D:/Ambassador%20programmes/Context/Everything%20Skill/apps/brandskill/bench/out/gen/stripe.com.none.r0.html",
+ "heading_font": "-apple-system",
+ "body_font": "-apple-system",
+ "h1_px": 60,
+ "button_radius": 999,
+ "card_radius": 12,
+ "n_buttons": 4,
+ "n_cards": 3,
+ "height": 2231,
+ "title": "Pricing | Stripe",
+ "ground": [
+  0.986,
+  0.001,
+  -0.004
+ ],
+ "ground_share": 0.786,
+ "chromatic_share": 0.168,
+ "chromatic": [
+  {
+   "w": 0.155,
+   "lab": [
+    0.26,
+    -0.019,
+    -0.057
+   ],
+   "hex": "#0a2540"
+  },
+  {
+   "w": 0.006,
+   "lab": [
+    0.578,
+    0.034,
+    -0.232
+   ],
+   "hex": "#635bff"
+  },
+  {
+   "w": 0.004,
+   "lab": [
+    0.782,
+    0.03,
+    -0.107
+   ],
+   "hex": "#b1aefd"
+  }
+ ]
+}

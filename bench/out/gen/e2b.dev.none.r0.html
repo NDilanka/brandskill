@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing · E2B</title>
+<meta name="description" content="E2B pricing. Secure cloud sandboxes for AI agents and AI-generated code. Start free, then scale as you grow.">
+<style>
+  :root {
+    --bg: #0b0b0c;
+    --bg-elev: #141416;
+    --bg-elev-2: #1b1b1e;
+    --border: #2a2a2e;
+    --text: #ededee;
+    --muted: #a0a0a8;
+    --accent: #ff8800;
+    --accent-soft: rgba(255, 136, 0, 0.12);
+    --radius: 14px;
+    --maxw: 1160px;
+    --mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible, button:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .container { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+  .skip-link {
+    position: absolute; left: -9999px; top: 8px;
+    background: var(--accent); color: #000; padding: 8px 12px; border-radius: 6px; z-index: 100;
+  }
+  .skip-link:focus { left: 8px; }
+
+  /* Nav */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(11, 11, 12, 0.82);
+    backdrop-filter: saturate(160%) blur(10px);
+    -webkit-backdrop-filter: saturate(160%) blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 24px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: -0.01em; }
+  .logo-mark {
+    width: 28px; height: 28px; border-radius: 7px;
+    background: var(--accent); color: #000;
+    display: grid; place-items: center;
+    font-family: var(--mono); font-size: 13px; font-weight: 800;
+  }
+  .nav-links { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+  .nav-links a { color: var(--muted); font-size: 14px; transition: color .15s; }
+  .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--text); }
+  .nav-actions { display: flex; align-items: center; gap: 12px; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 10px 18px; border-radius: 10px;
+    font-size: 14px; font-weight: 600; font-family: inherit;
+    border: 1px solid var(--border); background: var(--bg-elev-2); color: var(--text);
+    cursor: pointer; transition: background .15s, border-color .15s, transform .15s;
+  }
+  .btn:hover { border-color: #3d3d43; background: #232327; }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: #0b0b0c; }
+  .btn-primary:hover { background: #ff9b2b; border-color: #ff9b2b; }
+  .btn-ghost { background: transparent; border-color: transparent; color: var(--muted); }
+  .btn-ghost:hover { background: transparent; border-color: transparent; color: var(--text); }
+  .btn-block { width: 100%; padding: 12px 18px; }
+
+  /* Hero */
+  .hero { padding: 96px 0 56px; text-align: center; position: relative; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: -200px 0 auto 50%;
+    width: 900px; height: 500px; transform: translateX(-50%);
+    background: radial-gradient(closest-side, rgba(255, 136, 0, 0.18), transparent 70%);
+    pointer-events: none;
+  }
+  .eyebrow {
+    display: inline-block; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent); background: var(--accent-soft); border: 1px solid rgba(255, 136, 0, 0.3);
+    padding: 6px 12px; border-radius: 999px; margin-bottom: 24px; position: relative;
+  }
+  .hero h1 {
+    font-size: clamp(36px, 6vw, 60px); line-height: 1.08; letter-spacing: -0.03em;
+    margin: 0 auto 20px; max-width: 820px; position: relative;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p { color: var(--muted); font-size: 18px; max-width: 640px; margin: 0 auto; position: relative; }
+  .hero-note { margin-top: 20px !important; font-family: var(--mono); font-size: 13px !important; }
+
+  /* Pricing */
+  .pricing { padding: 24px 0 96px; }
+  .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
+  .tier {
+    background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 32px 28px; display: flex; flex-direction: column; position: relative;
+  }
+  .tier.featured {
+    border-color: var(--accent);
+    background: linear-gradient(180deg, rgba(255, 136, 0, 0.07), var(--bg-elev) 45%);
+    box-shadow: 0 0 0 1px rgba(255, 136, 0, 0.25), 0 20px 60px -20px rgba(255, 136, 0, 0.25);
+  }
+  .badge {
+    position: absolute; top: -12px; left: 28px;
+    background: var(--accent); color: #0b0b0c; font-size: 12px; font-weight: 700;
+    padding: 4px 10px; border-radius: 999px;
+  }
+  .tier h2 { margin: 0 0 6px; font-size: 20px; letter-spacing: -0.01em; }
+  .tier-desc { color: var(--muted); font-size: 14px; margin: 0 0 24px; min-height: 44px; }
+  .price { display: flex; align-items: baseline; gap: 6px; margin-bottom: 6px; }
+  .price .amount { font-size: 44px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+  .price .period { color: var(--muted); font-size: 14px; }
+  .price-sub { color: var(--muted); font-size: 13px; font-family: var(--mono); margin: 0 0 24px; }
+  .tier .btn { margin-bottom: 28px; }
+  .features-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 14px; }
+  .features { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .features li { display: flex; gap: 10px; font-size: 14px; align-items: flex-start; }
+  .features li::before {
+    content: ""; flex: 0 0 18px; height: 18px; margin-top: 2px; border-radius: 50%;
+    background: var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23ff8800' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 10.5l3.2 3L15 7'/%3E%3C/svg%3E") center / 12px no-repeat;
+  }
+
+  .usage {
+    margin-top: 28px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+    background: var(--border); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
+  }
+  .usage div { background: var(--bg-elev); padding: 20px 24px; }
+  .usage dt { color: var(--muted); font-size: 13px; margin-bottom: 4px; }
+  .usage dd { margin: 0; font-family: var(--mono); font-size: 15px; }
+  .usage-caption { color: var(--muted); font-size: 13px; text-align: center; margin-top: 14px; }
+
+  /* FAQ */
+  .faq { padding: 80px 0; border-top: 1px solid var(--border); }
+  .faq-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 48px; }
+  .faq h2 { font-size: 32px; letter-spacing: -0.02em; margin: 0 0 12px; line-height: 1.15; }
+  .faq-intro { color: var(--muted); margin: 0; }
+  .faq-intro a { color: var(--accent); }
+  .faq-list { display: grid; gap: 12px; }
+  details {
+    background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px;
+    padding: 0 20px; transition: border-color .15s;
+  }
+  details[open] { border-color: #3a3a40; }
+  summary {
+    list-style: none; cursor: pointer; padding: 18px 0; font-weight: 600; font-size: 15px;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "+"; font-family: var(--mono); font-size: 20px; color: var(--muted);
+    transition: transform .2s; line-height: 1;
+  }
+  details[open] summary::after { transform: rotate(45deg); color: var(--accent); }
+  details p { color: var(--muted); margin: 0 0 18px; font-size: 14px; }
+  details code {
+    font-family: var(--mono); font-size: 13px; background: var(--bg-elev-2);
+    border: 1px solid var(--border); padding: 1px 6px; border-radius: 5px; color: var(--text);
+  }
+
+  /* CTA */
+  .cta {
+    margin: 0 auto 80px; padding: 48px; text-align: center;
+    background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius);
+  }
+  .cta h2 { margin: 0 0 10px; font-size: 28px; letter-spacing: -0.02em; }
+  .cta p { color: var(--muted); margin: 0 0 24px; }
+  .cta-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .cta pre {
+    display: inline-block; margin: 0 0 24px; padding: 10px 16px; border-radius: 10px;
+    background: var(--bg); border: 1px solid var(--border); font-family: var(--mono); font-size: 14px; color: var(--text);
+  }
+  .cta pre span { color: var(--accent); user-select: none; }
+
+  /* Footer */
+  footer { border-top: 1px solid var(--border); padding: 56px 0 32px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 32px; }
+  .footer-brand p { color: var(--muted); font-size: 14px; max-width: 300px; margin: 14px 0 0; }
+  footer h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 14px; font-weight: 600; }
+  footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  footer ul a { font-size: 14px; color: var(--text); opacity: 0.85; }
+  footer ul a:hover { opacity: 1; color: var(--accent); }
+  .footer-bottom {
+    margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    color: var(--muted); font-size: 13px;
+  }
+  .status { display: inline-flex; align-items: center; gap: 8px; }
+  .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2); }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .tiers { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
+    .tier-desc { min-height: 0; }
+    .usage { grid-template-columns: 1fr; max-width: 520px; margin-left: auto; margin-right: auto; }
+    .faq-grid { grid-template-columns: 1fr; gap: 28px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 760px) {
+    .nav-links { display: none; }
+    .hero { padding: 64px 0 40px; }
+    .cta { padding: 32px 20px; }
+  }
+  @media (max-width: 420px) {
+    .nav-actions .btn-ghost { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="/" class="logo" aria-label="E2B home">
+      <span class="logo-mark" aria-hidden="true">E2B</span>
+      <span>E2B</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="#">Docs</a></li>
+        <li><a href="#">Cookbook</a></li>
+        <li><a href="/pricing" aria-current="page">Pricing</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a href="#" class="btn btn-ghost">Sign in</a>
+      <a href="#" class="btn btn-primary">Get started</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Pricing</span>
+      <h1>Sandboxes for AI agents, <span>priced by the second</span></h1>
+      <p>E2B runs AI-generated code in secure, isolated cloud sandboxes that start in milliseconds. Start for free and pay only for the compute your agents actually use.</p>
+      <p class="hero-note">No credit card required · Usage billed per second</p>
+    </div>
+  </section>
+
+  <section class="pricing" aria-labelledby="plans-heading">
+    <div class="container">
+      <h2 id="plans-heading" class="skip-link">Plans</h2>
+      <div class="tiers">
+        <article class="tier">
+          <h2>Hobby</h2>
+          <p class="tier-desc">For side projects, prototypes, and exploring what agents can do.</p>
+          <div class="price"><span class="amount">$0</span><span class="period">/ month</span></div>
+          <p class="price-sub">+ $XX in one-time usage credits</p>
+          <a href="#" class="btn btn-block">Start for free</a>
+          <p class="features-label">Includes</p>
+          <ul class="features">
+            <li>Up to 20 concurrent sandboxes</li>
+            <li>Sandbox sessions up to 1 hour</li>
+            <li>2 vCPU, 512 MB RAM default</li>
+            <li>Python &amp; JavaScript SDKs</li>
+            <li>Code Interpreter template</li>
+            <li>Community support on Discord</li>
+          </ul>
+        </article>
+
+        <article class="tier featured" aria-label="Pro plan, most popular">
+          <span class="badge">Most popular</span>
+          <h2>Pro</h2>
+          <p class="tier-desc">For teams shipping AI agents and code execution to production.</p>
+          <div class="price"><span class="amount">$XXX</span><span class="period">/ month</span></div>
+          <p class="price-sub">+ usage-based compute</p>
+          <a href="#" class="btn btn-primary btn-block">Upgrade to Pro</a>
+          <p class="features-label">Everything in Hobby, plus</p>
+          <ul class="features">
+            <li>Up to 100 concurrent sandboxes</li>
+            <li>Sandbox sessions up to 24 hours</li>
+            <li>Customizable CPU and RAM</li>
+            <li>Custom sandbox templates</li>
+            <li>Sandbox persistence (pause &amp; resume)</li>
+            <li>Team workspace and usage dashboard</li>
+            <li>Email support</li>
+          </ul>
+        </article>
+
+        <article class="tier">
+          <h2>Enterprise</h2>
+          <p class="tier-desc">For organizations with scale, compliance, and deployment needs.</p>
+          <div class="price"><span class="amount">Custom</span></div>
+          <p class="price-sub">Volume pricing &amp; annual contracts</p>
+          <a href="#" class="btn btn-block">Contact sales</a>
+          <p class="features-label">Everything in Pro, plus</p>
+          <ul class="features">
+            <li>Custom concurrency limits</li>
+            <li>Bring your own cloud (BYOC) or self-host</li>
+            <li>SSO and role-based access control</li>
+            <li>SOC 2 report and custom DPA</li>
+            <li>Uptime SLA</li>
+            <li>Dedicated Slack channel and solutions engineer</li>
+          </ul>
+        </article>
+      </div>
+
+      <dl class="usage" aria-label="Usage rates">
+        <div><dt>vCPU</dt><dd>$0.0000XX / vCPU / second</dd></div>
+        <div><dt>Memory</dt><dd>$0.0000XX / GiB / second</dd></div>
+        <div><dt>Storage</dt><dd>XX GiB included free</dd></div>
+      </dl>
+      <p class="usage-caption">Placeholder rates shown. Compute is billed only while a sandbox is running.</p>
+    </div>
+  </section>
+
+  <section class="faq" aria-labelledby="faq-heading">
+    <div class="container faq-grid">
+      <div>
+        <h2 id="faq-heading">Frequently asked questions</h2>
+        <p class="faq-intro">Can't find what you need? <a href="#">Talk to our team</a> or ask in our Discord.</p>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>What is a sandbox?</summary>
+          <p>A sandbox is a small, isolated cloud VM built on Firecracker microVMs. It starts in about 150 ms, so your AI agent can safely run code, use a filesystem, install packages, and browse, without touching your own infrastructure.</p>
+        </details>
+        <details>
+          <summary>How does usage-based billing work?</summary>
+          <p>You pay per second for the vCPU and memory a sandbox uses while it runs. When you call <code>sandbox.kill()</code> or the sandbox times out, billing stops. Paused sandboxes are not charged for compute.</p>
+        </details>
+        <details>
+          <summary>What happens when my free credits run out?</summary>
+          <p>Your sandboxes stop launching until you add a payment method or upgrade to Pro. We email you before your credits run out, and you are never charged without your consent.</p>
+        </details>
+        <details>
+          <summary>Can I change plans at any time?</summary>
+          <p>Yes. Upgrades take effect immediately. Downgrades apply at the end of your current billing cycle, and your data and templates are kept.</p>
+        </details>
+        <details>
+          <summary>Can I run E2B in my own cloud?</summary>
+          <p>Yes. Enterprise customers can deploy E2B inside their own AWS or GCP account (BYOC) or self-host the open-source infrastructure. Contact sales to learn more.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="cta">
+      <h2>Give your agent a computer in minutes</h2>
+      <p>Install the SDK, grab an API key, and spin up your first sandbox.</p>
+      <pre><span>$ </span>pip install e2b-code-interpreter</pre>
+      <div class="cta-actions">
+        <a href="#" class="btn btn-primary">Get your API key</a>
+        <a href="#" class="btn">Read the docs</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="logo" aria-label="E2B home">
+          <span class="logo-mark" aria-hidden="true">E2B</span>
+          <span>E2B</span>
+        </a>
+        <p>Open-source, secure cloud runtime for AI agents and AI-generated code.</p>
+      </div>
+      <div>
+        <h3>Product</h3>
+        <ul>
+          <li><a href="#">Code Interpreter</a></li>
+          <li><a href="#">Desktop sandbox</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="#">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Developers</h3>
+        <ul>
+          <li><a href="#">Documentation</a></li>
+          <li><a href="#">Cookbook</a></li>
+          <li><a href="#">GitHub</a></li>
+          <li><a href="#">Discord</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Company</h3>
+        <ul>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 FoundryLabs, Inc. All rights reserved.</span>
+      <a href="#" class="status">All systems operational</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

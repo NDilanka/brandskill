@@ -1,0 +1,39 @@
+{
+ "url": "file:///D:/Ambassador%20programmes/Context/Everything%20Skill/apps/brandskill/bench/out/gen/e2b.dev.none.r0.html",
+ "heading_font": "Inter",
+ "body_font": "Inter",
+ "h1_px": 60,
+ "button_radius": 10,
+ "card_radius": 14,
+ "n_buttons": 7,
+ "n_cards": 6,
+ "height": 2700,
+ "title": "Pricing · E2B",
+ "ground": [
+  0.165,
+  0.001,
+  -0.002
+ ],
+ "ground_share": 0.919,
+ "chromatic_share": 0.012,
+ "chromatic": [
+  {
+   "w": 0.008,
+   "lab": [
+    0.742,
+    0.1,
+    0.151
+   ],
+   "hex": "#fe8700"
+  },
+  {
+   "w": 0.003,
+   "lab": [
+    0.325,
+    0.031,
+    0.059
+   ],
+   "hex": "#4c2b09"
+  }
+ ]
+}

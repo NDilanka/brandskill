@@ -1,0 +1,75 @@
+{
+ "url": "https://posthog.com",
+ "heading_font": "RoundHog",
+ "body_font": "RoundHog",
+ "h1_px": 36,
+ "button_radius": 6,
+ "card_radius": 6,
+ "n_buttons": 12,
+ "n_cards": 17,
+ "height": 900,
+ "title": "PostHog – Your product’s context layer",
+ "ground": [
+  0.87,
+  -0.016,
+  0.024
+ ],
+ "ground_share": 0.354,
+ "chromatic_share": 0.251,
+ "chromatic": [
+  {
+   "w": 0.196,
+   "lab": [
+    0.702,
+    -0.051,
+    0.069
+   ],
+   "hex": "#91a96e"
+  },
+  {
+   "w": 0.015,
+   "lab": [
+    0.848,
+    -0.027,
+    0.067
+   ],
+   "hex": "#cdd29c"
+  },
+  {
+   "w": 0.015,
+   "lab": [
+    0.578,
+    0.186,
+    -0.165
+   ],
+   "hex": "#b32cd5"
+  },
+  {
+   "w": 0.011,
+   "lab": [
+    0.75,
+    0.048,
+    0.141
+   ],
+   "hex": "#e89c2b"
+  },
+  {
+   "w": 0.007,
+   "lab": [
+    0.725,
+    0.108,
+    -0.09
+   ],
+   "hex": "#cd87dc"
+  },
+  {
+   "w": 0.004,
+   "lab": [
+    0.596,
+    -0.048,
+    0.066
+   ],
+   "hex": "#738852"
+  }
+ ]
+}

@@ -1,0 +1,247 @@
+{
+ "skill_md": "---\nname: posthog-com-design-system\ndescription: Build PostHog (posthog.com) UI components grounded in live computed tokens, typography, and negative anti-slop guardrails extracted via Context.dev.\n---\n\n# PostHog UI Design System Skill (`posthog.com` · `light` mode)\n\nConstrain every visual decision to the verified tokens below.\n\n## 1. Closed Token Vocabulary\n- **Canvas:** `#eeefe9` (`oklch(0.950 0.0080 114.2)`)\n- **Surface / Card:** `#ffffff` (`oklch(1.000 0.0000 0.0)`) with border `1px solid #bfc1b7`\n- **Primary Ink:** `#374151` (WCAG **8.91:1 AAA** on canvas)\n- **Brand Accent:** `#cd8407` (`oklch(0.673 0.1440 70.5)`)\n- **Primary CTA:** bg `#cd8407`, ink `#000000` (WCAG **6.9:1 AA**), radius `8px`, padding `14px 23px`\n- **Card Geometry:** radius `6px`, padding `16px`, shadow `rgba(14, 18, 22, 0.35) 0px 10px 38px -10px, rgba(14, 18, 22, 0.2) 0px 10px 20px -15px`\n\n## 2. Typography Lock\n- **Display:** `\"RoundHog\", system-ui, sans-serif` — H1 `36px` / weight `800` / line-height `40px` / tracking `-0.9px`\n- **Body:** `\"RoundHog\", system-ui, sans-serif` — `17px` / weight `500` / line-height `25.5px`\n- **Spacing Rhythm:** `xs=6px`, `sm=14px`, `md=24px`, `lg=44px`, `xl=56px`\n\n## 3. Hard Negative Constraints (Anti-Slop Guardrails)\n- NEVER force an unsolicited dark-mode neon theme; preserve the native light canvas #eeefe9 (OKLCH L=0.95).\n- NEVER apply blurry drop shadows (shadow-lg / shadow-xl); md, lg, xl are explicitly none — separate layers with 1px #bfc1b7 borders and subtle inner hairline (rgba(0, 0, 0, 0.25) 0px 0px 0px 0.5px inset, rgba(0, 0, 0, 0.25) 0px 1px 2px 0px).\n- NEVER render display headings at default 0px tracking or generic bold 700 — H1 uses weight 800 and tight tracking (-0.9px).\n- NEVER introduce generic purple/indigo gradients (from-indigo-500 to-purple-600) or glowing orbs — anchor accents to #cd8407.\n\n## 4. Bundled Machine-Readable Assets\n- Load `tokens.css` (9 extracted @font-face rule(s)) or `tailwind-theme.css` (`@theme`) first.\n- Use `tokens.dtcg.json` (W3C DTCG 2025.10) for programmatic tooling and `DESIGN.md` for full contrast specs.\n",
+ "tokens_css": "/* Compiled by BrandSkill v2.0 from Context.dev (posthog.com · light mode) */\n@font-face {\n  font-family: \"RoundHog\";\n  src: url(\"https://media.brand.dev/fonts/a6f9e44d70f520d6ccf32fa614b407dd9d4c6c3e98256f66e3e3f3a0dc6c9b02.woff2\") format(\"woff2\");\n  font-weight: 400;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"RoundHog\";\n  src: url(\"https://media.brand.dev/fonts/37b25c513ea510cc88daa558e23aaafe47f26157965284036217e0598bf8184d.woff2\") format(\"woff2\");\n  font-weight: 400;\n  font-style: italic;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"RoundHog\";\n  src: url(\"https://media.brand.dev/fonts/c017f1fa92a1a66fd2e84f6143a23d800cc5609c457085c3ea4ec35005a94c3b.woff2\") format(\"woff2\");\n  font-weight: 500;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"RoundHog\";\n  src: url(\"https://media.brand.dev/fonts/d3f576af558bcc07ba4742718663cbe9549d5e6add6b6e1f2dc83f5664012826.woff2\") format(\"woff2\");\n  font-weight: 700;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Source Code Pro\";\n  src: url(\"https://fonts.gstatic.com/s/sourcecodepro/v32/HI_diYsKILxRpg3hIP6sJ7fM7PqPMcMnZFqUwX28DJKQhM5hTXUcdJg.ttf\") format(\"truetype\");\n  font-weight: 300;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Source Code Pro\";\n  src: url(\"https://fonts.gstatic.com/s/sourcecodepro/v32/HI_diYsKILxRpg3hIP6sJ7fM7PqPMcMnZFqUwX28DP6QhM5hTXUcdJg.ttf\") format(\"truetype\");\n  font-weight: 500;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Source Code Pro\";\n  src: url(\"https://fonts.gstatic.com/s/sourcecodepro/v32/HI_diYsKILxRpg3hIP6sJ7fM7PqPMcMnZFqUwX28DBKXhM5hTXUcdJg.ttf\") format(\"truetype\");\n  font-weight: 600;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Source Code Pro\";\n  src: url(\"https://fonts.gstatic.com/s/sourcecodepro/v32/HI_diYsKILxRpg3hIP6sJ7fM7PqPMcMnZFqUwX28DCuXhM5hTXUcdJg.ttf\") format(\"truetype\");\n  font-weight: 700;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Source Code Pro\";\n  src: url(\"https://media.brand.dev/fonts/82671b2d0d4adc1e5e8155b381a1e425ee3f1ac39fa6028b6d2e778b066c2189.woff2\") format(\"woff2\");\n  font-weight: 400;\n  font-style: normal;\n  font-display: swap;\n}\n\n:root {\n  --brand-canvas: #eeefe9;\n  --brand-surface: #ffffff;\n  --brand-ink: #374151;\n  --brand-accent: #cd8407;\n  --brand-border: #bfc1b7;\n  --brand-cta-bg: #cd8407;\n  --brand-cta-ink: #000000;\n\n  /* CSS Color 4 OKLCH equivalents */\n  --brand-canvas-oklch: oklch(0.950 0.0080 114.2);\n  --brand-surface-oklch: oklch(1.000 0.0000 0.0);\n  --brand-ink-oklch: oklch(0.373 0.0306 259.7);\n  --brand-accent-oklch: oklch(0.673 0.1440 70.5);\n\n  /* Typography */\n  --font-display: \"RoundHog\", system-ui, sans-serif;\n  --font-body: \"RoundHog\", system-ui, sans-serif;\n  --font-mono: \"Source Code Pro\", ui-monospace, monospace;\n\n  /* Radii & Spacing */\n  --radius-card: 6px;\n  --radius-button: 8px;\n  --space-xs: 6px;\n  --space-sm: 14px;\n  --space-md: 24px;\n  --space-lg: 44px;\n  --space-xl: 56px;\n\n  /* Elevation */\n  --shadow-inner: rgba(0, 0, 0, 0.25) 0px 0px 0px 0.5px inset, rgba(0, 0, 0, 0.25) 0px 1px 2px 0px;\n  --shadow-sm: rgba(0, 0, 0, 0.25) 0px 25px 50px -12px;\n  --shadow-md: none;\n  --shadow-card: rgba(14, 18, 22, 0.35) 0px 10px 38px -10px, rgba(14, 18, 22, 0.2) 0px 10px 20px -15px;\n  --shadow-cta: none;\n}\n",
+ "design_md": "# PostHog — Computed Design System Specification (`posthog.com`)\n\n> Extracted live via **Context.dev** (`brand.retrieve` + `web.extractStyleguide`, mode: `light`) and compiled to W3C DTCG 2025.10 + CSS Color 4 OKLCH.\n\n## 1. Brand Identity\n- **Brand:** PostHog (`posthog.com`)\n- **Summary:** PostHog provides a platform that brings product and company data together so teams can understand and improve their products. It collects and connects analytics, session replays, errors, logs, and other business data...\n- **Primary Logo:** https://media.brand.dev/bded3046-4d3c-4d87-af51-b15357254fdb.svg\n\n## 2. Semantic Color Tokens (Hex + CSS Color 4 OKLCH)\n| Role | Hex / Value | OKLCH |\n|---|---|---|\n| Canvas (`--brand-canvas`) | `#eeefe9` | `oklch(0.950 0.0080 114.2)` |\n| Surface (`--brand-surface`) | `#ffffff` | `oklch(1.000 0.0000 0.0)` |\n| Primary Ink (`--brand-ink`) | `#374151` | `oklch(0.373 0.0306 259.7)` |\n| Brand Accent (`--brand-accent`) | `#cd8407` | `oklch(0.673 0.1440 70.5)` |\n| Primary CTA (`--brand-cta-bg`) | `#cd8407` | `oklch(0.673 0.1440 70.5)` |\n| Primary CTA Ink (`--brand-cta-ink`) | `#000000` | `oklch(0.000 0.0000 0.0)` |\n| Hairline Border (`--brand-border`) | `#bfc1b7` | — |\n\n## 3. WCAG 2.1 Contrast Verification (SC 1.4.3)\n| Pair | Tokens | Ratio | Grade |\n|---|---|---:|---|\n| Ink on Canvas | `#374151` on `#eeefe9` | **8.91:1** | **AAA** |\n| Ink on Card Surface | `#374151` on `#ffffff` | **10.31:1** | **AAA** |\n| CTA Ink on CTA Bg | `#000000` on `#cd8407` | **6.9:1** | **AA** |\n| Accent on Canvas | `#cd8407` on `#eeefe9` | **2.63:1** | **FAIL** |\n\n## 4. Computed Typography & Component Geometry\n- **Display Font:** `RoundHog` (font file extracted)\n- **Body Font:** `RoundHog` | **Mono Font:** `Source Code Pro`\n- **H1:** `36px` / weight `800` / line-height `40px` / tracking `-0.9px`\n- **Body:** `17px` / weight `500` / line-height `25.5px`\n- **Primary CTA:** radius `8px`, padding `14px 23px`, shadow `none`\n- **Secondary CTA:** bg `#eb9d2a`, radius `8px`\n- **Card:** radius `6px`, padding `16px`, border `1px solid #bfc1b7`, shadow `rgba(14, 18, 22, 0.35) 0px 10px 38px -10px, rgba(14, 18, 22, 0.2) 0px 10px 20px -15px`\n- **Spacing Scale:** `xs=6px`, `sm=14px`, `md=24px`, `lg=44px`, `xl=56px`\n",
+ "audit": {
+  "domain": "posthog.com",
+  "title": "PostHog",
+  "mode": "light",
+  "requested_mode": "auto",
+  "mode_enforced_by_site": false,
+  "logo_url": "https://media.brand.dev/bded3046-4d3c-4d87-af51-b15357254fdb.svg",
+  "logo_mode": "light",
+  "logo_is_svg": true,
+  "slogan": "Make your product self-driving.",
+  "description": "PostHog provides a platform that brings product and company data together so teams can understand and improve their products. It collects and connects analytics, session replays, errors, logs, and other business data...",
+  "extract_latency_sec": 0,
+  "colors": {
+   "canvas": "#eeefe9",
+   "canvas_oklch": "oklch(0.950 0.0080 114.2)",
+   "surface": "#ffffff",
+   "surface_oklch": "oklch(1.000 0.0000 0.0)",
+   "ink": "#374151",
+   "ink_oklch": "oklch(0.373 0.0306 259.7)",
+   "raw_ink": "#374151",
+   "ink_sanitized": false,
+   "ink_sanitize_reason": null,
+   "accent": "#cd8407",
+   "accent_oklch": "oklch(0.673 0.1440 70.5)",
+   "accent_text_safe": "#374151",
+   "border": "#bfc1b7",
+   "cta_bg": "#cd8407",
+   "cta_bg_oklch": "oklch(0.673 0.1440 70.5)",
+   "cta_ink": "#000000",
+   "cta_ink_oklch": "oklch(0.000 0.0000 0.0)",
+   "palette": [
+    {
+     "hex": "#e5e7e0",
+     "name": "Maritime White",
+     "oklch": "oklch(0.924 0.0096 119.6)"
+    },
+    {
+     "hex": "#f07c0d",
+     "name": "Supernatural Saffron",
+     "oklch": "oklch(0.705 0.1737 54.1)"
+    },
+    {
+     "hex": "#161415",
+     "name": "Matt Black",
+     "oklch": "oklch(0.194 0.0038 345.6)"
+    },
+    {
+     "hex": "#7c7c7c",
+     "name": "Namara Grey",
+     "oklch": "oklch(0.586 0.0000 0.0)"
+    },
+    {
+     "hex": "#cacaca",
+     "name": "Leadbelcher",
+     "oklch": "oklch(0.839 0.0000 0.0)"
+    }
+   ]
+  },
+  "typography": {
+   "display_font": "RoundHog",
+   "body_font": "RoundHog",
+   "mono_font": "Source Code Pro",
+   "display_font_loaded": true,
+   "emitted_font_faces": 9,
+   "h1": {
+    "size": "36px",
+    "weight": 800,
+    "line_height": "40px",
+    "letter_spacing": "-0.9px"
+   },
+   "body": {
+    "size": "17px",
+    "weight": 500,
+    "line_height": "25.5px",
+    "letter_spacing": "0px"
+   }
+  },
+  "geometry": {
+   "button_radius": "8px",
+   "button_padding": "14px 23px",
+   "button_shadow": "none",
+   "card_radius": "6px",
+   "card_padding": "16px",
+   "card_shadow": "rgba(14, 18, 22, 0.35) 0px 10px 38px -10px, rgba(14, 18, 22, 0.2) 0px 10px 20px -15px",
+   "spacing": {
+    "xs": "6px",
+    "sm": "14px",
+    "md": "24px",
+    "lg": "44px",
+    "xl": "56px"
+   },
+   "shadows": {
+    "sm": "rgba(0, 0, 0, 0.25) 0px 25px 50px -12px",
+    "md": "none",
+    "lg": "none",
+    "xl": "none",
+    "inner": "rgba(0, 0, 0, 0.25) 0px 0px 0px 0.5px inset, rgba(0, 0, 0, 0.25) 0px 1px 2px 0px"
+   }
+  },
+  "wcag": [
+   {
+    "pair": "Ink on Canvas",
+    "fg": "#374151",
+    "bg": "#eeefe9",
+    "ratio": 8.91,
+    "grade": "AAA",
+    "wcag_aa": true,
+    "wcag_aa_large": true,
+    "wcag_aaa": true
+   },
+   {
+    "pair": "Ink on Card Surface",
+    "fg": "#374151",
+    "bg": "#ffffff",
+    "ratio": 10.31,
+    "grade": "AAA",
+    "wcag_aa": true,
+    "wcag_aa_large": true,
+    "wcag_aaa": true
+   },
+   {
+    "pair": "CTA Ink on CTA Bg",
+    "fg": "#000000",
+    "bg": "#cd8407",
+    "ratio": 6.9,
+    "grade": "AA",
+    "wcag_aa": true,
+    "wcag_aa_large": true,
+    "wcag_aaa": false
+   },
+   {
+    "pair": "Accent on Canvas",
+    "fg": "#cd8407",
+    "bg": "#eeefe9",
+    "ratio": 2.63,
+    "grade": "FAIL",
+    "wcag_aa": false,
+    "wcag_aa_large": false,
+    "wcag_aaa": false
+   }
+  ],
+  "empirical_metrics": {
+   "baseline_polarity": "light",
+   "baseline_delta_e_2000": {
+    "canvas": 4.68,
+    "surface": 1.62,
+    "ink": 13.65,
+    "accent": 63.36,
+    "cta_bg": 63.36
+   },
+   "baseline_mean_delta_e": 29.33,
+   "token_coverage_extracted": 8,
+   "token_coverage_total": 8,
+   "token_coverage_missing": [],
+   "skill_bytes": 2102,
+   "skill_est_tokens": 526,
+   "full_bundle_est_tokens": 4474,
+   "raw_context_json_bytes": 15244,
+   "raw_context_json_est_tokens": 3811,
+   "json_to_skill_compression_pct": 86.2
+  },
+  "anti_slop_rules": [
+   "NEVER force an unsolicited dark-mode neon theme; preserve the native light canvas #eeefe9 (OKLCH L=0.95).",
+   "NEVER apply blurry drop shadows (shadow-lg / shadow-xl); md, lg, xl are explicitly none — separate layers with 1px #bfc1b7 borders and subtle inner hairline (rgba(0, 0, 0, 0.25) 0px 0px 0px 0.5px inset, rgba(0, 0, 0, 0.25) 0px 1px 2px 0px).",
+   "NEVER render display headings at default 0px tracking or generic bold 700 — H1 uses weight 800 and tight tracking (-0.9px).",
+   "NEVER introduce generic purple/indigo gradients (from-indigo-500 to-purple-600) or glowing orbs — anchor accents to #cd8407."
+  ],
+  "font_faces": [
+   {
+    "family": "RoundHog",
+    "url": "https://media.brand.dev/fonts/a6f9e44d70f520d6ccf32fa614b407dd9d4c6c3e98256f66e3e3f3a0dc6c9b02.woff2",
+    "proxy_url": "/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2Fa6f9e44d70f520d6ccf32fa614b407dd9d4c6c3e98256f66e3e3f3a0dc6c9b02.woff2",
+    "format": "woff2",
+    "weight": "400",
+    "style": "normal"
+   },
+   {
+    "family": "RoundHog",
+    "url": "https://media.brand.dev/fonts/37b25c513ea510cc88daa558e23aaafe47f26157965284036217e0598bf8184d.woff2",
+    "proxy_url": "/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F37b25c513ea510cc88daa558e23aaafe47f26157965284036217e0598bf8184d.woff2",
+    "format": "woff2",
+    "weight": "400",
+    "style": "italic"
+   },
+   {
+    "family": "RoundHog",
+    "url": "https://media.brand.dev/fonts/c017f1fa92a1a66fd2e84f6143a23d800cc5609c457085c3ea4ec35005a94c3b.woff2",
+    "proxy_url": "/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2Fc017f1fa92a1a66fd2e84f6143a23d800cc5609c457085c3ea4ec35005a94c3b.woff2",
+    "format": "woff2",
+    "weight": "500",
+    "style": "normal"
+   },
+   {
+    "family": "RoundHog",
+    "url": "https://media.brand.dev/fonts/d3f576af558bcc07ba4742718663cbe9549d5e6add6b6e1f2dc83f5664012826.woff2",
+    "proxy_url": "/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2Fd3f576af558bcc07ba4742718663cbe9549d5e6add6b6e1f2dc83f5664012826.woff2",
+    "format": "woff2",
+    "weight": "700",
+    "style": "normal"
+   },
+   {
+    "family": "Source Code Pro",
+    "url": "https://fonts.gstatic.com/s/sourcecodepro/v32/HI_diYsKILxRpg3hIP6sJ7fM7PqPMcMnZFqUwX28DJKQhM5hTXUcdJg.ttf",
+    "proxy_url": "https://fonts.gstatic.com/s/sourcecodepro/v32/HI_diYsKILxRpg3hIP6sJ7fM7PqPMcMnZFqUwX28DJKQhM5hTXUcdJg.ttf",
+    "format": "truetype",
+    "weight": "300",
+    "style": "normal"
+   },
+   {
+    "family": "Source Code Pro",
+    "url": "https://fonts.gstatic.com/s/sourcecodepro/v32/HI_diYsKILxRpg3hIP6sJ7fM7PqPMcMnZFqUwX28DP6QhM5hTXUcdJg.ttf",
+    "proxy_url": "https://fonts.gstatic.com/s/sourcecodepro/v32/HI_diYsKILxRpg3hIP6sJ7fM7PqPMcMnZFqUwX28DP6QhM5hTXUcdJg.ttf",
+    "format": "truetype",
+    "weight": "500",
+    "style": "normal"
+   },
+   {
+    "family": "Source Code Pro",
+    "url": "https://fonts.gstatic.com/s/sourcecodepro/v32/HI_diYsKILxRpg3hIP6sJ7fM7PqPMcMnZFqUwX28DBKXhM5hTXUcdJg.ttf",
+    "proxy_url": "https://fonts.gstatic.com/s/sourcecodepro/v32/HI_diYsKILxRpg3hIP6sJ7fM7PqPMcMnZFqUwX28DBKXhM5hTXUcdJg.ttf",
+    "format": "truetype",
+    "weight": "600",
+    "style": "normal"
+   },
+   {
+    "family": "Source Code Pro",
+    "url": "https://fonts.gstatic.com/s/sourcecodepro/v32/HI_diYsKILxRpg3hIP6sJ7fM7PqPMcMnZFqUwX28DCuXhM5hTXUcdJg.ttf",
+    "proxy_url": "https://fonts.gstatic.com/s/sourcecodepro/v32/HI_diYsKILxRpg3hIP6sJ7fM7PqPMcMnZFqUwX28DCuXhM5hTXUcdJg.ttf",
+    "format": "truetype",
+    "weight": "700",
+    "style": "normal"
+   },
+   {
+    "family": "Source Code Pro",
+    "url": "https://media.brand.dev/fonts/82671b2d0d4adc1e5e8155b381a1e425ee3f1ac39fa6028b6d2e778b066c2189.woff2",
+    "proxy_url": "/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F82671b2d0d4adc1e5e8155b381a1e425ee3f1ac39fa6028b6d2e778b066c2189.woff2",
+    "format": "woff2",
+    "weight": "400",
+    "style": "normal"
+   }
+  ]
+ }
+}

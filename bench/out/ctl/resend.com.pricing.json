@@ -1,0 +1,20 @@
+{
+ "url": "https://resend.com/pricing",
+ "heading_font": "Inter Website",
+ "body_font": "Inter Website",
+ "h1_px": 76.8,
+ "button_radius": 16,
+ "card_radius": 16,
+ "n_buttons": 1,
+ "n_cards": 8,
+ "height": 2700,
+ "title": "Pricing · Resend",
+ "ground": [
+  0,
+  0,
+  0
+ ],
+ "ground_share": 0.862,
+ "chromatic_share": 0,
+ "chromatic": []
+}

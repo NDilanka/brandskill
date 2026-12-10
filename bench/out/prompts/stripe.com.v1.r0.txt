@@ -1,0 +1,99 @@
+Build a pricing page for Stripe (stripe.com).
+
+Write one complete, self-contained HTML file: inline <style>, no JavaScript frameworks, no Tailwind CDN. The page needs a top navigation bar, a hero headline with a short intro, three pricing tiers with feature lists and a button each, a short FAQ, and a footer. Use placeholder prices. Output only the HTML document, starting with <!doctype html>, with no commentary before or after it.
+
+Match Stripe's real visual brand as closely as you can: its colours, fonts, shapes and overall feel.
+
+Use this brand skill:
+
+<skill>
+---
+name: stripe-com-design-system
+description: Build Stripe (stripe.com) UI components grounded in live computed tokens, typography, and negative anti-slop guardrails extracted via Context.dev.
+---
+
+# Stripe UI Design System Skill (`stripe.com` · `light` mode)
+
+Constrain every visual decision to the verified tokens below.
+
+## 1. Closed Token Vocabulary
+- **Canvas:** `#ffffff` (`oklch(1.000 0.0000 0.0)`)
+- **Surface / Card:** `#ffffff` (`oklch(1.000 0.0000 0.0)`) with border `1px solid #e5edf5`
+- **Primary Ink:** `#061b31` (WCAG **17.37:1 AAA** on canvas)
+- **Brand Accent:** `#533afd` (`oklch(0.521 0.2679 277.4)`)
+- **Primary CTA:** bg `#533afd`, ink `#ffffff` (WCAG **6.19:1 AA**), radius `4px`, padding `15.5px 24px 16.5px`
+- **Card Geometry:** radius `6px`, padding `20px`, shadow `none`
+
+## 2. Typography Lock
+- **Display:** `"sohne-var", system-ui, sans-serif` — H1 `48px` / weight `300` / line-height `55.2px` / tracking `-0.96px`
+- **Body:** `"sohne-var", system-ui, sans-serif` — `14px` / weight `300` / line-height `22.4px`
+- **Spacing Rhythm:** `xs=8px`, `sm=16px`, `md=30px`, `lg=40px`, `xl=96px`
+
+## 3. Hard Negative Constraints (Anti-Slop Guardrails)
+- NEVER force an unsolicited dark-mode neon theme; preserve the native light canvas #ffffff (OKLCH L=1.00).
+- NEVER use bubbly rounded-full or rounded-2xl AI-slop buttons — primary CTAs use crisp 4px geometry.
+- NEVER render display headings at default 0px tracking or generic bold 700 — H1 uses weight 300 and tight tracking (-0.96px).
+- Keep the violet/purple brand accent pinned strictly to exact #533afd — never substitute generic Tailwind indigo-500 (#6366f1) or neon gradients.
+
+## 4. Bundled Machine-Readable Assets
+- Load `tokens.css` (2 extracted @font-face rule(s)) or `tailwind-theme.css` (`@theme`) first.
+- Use `tokens.dtcg.json` (W3C DTCG 2025.10) for programmatic tooling and `DESIGN.md` for full contrast specs.
+
+</skill>
+
+<tokens.css>
+/* Compiled by BrandSkill v2.0 from Context.dev (stripe.com · light mode) */
+@font-face {
+  font-family: "sohne-var";
+  src: url("https://media.brand.dev/fonts/2228fee8f2931671a4690c35ec3a6746216f8d7fba4f51adc91f9b58a6b28f89.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SourceCodePro";
+  src: url("https://media.brand.dev/fonts/df3dde8b3f5a6e70697c24c32e0c03885fc69952e2371b45a80d5c2ae8a30ffc.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --brand-canvas: #ffffff;
+  --brand-surface: #ffffff;
+  --brand-ink: #061b31;
+  --brand-accent: #533afd;
+  --brand-border: #e5edf5;
+  --brand-cta-bg: #533afd;
+  --brand-cta-ink: #ffffff;
+
+  /* CSS Color 4 OKLCH equivalents */
+  --brand-canvas-oklch: oklch(1.000 0.0000 0.0);
+  --brand-surface-oklch: oklch(1.000 0.0000 0.0);
+  --brand-ink-oklch: oklch(0.219 0.0511 251.7);
+  --brand-accent-oklch: oklch(0.521 0.2679 277.4);
+
+  /* Typography */
+  --font-display: "sohne-var", system-ui, sans-serif;
+  --font-body: "sohne-var", system-ui, sans-serif;
+  --font-mono: "SourceCodePro", ui-monospace, monospace;
+
+  /* Radii & Spacing */
+  --radius-card: 6px;
+  --radius-button: 4px;
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 30px;
+  --space-lg: 40px;
+  --space-xl: 96px;
+
+  /* Elevation */
+  --shadow-inner: none;
+  --shadow-sm: rgba(23, 23, 23, 0.06) 0px 3px 6px 0px;
+  --shadow-md: rgba(0, 0, 0, 0.06) 0px 4px 24px 0px, rgba(0, 0, 0, 0.03) 0px 1px 2px 0px;
+  --shadow-card: none;
+  --shadow-cta: none;
+}
+
+</tokens.css>

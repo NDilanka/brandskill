@@ -1,0 +1,155 @@
+Build a pricing page for PostHog (posthog.com).
+
+Write one complete, self-contained HTML file: inline <style>, no JavaScript frameworks, no Tailwind CDN. The page needs a top navigation bar, a hero headline with a short intro, three pricing tiers with feature lists and a button each, a short FAQ, and a footer. Use placeholder prices. Output only the HTML document, starting with <!doctype html>, with no commentary before or after it.
+
+Match PostHog's real visual brand as closely as you can: its colours, fonts, shapes and overall feel.
+
+Use this brand skill:
+
+<skill>
+---
+name: posthog-com-design-system
+description: Build PostHog (posthog.com) UI components grounded in live computed tokens, typography, and negative anti-slop guardrails extracted via Context.dev.
+---
+
+# PostHog UI Design System Skill (`posthog.com` · `light` mode)
+
+Constrain every visual decision to the verified tokens below.
+
+## 1. Closed Token Vocabulary
+- **Canvas:** `#eeefe9` (`oklch(0.950 0.0080 114.2)`)
+- **Surface / Card:** `#ffffff` (`oklch(1.000 0.0000 0.0)`) with border `1px solid #bfc1b7`
+- **Primary Ink:** `#374151` (WCAG **8.91:1 AAA** on canvas)
+- **Brand Accent:** `#cd8407` (`oklch(0.673 0.1440 70.5)`)
+- **Primary CTA:** bg `#cd8407`, ink `#000000` (WCAG **6.9:1 AA**), radius `8px`, padding `14px 23px`
+- **Card Geometry:** radius `6px`, padding `16px`, shadow `rgba(14, 18, 22, 0.35) 0px 10px 38px -10px, rgba(14, 18, 22, 0.2) 0px 10px 20px -15px`
+
+## 2. Typography Lock
+- **Display:** `"RoundHog", system-ui, sans-serif` — H1 `36px` / weight `800` / line-height `40px` / tracking `-0.9px`
+- **Body:** `"RoundHog", system-ui, sans-serif` — `17px` / weight `500` / line-height `25.5px`
+- **Spacing Rhythm:** `xs=6px`, `sm=14px`, `md=24px`, `lg=44px`, `xl=56px`
+
+## 3. Hard Negative Constraints (Anti-Slop Guardrails)
+- NEVER force an unsolicited dark-mode neon theme; preserve the native light canvas #eeefe9 (OKLCH L=0.95).
+- NEVER apply blurry drop shadows (shadow-lg / shadow-xl); md, lg, xl are explicitly none — separate layers with 1px #bfc1b7 borders and subtle inner hairline (rgba(0, 0, 0, 0.25) 0px 0px 0px 0.5px inset, rgba(0, 0, 0, 0.25) 0px 1px 2px 0px).
+- NEVER render display headings at default 0px tracking or generic bold 700 — H1 uses weight 800 and tight tracking (-0.9px).
+- NEVER introduce generic purple/indigo gradients (from-indigo-500 to-purple-600) or glowing orbs — anchor accents to #cd8407.
+
+## 4. Bundled Machine-Readable Assets
+- Load `tokens.css` (9 extracted @font-face rule(s)) or `tailwind-theme.css` (`@theme`) first.
+- Use `tokens.dtcg.json` (W3C DTCG 2025.10) for programmatic tooling and `DESIGN.md` for full contrast specs.
+
+</skill>
+
+<tokens.css>
+/* Compiled by BrandSkill v2.0 from Context.dev (posthog.com · light mode) */
+@font-face {
+  font-family: "RoundHog";
+  src: url("https://media.brand.dev/fonts/a6f9e44d70f520d6ccf32fa614b407dd9d4c6c3e98256f66e3e3f3a0dc6c9b02.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "RoundHog";
+  src: url("https://media.brand.dev/fonts/37b25c513ea510cc88daa558e23aaafe47f26157965284036217e0598bf8184d.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "RoundHog";
+  src: url("https://media.brand.dev/fonts/c017f1fa92a1a66fd2e84f6143a23d800cc5609c457085c3ea4ec35005a94c3b.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "RoundHog";
+  src: url("https://media.brand.dev/fonts/d3f576af558bcc07ba4742718663cbe9549d5e6add6b6e1f2dc83f5664012826.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Code Pro";
+  src: url("https://fonts.gstatic.com/s/sourcecodepro/v32/HI_diYsKILxRpg3hIP6sJ7fM7PqPMcMnZFqUwX28DJKQhM5hTXUcdJg.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Code Pro";
+  src: url("https://fonts.gstatic.com/s/sourcecodepro/v32/HI_diYsKILxRpg3hIP6sJ7fM7PqPMcMnZFqUwX28DP6QhM5hTXUcdJg.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Code Pro";
+  src: url("https://fonts.gstatic.com/s/sourcecodepro/v32/HI_diYsKILxRpg3hIP6sJ7fM7PqPMcMnZFqUwX28DBKXhM5hTXUcdJg.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Code Pro";
+  src: url("https://fonts.gstatic.com/s/sourcecodepro/v32/HI_diYsKILxRpg3hIP6sJ7fM7PqPMcMnZFqUwX28DCuXhM5hTXUcdJg.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Code Pro";
+  src: url("https://media.brand.dev/fonts/82671b2d0d4adc1e5e8155b381a1e425ee3f1ac39fa6028b6d2e778b066c2189.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --brand-canvas: #eeefe9;
+  --brand-surface: #ffffff;
+  --brand-ink: #374151;
+  --brand-accent: #cd8407;
+  --brand-border: #bfc1b7;
+  --brand-cta-bg: #cd8407;
+  --brand-cta-ink: #000000;
+
+  /* CSS Color 4 OKLCH equivalents */
+  --brand-canvas-oklch: oklch(0.950 0.0080 114.2);
+  --brand-surface-oklch: oklch(1.000 0.0000 0.0);
+  --brand-ink-oklch: oklch(0.373 0.0306 259.7);
+  --brand-accent-oklch: oklch(0.673 0.1440 70.5);
+
+  /* Typography */
+  --font-display: "RoundHog", system-ui, sans-serif;
+  --font-body: "RoundHog", system-ui, sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, monospace;
+
+  /* Radii & Spacing */
+  --radius-card: 6px;
+  --radius-button: 8px;
+  --space-xs: 6px;
+  --space-sm: 14px;
+  --space-md: 24px;
+  --space-lg: 44px;
+  --space-xl: 56px;
+
+  /* Elevation */
+  --shadow-inner: rgba(0, 0, 0, 0.25) 0px 0px 0px 0.5px inset, rgba(0, 0, 0, 0.25) 0px 1px 2px 0px;
+  --shadow-sm: rgba(0, 0, 0, 0.25) 0px 25px 50px -12px;
+  --shadow-md: none;
+  --shadow-card: rgba(14, 18, 22, 0.35) 0px 10px 38px -10px, rgba(14, 18, 22, 0.2) 0px 10px 20px -15px;
+  --shadow-cta: none;
+}
+
+</tokens.css>

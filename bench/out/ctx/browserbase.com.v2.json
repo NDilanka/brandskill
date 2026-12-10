@@ -1,0 +1,207 @@
+{
+ "skill_md": "---\nname: browserbase-com-design-system\ndescription: Build UI that looks like Browserbase (browserbase.com). Use for any page, component or mockup in the Browserbase brand. Ships paste-ready CSS with working brand fonts, colour roles, component recipes and a finish checklist, measured live via Context.dev.\n---\n\n# Browserbase brand skill (`browserbase.com` · light mode)\n\nWork in this order: paste section 1 into the page, build with the roles in sections 2 and 3, then run the checklist in section 5 before you finish.\n\n## 1. Paste this first\nPut this CSS at the top of the page's stylesheet. The font URLs are CORS-enabled, so the real brand fonts load on any site. Use the `.btn-primary`, `.btn-secondary` and `.card` classes instead of inventing new component styles.\n\n```css\n@font-face {\n  font-family: \"plain\";\n  src: url(\"https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2Fa20a102a390a5bb64688bb61f6545f2732ed64d8c9543deaea16152c61e6db51.woff2\") format(\"woff2\");\n  font-weight: 400;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"plain\";\n  src: url(\"https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F40d45ad6af6cf938faace7293792b689ec69b74fe6094d8a16937448835b2bb3.woff2\") format(\"woff2\");\n  font-weight: 500;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"plain\";\n  src: url(\"https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F8589c0b1c43b01c9b6796255e655829ac39081a275c20540dd91dc4b1bade93c.woff2\") format(\"woff2\");\n  font-weight: 700;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"gtStandardMono\";\n  src: url(\"https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F521593eca0cabbca965df1b8ddb7448707e8d70399fa18d445a873559f9d5fcd.woff2\") format(\"woff2\");\n  font-weight: 400;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"gtStandardMono\";\n  src: url(\"https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F0d11fd2dd0378dda2b118e06c0a9ae13e0ff3503a8d84a9691c5f74dd1c13146.woff2\") format(\"woff2\");\n  font-weight: 700;\n  font-style: normal;\n  font-display: swap;\n}\n\n:root {\n  --brand-canvas: #ffffff;\n  --brand-surface: #ffffff;\n  --brand-ink: #000000;\n  --brand-accent: #ff4500;\n  --brand-accent-text: #000000;\n  --brand-border: #e5e7eb;\n  --brand-cta-bg: #000000;\n  --brand-cta-ink: #ffffff;\n  --font-display: system-ui, -apple-system, \"Segoe UI\", sans-serif;\n  --font-body: \"plain\", system-ui, sans-serif;\n  --font-mono: \"gtStandardMono\", ui-monospace, monospace;\n  --radius-button: 99px;\n  --radius-card: 8px;\n  --space-xs: 6px; --space-sm: 14px; --space-md: 24px; --space-lg: 80px; --space-xl: 118px;\n}\nhtml, body { background: var(--brand-canvas); color: var(--brand-ink); }\nbody { font-family: var(--font-body); font-size: 20px; font-weight: 500; line-height: 30px; letter-spacing: 0.4px; }\nh1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: 0px; }\nh1 { font-size: clamp(32px, 5vw, 45px); line-height: 1.2; }\na { color: var(--brand-accent-text); }\n.btn-primary { background: var(--brand-cta-bg); color: var(--brand-cta-ink); border: 0; border-radius: var(--radius-button); padding: 14px 18px; box-shadow: none; font: inherit; font-weight: 500; }\n.btn-secondary { background: transparent; color: var(--brand-ink); border: 1px solid var(--brand-border); border-radius: var(--radius-button); padding: 14px 18px; font: inherit; }\n.card { background: var(--brand-surface); border: 1px solid var(--brand-border); border-radius: var(--radius-card); padding: 16px; box-shadow: none; }\n```\n\n## 2. Colour roles\n- **Canvas** `#ffffff` fills the page. This is a light brand: do not switch to a dark theme.\n- **Surface** `#ffffff` is for cards and panels, separated by `1px solid #e5e7eb` borders.\n- **Ink** `#000000` is for all text. For secondary text, lower the opacity of ink; do not introduce a new grey.\n- **Accent** `#ff4500` is a highlight, not a fill: links, focus rings, small labels. Never use it for section backgrounds, large panels or gradients.\n- **Primary button** `#000000` with `#ffffff` text. Use one primary button per screen; everything else is `.btn-secondary`.\n- **Allowed colours:** `#ffffff`, `#000000`, `#ff4500`, `#040404`, `#fc946c`. Any other hue is off-brand.\n\n## 3. Type, shape and space\n- **Display:** not verified (the site reported the browser default `Times New Roman`, so extraction failed). Use the neutral stack in section 1 and never use Times or another serif unless the brand clearly does.\n- **Body:** `plain` at `20px` / `30px`, weight `500`.\n- **Radius:** buttons `99px`, cards `8px`. Do not use other radii.\n- **Spacing scale:** 6px, 14px, 24px, 80px, 118px. Section padding uses the two largest steps.\n- **Elevation:** card shadow `none`. No large blurred shadows.\n\n## 4. Never\n- NEVER force an unsolicited dark-mode neon theme; preserve the native light canvas #ffffff (OKLCH L=1.00).\n- NEVER apply blurry drop shadows (shadow-lg / shadow-xl); md, lg, xl are explicitly none — separate layers with 1px #e5e7eb borders.\n- NEVER flood primary CTA buttons with brand accent (#ff4500) — primary CTAs use #000000 with #ffffff ink; reserve #ff4500 strictly for focused highlights.\n- NEVER introduce generic purple/indigo gradients (from-indigo-500 to-purple-600) or glowing orbs — anchor accents to #ff4500.\n- Never use emoji as icons, stock gradient meshes, or glassmorphism unless the brand already does.\n\n## 5. Check before you finish\n- [ ] The section 1 CSS is in the page, and the H1's computed font-family starts with the display font.\n- [ ] The page background is `#ffffff` and the text is `#000000`.\n- [ ] Every colour in your CSS is in the allowed list in section 2.\n- [ ] Buttons are `99px` and cards are `8px`.\n- [ ] The accent appears only in the roles listed in section 2.\n",
+ "tokens_css": "/* Compiled by BrandSkill v2.0 from Context.dev (browserbase.com · light mode) */\n@font-face {\n  font-family: \"plain\";\n  src: url(\"https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2Fa20a102a390a5bb64688bb61f6545f2732ed64d8c9543deaea16152c61e6db51.woff2\") format(\"woff2\");\n  font-weight: 400;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"plain\";\n  src: url(\"https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F40d45ad6af6cf938faace7293792b689ec69b74fe6094d8a16937448835b2bb3.woff2\") format(\"woff2\");\n  font-weight: 500;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"plain\";\n  src: url(\"https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F8589c0b1c43b01c9b6796255e655829ac39081a275c20540dd91dc4b1bade93c.woff2\") format(\"woff2\");\n  font-weight: 700;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"gtStandardMono\";\n  src: url(\"https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F521593eca0cabbca965df1b8ddb7448707e8d70399fa18d445a873559f9d5fcd.woff2\") format(\"woff2\");\n  font-weight: 400;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"gtStandardMono\";\n  src: url(\"https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F0d11fd2dd0378dda2b118e06c0a9ae13e0ff3503a8d84a9691c5f74dd1c13146.woff2\") format(\"woff2\");\n  font-weight: 700;\n  font-style: normal;\n  font-display: swap;\n}\n\n:root {\n  --brand-canvas: #ffffff;\n  --brand-surface: #ffffff;\n  --brand-ink: #000000;\n  --brand-accent: #ff4500;\n  --brand-border: #e5e7eb;\n  --brand-cta-bg: #000000;\n  --brand-cta-ink: #ffffff;\n\n  /* CSS Color 4 OKLCH equivalents */\n  --brand-canvas-oklch: oklch(1.000 0.0000 0.0);\n  --brand-surface-oklch: oklch(1.000 0.0000 0.0);\n  --brand-ink-oklch: oklch(0.000 0.0000 0.0);\n  --brand-accent-oklch: oklch(0.660 0.2294 35.4);\n\n  /* Typography */\n  --font-display: \"Times New Roman\", system-ui, sans-serif;\n  --font-body: \"plain\", system-ui, sans-serif;\n  --font-mono: \"gtStandardMono\", ui-monospace, monospace;\n\n  /* Radii & Spacing */\n  --radius-card: 8px;\n  --radius-button: 99px;\n  --space-xs: 6px;\n  --space-sm: 14px;\n  --space-md: 24px;\n  --space-lg: 80px;\n  --space-xl: 118px;\n\n  /* Elevation */\n  --shadow-inner: none;\n  --shadow-sm: rgba(0, 0, 0, 0.15) 0px 3.97576px 7.95152px 0px;\n  --shadow-md: none;\n  --shadow-card: none;\n  --shadow-cta: none;\n}\n",
+ "design_md": "# Browserbase — Computed Design System Specification (`browserbase.com`)\n\n> Extracted live via **Context.dev** (`brand.retrieve` + `web.extractStyleguide`, mode: `light`) and compiled to W3C DTCG 2025.10 + CSS Color 4 OKLCH.\n\n## 1. Brand Identity\n- **Brand:** Browserbase (`browserbase.com`)\n- **Summary:** Browserbase provides cloud browsers and APIs that enable AI agents to search, fetch information from, and interact with websites like humans. Its platform supports authentication, dynamic content, forms, logins, and...\n- **Primary Logo:** https://media.brand.dev/def5462e-8be2-437e-bbea-55cbadf93560.svg\n\n## 2. Semantic Color Tokens (Hex + CSS Color 4 OKLCH)\n| Role | Hex / Value | OKLCH |\n|---|---|---|\n| Canvas (`--brand-canvas`) | `#ffffff` | `oklch(1.000 0.0000 0.0)` |\n| Surface (`--brand-surface`) | `#ffffff` | `oklch(1.000 0.0000 0.0)` |\n| Primary Ink (`--brand-ink`) | `#000000` | `oklch(0.000 0.0000 0.0)` |\n| Brand Accent (`--brand-accent`) | `#ff4500` | `oklch(0.660 0.2294 35.4)` |\n| Primary CTA (`--brand-cta-bg`) | `#000000` | `oklch(0.000 0.0000 0.0)` |\n| Primary CTA Ink (`--brand-cta-ink`) | `#ffffff` | `oklch(1.000 0.0000 0.0)` |\n| Hairline Border (`--brand-border`) | `#e5e7eb` | — |\n\n## 3. WCAG 2.1 Contrast Verification (SC 1.4.3)\n| Pair | Tokens | Ratio | Grade |\n|---|---|---:|---|\n| Ink on Canvas | `#000000` on `#ffffff` | **21:1** | **AAA** |\n| Ink on Card Surface | `#000000` on `#ffffff` | **21:1** | **AAA** |\n| CTA Ink on CTA Bg | `#ffffff` on `#000000` | **21:1** | **AAA** |\n| Accent on Canvas | `#ff4500` on `#ffffff` | **3.44:1** | **AA-Large** |\n\n## 4. Computed Typography & Component Geometry\n- **Display Font:** `Times New Roman` (fallback stack)\n- **Body Font:** `plain` | **Mono Font:** `gtStandardMono`\n- **H1:** `45px` / weight `700` / line-height `54px` / tracking `0px`\n- **Body:** `20px` / weight `500` / line-height `30px`\n- **Primary CTA:** radius `99px`, padding `14px 18px`, shadow `none`\n- **Secondary CTA:** bg `#c5d3e8`, radius `99px`\n- **Card:** radius `8px`, padding `16px`, border `1px solid #e5e7eb`, shadow `none`\n- **Spacing Scale:** `xs=6px`, `sm=14px`, `md=24px`, `lg=80px`, `xl=118px`\n",
+ "audit": {
+  "domain": "browserbase.com",
+  "title": "Browserbase",
+  "mode": "light",
+  "requested_mode": "auto",
+  "mode_enforced_by_site": false,
+  "logo_url": "https://media.brand.dev/def5462e-8be2-437e-bbea-55cbadf93560.svg",
+  "logo_mode": "light",
+  "logo_is_svg": true,
+  "slogan": "Give your agents access to the whole web.",
+  "description": "Browserbase provides cloud browsers and APIs that enable AI agents to search, fetch information from, and interact with websites like humans. Its platform supports authentication, dynamic content, forms, logins, and...",
+  "extract_latency_sec": 0,
+  "colors": {
+   "canvas": "#ffffff",
+   "canvas_oklch": "oklch(1.000 0.0000 0.0)",
+   "surface": "#ffffff",
+   "surface_oklch": "oklch(1.000 0.0000 0.0)",
+   "ink": "#000000",
+   "ink_oklch": "oklch(0.000 0.0000 0.0)",
+   "raw_ink": "#000000",
+   "ink_sanitized": false,
+   "ink_sanitize_reason": null,
+   "accent": "#ff4500",
+   "accent_oklch": "oklch(0.660 0.2294 35.4)",
+   "accent_text_safe": "#000000",
+   "border": "#e5e7eb",
+   "cta_bg": "#000000",
+   "cta_bg_oklch": "oklch(0.000 0.0000 0.0)",
+   "cta_ink": "#ffffff",
+   "cta_ink_oklch": "oklch(1.000 0.0000 0.0)",
+   "palette": [
+    {
+     "hex": "#ff4500",
+     "name": "Red Dit",
+     "oklch": "oklch(0.660 0.2294 35.4)"
+    },
+    {
+     "hex": "#040404",
+     "name": "Armor Wash",
+     "oklch": "oklch(0.107 0.0000 0.0)"
+    },
+    {
+     "hex": "#fc946c",
+     "name": "Autumn Arrival",
+     "oklch": "oklch(0.768 0.1369 41.5)"
+    }
+   ]
+  },
+  "typography": {
+   "display_font": "Times New Roman",
+   "body_font": "plain",
+   "mono_font": "gtStandardMono",
+   "display_font_loaded": false,
+   "emitted_font_faces": 5,
+   "h1": {
+    "size": "45px",
+    "weight": 700,
+    "line_height": "54px",
+    "letter_spacing": "0px"
+   },
+   "body": {
+    "size": "20px",
+    "weight": 500,
+    "line_height": "30px",
+    "letter_spacing": "0.4px"
+   }
+  },
+  "geometry": {
+   "button_radius": "99px",
+   "button_padding": "14px 18px",
+   "button_shadow": "none",
+   "card_radius": "8px",
+   "card_padding": "16px",
+   "card_shadow": "none",
+   "spacing": {
+    "xs": "6px",
+    "sm": "14px",
+    "md": "24px",
+    "lg": "80px",
+    "xl": "118px"
+   },
+   "shadows": {
+    "sm": "rgba(0, 0, 0, 0.15) 0px 3.97576px 7.95152px 0px",
+    "md": "none",
+    "lg": "none",
+    "xl": "none",
+    "inner": "none"
+   }
+  },
+  "wcag": [
+   {
+    "pair": "Ink on Canvas",
+    "fg": "#000000",
+    "bg": "#ffffff",
+    "ratio": 21,
+    "grade": "AAA",
+    "wcag_aa": true,
+    "wcag_aa_large": true,
+    "wcag_aaa": true
+   },
+   {
+    "pair": "Ink on Card Surface",
+    "fg": "#000000",
+    "bg": "#ffffff",
+    "ratio": 21,
+    "grade": "AAA",
+    "wcag_aa": true,
+    "wcag_aa_large": true,
+    "wcag_aaa": true
+   },
+   {
+    "pair": "CTA Ink on CTA Bg",
+    "fg": "#ffffff",
+    "bg": "#000000",
+    "ratio": 21,
+    "grade": "AAA",
+    "wcag_aa": true,
+    "wcag_aa_large": true,
+    "wcag_aaa": true
+   },
+   {
+    "pair": "Accent on Canvas",
+    "fg": "#ff4500",
+    "bg": "#ffffff",
+    "ratio": 3.44,
+    "grade": "AA-Large",
+    "wcag_aa": false,
+    "wcag_aa_large": true,
+    "wcag_aaa": false
+   }
+  ],
+  "empirical_metrics": {
+   "baseline_polarity": "light",
+   "baseline_delta_e_2000": {
+    "canvas": 0,
+    "surface": 1.62,
+    "ink": 12.12,
+    "accent": 52.44,
+    "cta_bg": 41.37
+   },
+   "baseline_mean_delta_e": 21.51,
+   "token_coverage_extracted": 7,
+   "token_coverage_total": 8,
+   "token_coverage_missing": [
+    "display_font_file"
+   ],
+   "skill_bytes": 5965,
+   "skill_est_tokens": 1491,
+   "full_bundle_est_tokens": 4668,
+   "raw_context_json_bytes": 9119,
+   "raw_context_json_est_tokens": 2280,
+   "json_to_skill_compression_pct": 34.6
+  },
+  "anti_slop_rules": [
+   "NEVER force an unsolicited dark-mode neon theme; preserve the native light canvas #ffffff (OKLCH L=1.00).",
+   "NEVER apply blurry drop shadows (shadow-lg / shadow-xl); md, lg, xl are explicitly none — separate layers with 1px #e5e7eb borders.",
+   "NEVER flood primary CTA buttons with brand accent (#ff4500) — primary CTAs use #000000 with #ffffff ink; reserve #ff4500 strictly for focused highlights.",
+   "NEVER introduce generic purple/indigo gradients (from-indigo-500 to-purple-600) or glowing orbs — anchor accents to #ff4500."
+  ],
+  "font_faces": [
+   {
+    "family": "plain",
+    "url": "https://media.brand.dev/fonts/a20a102a390a5bb64688bb61f6545f2732ed64d8c9543deaea16152c61e6db51.woff2",
+    "proxy_url": "/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2Fa20a102a390a5bb64688bb61f6545f2732ed64d8c9543deaea16152c61e6db51.woff2",
+    "format": "woff2",
+    "weight": "400",
+    "style": "normal"
+   },
+   {
+    "family": "plain",
+    "url": "https://media.brand.dev/fonts/40d45ad6af6cf938faace7293792b689ec69b74fe6094d8a16937448835b2bb3.woff2",
+    "proxy_url": "/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F40d45ad6af6cf938faace7293792b689ec69b74fe6094d8a16937448835b2bb3.woff2",
+    "format": "woff2",
+    "weight": "500",
+    "style": "normal"
+   },
+   {
+    "family": "plain",
+    "url": "https://media.brand.dev/fonts/8589c0b1c43b01c9b6796255e655829ac39081a275c20540dd91dc4b1bade93c.woff2",
+    "proxy_url": "/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F8589c0b1c43b01c9b6796255e655829ac39081a275c20540dd91dc4b1bade93c.woff2",
+    "format": "woff2",
+    "weight": "700",
+    "style": "normal"
+   },
+   {
+    "family": "gtStandardMono",
+    "url": "https://media.brand.dev/fonts/521593eca0cabbca965df1b8ddb7448707e8d70399fa18d445a873559f9d5fcd.woff2",
+    "proxy_url": "/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F521593eca0cabbca965df1b8ddb7448707e8d70399fa18d445a873559f9d5fcd.woff2",
+    "format": "woff2",
+    "weight": "400",
+    "style": "normal"
+   },
+   {
+    "family": "gtStandardMono",
+    "url": "https://media.brand.dev/fonts/0d11fd2dd0378dda2b118e06c0a9ae13e0ff3503a8d84a9691c5f74dd1c13146.woff2",
+    "proxy_url": "/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F0d11fd2dd0378dda2b118e06c0a9ae13e0ff3503a8d84a9691c5f74dd1c13146.woff2",
+    "format": "woff2",
+    "weight": "700",
+    "style": "normal"
+   }
+  ]
+ }
+}

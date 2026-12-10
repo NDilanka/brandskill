@@ -1,0 +1,191 @@
+{
+ "skill_md": "---\nname: hatchet-run-design-system\ndescription: Build Hatchet (hatchet.run) UI components grounded in live computed tokens, typography, and negative anti-slop guardrails extracted via Context.dev.\n---\n\n# Hatchet UI Design System Skill (`hatchet.run` · `dark` mode)\n\nConstrain every visual decision to the verified tokens below.\n\n## 1. Closed Token Vocabulary\n- **Canvas:** `#0a1029` (`oklch(0.184 0.0515 270.5)`)\n- **Surface / Card:** `#0a1029` (`oklch(0.184 0.0515 270.5)`) with border `1px solid #374151`\n- **Primary Ink:** `#f3f6fb` (WCAG **17.32:1 AAA** on canvas)\n- **Brand Accent:** `#b1d1f6` (`oklch(0.850 0.0622 252.3)`)\n- **Primary CTA:** bg `#f3f6fb`, ink `#0a1029` (WCAG **17.32:1 AAA**), radius `0px`, padding `7px 16px`\n- **Card Geometry:** radius `8px`, padding `16px`, shadow `none`\n\n## 2. Typography Lock\n- **Display:** `\"judge-extended\", system-ui, sans-serif` — H1 `96px` / weight `400` / line-height `96px` / tracking `-1.92px`\n- **Body:** `\"monaspace-neon\", system-ui, sans-serif` — `15.84px` / weight `400` / line-height `25.34px`\n- **Spacing Rhythm:** `xs=8px`, `sm=16px`, `md=32px`, `lg=48px`, `xl=96px`\n\n## 3. Hard Negative Constraints (Anti-Slop Guardrails)\n- NEVER switch to a light canvas or generic Tailwind slate-900 (#0f172a); anchor strictly to #0a1029 (OKLCH L=0.18, C=0.0515).\n- NEVER apply blurry drop shadows (shadow-lg / shadow-xl); lg, xl are explicitly none — separate layers with 1px #374151 borders and subtle inner hairline (color(srgb 0.560784 0.662745 0.788235 / 0.22) 0px -1px 0px 0px inset).\n- NEVER use bubbly rounded-full or rounded-2xl AI-slop buttons — primary CTAs use crisp 0px geometry.\n- NEVER flood primary CTA buttons with brand accent (#b1d1f6) — primary CTAs use #f3f6fb with #0a1029 ink; reserve #b1d1f6 strictly for focused highlights.\n- NEVER render display headings at default 0px tracking or generic bold 700 — H1 uses weight 400 and tight tracking (-1.92px).\n- NEVER introduce generic purple/indigo gradients (from-indigo-500 to-purple-600) or glowing orbs — anchor accents to #b1d1f6.\n\n## 4. Bundled Machine-Readable Assets\n- Load `tokens.css` (3 extracted @font-face rule(s)) or `tailwind-theme.css` (`@theme`) first.\n- Use `tokens.dtcg.json` (W3C DTCG 2025.10) for programmatic tooling and `DESIGN.md` for full contrast specs.\n",
+ "tokens_css": "/* Compiled by BrandSkill v2.0 from Context.dev (hatchet.run · dark mode) */\n@font-face {\n  font-family: \"judge-extended\";\n  src: url(\"https://media.brand.dev/fonts/e059dfa30f37b7d13d526d79ae6cd8c427a0de9fd0d930fec85adcf0f4513cbd.woff2\") format(\"woff2\");\n  font-weight: 400;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"monaspace-neon\";\n  src: url(\"https://media.brand.dev/fonts/6569968f448ae856ab5b57dff1f13b109b220ca8e3f664169e135fcb5c4f0721.woff2\") format(\"woff2\");\n  font-weight: 200 800;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"terminal-departure\";\n  src: url(\"https://media.brand.dev/fonts/5b4fed1daa90708aa9c6ee1190abca9dc22164a1c1def0020386e46b61038cfb.woff2\") format(\"woff2\");\n  font-weight: 400;\n  font-style: normal;\n  font-display: swap;\n}\n\n:root {\n  --brand-canvas: #0a1029;\n  --brand-surface: #0a1029;\n  --brand-ink: #f3f6fb;\n  --brand-accent: #b1d1f6;\n  --brand-border: #374151;\n  --brand-cta-bg: #f3f6fb;\n  --brand-cta-ink: #0a1029;\n\n  /* CSS Color 4 OKLCH equivalents */\n  --brand-canvas-oklch: oklch(0.184 0.0515 270.5);\n  --brand-surface-oklch: oklch(0.184 0.0515 270.5);\n  --brand-ink-oklch: oklch(0.972 0.0074 260.7);\n  --brand-accent-oklch: oklch(0.850 0.0622 252.3);\n\n  /* Typography */\n  --font-display: \"judge-extended\", system-ui, sans-serif;\n  --font-body: \"monaspace-neon\", system-ui, sans-serif;\n  --font-mono: ui-monospace, monospace;\n\n  /* Radii & Spacing */\n  --radius-card: 8px;\n  --radius-button: 0px;\n  --space-xs: 8px;\n  --space-sm: 16px;\n  --space-md: 32px;\n  --space-lg: 48px;\n  --space-xl: 96px;\n\n  /* Elevation */\n  --shadow-inner: color(srgb 0.560784 0.662745 0.788235 / 0.22) 0px -1px 0px 0px inset;\n  --shadow-sm: color(srgb 0.784314 0.878431 0.290196 / 0.25) 0px 0px 0px 4px;\n  --shadow-md: rgba(0, 4, 20, 0.05) 0px 53px 105px 0px, rgba(0, 3, 15, 0.04) 0px 16px 31.6px 0px, rgba(0, 2, 10, 0.03) 0px 6.6px 13.2px 0px, rgba(0, 1, 5, 0.02) 0px 2.4px 4.8px 0px;\n  --shadow-card: none;\n  --shadow-cta: none;\n}\n",
+ "design_md": "# Hatchet — Computed Design System Specification (`hatchet.run`)\n\n> Extracted live via **Context.dev** (`brand.retrieve` + `web.extractStyleguide`, mode: `dark`) and compiled to W3C DTCG 2025.10 + CSS Color 4 OKLCH.\n\n## 1. Brand Identity\n- **Brand:** Hatchet (`hatchet.run`)\n- **Summary:** Hatchet is an orchestration platform that lets development teams build, schedule, and run reliable background tasks, AI agents, and complex workflows. It provides durable execution, cron jobs, event‑driven triggers...\n- **Primary Logo:** https://media.brand.dev/a7c18921-87ae-4aec-954c-a626cb279a65.svg\n\n## 2. Semantic Color Tokens (Hex + CSS Color 4 OKLCH)\n| Role | Hex / Value | OKLCH |\n|---|---|---|\n| Canvas (`--brand-canvas`) | `#0a1029` | `oklch(0.184 0.0515 270.5)` |\n| Surface (`--brand-surface`) | `#0a1029` | `oklch(0.184 0.0515 270.5)` |\n| Primary Ink (`--brand-ink`) | `#f3f6fb` | `oklch(0.972 0.0074 260.7)` |\n| Brand Accent (`--brand-accent`) | `#b1d1f6` | `oklch(0.850 0.0622 252.3)` |\n| Primary CTA (`--brand-cta-bg`) | `#f3f6fb` | `oklch(0.972 0.0074 260.7)` |\n| Primary CTA Ink (`--brand-cta-ink`) | `#0a1029` | `oklch(0.184 0.0515 270.5)` |\n| Hairline Border (`--brand-border`) | `#374151` | — |\n\n## 3. WCAG 2.1 Contrast Verification (SC 1.4.3)\n| Pair | Tokens | Ratio | Grade |\n|---|---|---:|---|\n| Ink on Canvas | `#f3f6fb` on `#0a1029` | **17.32:1** | **AAA** |\n| Ink on Card Surface | `#f3f6fb` on `#0a1029` | **17.32:1** | **AAA** |\n| CTA Ink on CTA Bg | `#0a1029` on `#f3f6fb` | **17.32:1** | **AAA** |\n| Accent on Canvas | `#b1d1f6` on `#0a1029` | **11.9:1** | **AAA** |\n\n## 4. Computed Typography & Component Geometry\n- **Display Font:** `judge-extended` (font file extracted)\n- **Body Font:** `monaspace-neon` | **Mono Font:** `ui-monospace`\n- **H1:** `96px` / weight `400` / line-height `96px` / tracking `-1.92px`\n- **Body:** `15.84px` / weight `400` / line-height `25.34px`\n- **Primary CTA:** radius `0px`, padding `7px 16px`, shadow `none`\n- **Secondary CTA:** bg `transparent`, radius `4px`\n- **Card:** radius `8px`, padding `16px`, border `1px solid #374151`, shadow `none`\n- **Spacing Scale:** `xs=8px`, `sm=16px`, `md=32px`, `lg=48px`, `xl=96px`\n",
+ "audit": {
+  "domain": "hatchet.run",
+  "title": "Hatchet",
+  "mode": "dark",
+  "requested_mode": "auto",
+  "mode_enforced_by_site": false,
+  "logo_url": "https://media.brand.dev/a7c18921-87ae-4aec-954c-a626cb279a65.svg",
+  "logo_mode": "light",
+  "logo_is_svg": true,
+  "slogan": "The orchestration engine for everything async: AI agents and pipelines.",
+  "description": "Hatchet is an orchestration platform that lets development teams build, schedule, and run reliable background tasks, AI agents, and complex workflows. It provides durable execution, cron jobs, event‑driven triggers...",
+  "extract_latency_sec": 0,
+  "colors": {
+   "canvas": "#0a1029",
+   "canvas_oklch": "oklch(0.184 0.0515 270.5)",
+   "surface": "#0a1029",
+   "surface_oklch": "oklch(0.184 0.0515 270.5)",
+   "ink": "#f3f6fb",
+   "ink_oklch": "oklch(0.972 0.0074 260.7)",
+   "raw_ink": "#f3f6fb",
+   "ink_sanitized": false,
+   "ink_sanitize_reason": null,
+   "accent": "#b1d1f6",
+   "accent_oklch": "oklch(0.850 0.0622 252.3)",
+   "accent_text_safe": "#b1d1f6",
+   "border": "#374151",
+   "cta_bg": "#f3f6fb",
+   "cta_bg_oklch": "oklch(0.972 0.0074 260.7)",
+   "cta_ink": "#0a1029",
+   "cta_ink_oklch": "oklch(0.184 0.0515 270.5)",
+   "palette": [
+    {
+     "hex": "#090a21",
+     "name": "Tristesse",
+     "oklch": "oklch(0.160 0.0475 277.7)"
+    },
+    {
+     "hex": "#a9c7e7",
+     "name": "Water Wash",
+     "oklch": "oklch(0.818 0.0557 250.2)"
+    },
+    {
+     "hex": "#5d748c",
+     "name": "Columbus",
+     "oklch": "oklch(0.550 0.0464 249.8)"
+    }
+   ]
+  },
+  "typography": {
+   "display_font": "judge-extended",
+   "body_font": "monaspace-neon",
+   "mono_font": "ui-monospace",
+   "display_font_loaded": true,
+   "emitted_font_faces": 3,
+   "h1": {
+    "size": "96px",
+    "weight": 400,
+    "line_height": "96px",
+    "letter_spacing": "-1.92px"
+   },
+   "body": {
+    "size": "15.84px",
+    "weight": 400,
+    "line_height": "25.34px",
+    "letter_spacing": "0px"
+   }
+  },
+  "geometry": {
+   "button_radius": "0px",
+   "button_padding": "7px 16px",
+   "button_shadow": "none",
+   "card_radius": "8px",
+   "card_padding": "16px",
+   "card_shadow": "none",
+   "spacing": {
+    "xs": "8px",
+    "sm": "16px",
+    "md": "32px",
+    "lg": "48px",
+    "xl": "96px"
+   },
+   "shadows": {
+    "sm": "color(srgb 0.784314 0.878431 0.290196 / 0.25) 0px 0px 0px 4px",
+    "md": "rgba(0, 4, 20, 0.05) 0px 53px 105px 0px, rgba(0, 3, 15, 0.04) 0px 16px 31.6px 0px, rgba(0, 2, 10, 0.03) 0px 6.6px 13.2px 0px, rgba(0, 1, 5, 0.02) 0px 2.4px 4.8px 0px",
+    "lg": "none",
+    "xl": "none",
+    "inner": "color(srgb 0.560784 0.662745 0.788235 / 0.22) 0px -1px 0px 0px inset"
+   }
+  },
+  "wcag": [
+   {
+    "pair": "Ink on Canvas",
+    "fg": "#f3f6fb",
+    "bg": "#0a1029",
+    "ratio": 17.32,
+    "grade": "AAA",
+    "wcag_aa": true,
+    "wcag_aa_large": true,
+    "wcag_aaa": true
+   },
+   {
+    "pair": "Ink on Card Surface",
+    "fg": "#f3f6fb",
+    "bg": "#0a1029",
+    "ratio": 17.32,
+    "grade": "AAA",
+    "wcag_aa": true,
+    "wcag_aa_large": true,
+    "wcag_aaa": true
+   },
+   {
+    "pair": "CTA Ink on CTA Bg",
+    "fg": "#0a1029",
+    "bg": "#f3f6fb",
+    "ratio": 17.32,
+    "grade": "AAA",
+    "wcag_aa": true,
+    "wcag_aa_large": true,
+    "wcag_aaa": true
+   },
+   {
+    "pair": "Accent on Canvas",
+    "fg": "#b1d1f6",
+    "bg": "#0a1029",
+    "ratio": 11.9,
+    "grade": "AAA",
+    "wcag_aa": true,
+    "wcag_aa_large": true,
+    "wcag_aaa": true
+   }
+  ],
+  "empirical_metrics": {
+   "baseline_polarity": "dark",
+   "baseline_delta_e_2000": {
+    "canvas": 3.33,
+    "surface": 8.88,
+    "ink": 1.68,
+    "accent": 28.45,
+    "cta_bg": 41.3
+   },
+   "baseline_mean_delta_e": 16.73,
+   "token_coverage_extracted": 8,
+   "token_coverage_total": 8,
+   "token_coverage_missing": [],
+   "skill_bytes": 2309,
+   "skill_est_tokens": 577,
+   "full_bundle_est_tokens": 4379,
+   "raw_context_json_bytes": 8055,
+   "raw_context_json_est_tokens": 2014,
+   "json_to_skill_compression_pct": 71.3
+  },
+  "anti_slop_rules": [
+   "NEVER switch to a light canvas or generic Tailwind slate-900 (#0f172a); anchor strictly to #0a1029 (OKLCH L=0.18, C=0.0515).",
+   "NEVER apply blurry drop shadows (shadow-lg / shadow-xl); lg, xl are explicitly none — separate layers with 1px #374151 borders and subtle inner hairline (color(srgb 0.560784 0.662745 0.788235 / 0.22) 0px -1px 0px 0px inset).",
+   "NEVER use bubbly rounded-full or rounded-2xl AI-slop buttons — primary CTAs use crisp 0px geometry.",
+   "NEVER flood primary CTA buttons with brand accent (#b1d1f6) — primary CTAs use #f3f6fb with #0a1029 ink; reserve #b1d1f6 strictly for focused highlights.",
+   "NEVER render display headings at default 0px tracking or generic bold 700 — H1 uses weight 400 and tight tracking (-1.92px).",
+   "NEVER introduce generic purple/indigo gradients (from-indigo-500 to-purple-600) or glowing orbs — anchor accents to #b1d1f6."
+  ],
+  "font_faces": [
+   {
+    "family": "judge-extended",
+    "url": "https://media.brand.dev/fonts/e059dfa30f37b7d13d526d79ae6cd8c427a0de9fd0d930fec85adcf0f4513cbd.woff2",
+    "proxy_url": "/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2Fe059dfa30f37b7d13d526d79ae6cd8c427a0de9fd0d930fec85adcf0f4513cbd.woff2",
+    "format": "woff2",
+    "weight": "400",
+    "style": "normal"
+   },
+   {
+    "family": "monaspace-neon",
+    "url": "https://media.brand.dev/fonts/6569968f448ae856ab5b57dff1f13b109b220ca8e3f664169e135fcb5c4f0721.woff2",
+    "proxy_url": "/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F6569968f448ae856ab5b57dff1f13b109b220ca8e3f664169e135fcb5c4f0721.woff2",
+    "format": "woff2",
+    "weight": "200 800",
+    "style": "normal"
+   },
+   {
+    "family": "terminal-departure",
+    "url": "https://media.brand.dev/fonts/5b4fed1daa90708aa9c6ee1190abca9dc22164a1c1def0020386e46b61038cfb.woff2",
+    "proxy_url": "/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F5b4fed1daa90708aa9c6ee1190abca9dc22164a1c1def0020386e46b61038cfb.woff2",
+    "format": "woff2",
+    "weight": "400",
+    "style": "normal"
+   }
+  ]
+ }
+}

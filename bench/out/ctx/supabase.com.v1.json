@@ -1,0 +1,271 @@
+{
+ "skill_md": "---\nname: supabase-com-design-system\ndescription: Build Supabase (supabase.com) UI components grounded in live computed tokens, typography, and negative anti-slop guardrails extracted via Context.dev.\n---\n\n# Supabase UI Design System Skill (`supabase.com` · `light` mode)\n\nConstrain every visual decision to the verified tokens below.\n\n## 1. Closed Token Vocabulary\n- **Canvas:** `#fdfdfd` (`oklch(0.994 0.0000 0.0)`)\n- **Surface / Card:** `#ffffff` (`oklch(1.000 0.0000 0.0)`) with border `1px solid #00000015`\n- **Primary Ink:** `#030303` (WCAG **20.28:1 AAA** on canvas)\n- **Brand Accent:** `#0e7e4e` (`oklch(0.524 0.1195 157.6)`)\n- **Primary CTA:** bg `#0e7e4e`, ink `#fafcfb` (WCAG **4.96:1 AA**), radius `9999px`, padding `8px 16px`\n- **Card Geometry:** radius `21.33px`, padding `24px`, shadow `none`\n\n## 2. Typography Lock\n- **Display:** `\"Manrope\", system-ui, sans-serif` — H1 `46px` / weight `500` / line-height `46px` / tracking `0px`\n- **Body:** `\"Inter\", system-ui, sans-serif` — `14px` / weight `450` / line-height `20px`\n- **Spacing Rhythm:** `xs=2px`, `sm=8px`, `md=16px`, `lg=24px`, `xl=128px`\n\n## 3. Hard Negative Constraints (Anti-Slop Guardrails)\n- NEVER force an unsolicited dark-mode neon theme; preserve the native light canvas #fdfdfd (OKLCH L=0.99).\n- NEVER apply blurry drop shadows (shadow-lg / shadow-xl); md, lg, xl are explicitly none — separate layers with 1px #00000015 borders.\n- NEVER use boxy 6px/8px default buttons for primary CTAs — primary buttons are full pills (9999px).\n- NEVER introduce generic purple/indigo gradients (from-indigo-500 to-purple-600) or glowing orbs — anchor accents to #0e7e4e.\n\n## 4. Bundled Machine-Readable Assets\n- Load `tokens.css` (12 extracted @font-face rule(s)) or `tailwind-theme.css` (`@theme`) first.\n- Use `tokens.dtcg.json` (W3C DTCG 2025.10) for programmatic tooling and `DESIGN.md` for full contrast specs.\n",
+ "tokens_css": "/* Compiled by BrandSkill v2.0 from Context.dev (supabase.com · light mode) */\n@font-face {\n  font-family: \"Manrope\";\n  src: url(\"https://fonts.gstatic.com/s/manrope/v23/xn7_YHE41ni1AdIRqAuZuw1Bx9mbZk6jFO_F87jxeN7B.ttf\") format(\"truetype\");\n  font-weight: 300;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Manrope\";\n  src: url(\"https://fonts.gstatic.com/s/manrope/v23/xn7_YHE41ni1AdIRqAuZuw1Bx9mbZk79FO_F87jxeN7B.ttf\") format(\"truetype\");\n  font-weight: 400;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Manrope\";\n  src: url(\"https://fonts.gstatic.com/s/manrope/v23/xn7_YHE41ni1AdIRqAuZuw1Bx9mbZk7PFO_F87jxeN7B.ttf\") format(\"truetype\");\n  font-weight: 500;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Manrope\";\n  src: url(\"https://fonts.gstatic.com/s/manrope/v23/xn7_YHE41ni1AdIRqAuZuw1Bx9mbZk4jE-_F87jxeN7B.ttf\") format(\"truetype\");\n  font-weight: 600;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Manrope\";\n  src: url(\"https://fonts.gstatic.com/s/manrope/v23/xn7_YHE41ni1AdIRqAuZuw1Bx9mbZk4aE-_F87jxeN7B.ttf\") format(\"truetype\");\n  font-weight: 700;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Inter\";\n  src: url(\"https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuOKfMZhrib2Bg-4.ttf\") format(\"truetype\");\n  font-weight: 300;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Inter\";\n  src: url(\"https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfMZhrib2Bg-4.ttf\") format(\"truetype\");\n  font-weight: 400;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Inter\";\n  src: url(\"https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuI6fMZhrib2Bg-4.ttf\") format(\"truetype\");\n  font-weight: 500;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Inter\";\n  src: url(\"https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuGKYMZhrib2Bg-4.ttf\") format(\"truetype\");\n  font-weight: 600;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Inter\";\n  src: url(\"https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuFuYMZhrib2Bg-4.ttf\") format(\"truetype\");\n  font-weight: 700;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Source Code Pro\";\n  src: url(\"https://fonts.gstatic.com/s/sourcecodepro/v32/HI_diYsKILxRpg3hIP6sJ7fM7PqPMcMnZFqUwX28DJKQhM5hTXUcdJg.ttf\") format(\"truetype\");\n  font-weight: 300;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Source Code Pro\";\n  src: url(\"https://fonts.gstatic.com/s/sourcecodepro/v32/HI_diYsKILxRpg3hIP6sJ7fM7PqPMcMnZFqUwX28DMyQhM5hTXUcdJg.ttf\") format(\"truetype\");\n  font-weight: 400;\n  font-style: normal;\n  font-display: swap;\n}\n\n:root {\n  --brand-canvas: #fdfdfd;\n  --brand-surface: #ffffff;\n  --brand-ink: #030303;\n  --brand-accent: #0e7e4e;\n  --brand-border: #00000015;\n  --brand-cta-bg: #0e7e4e;\n  --brand-cta-ink: #fafcfb;\n\n  /* CSS Color 4 OKLCH equivalents */\n  --brand-canvas-oklch: oklch(0.994 0.0000 0.0);\n  --brand-surface-oklch: oklch(1.000 0.0000 0.0);\n  --brand-ink-oklch: oklch(0.097 0.0000 0.0);\n  --brand-accent-oklch: oklch(0.524 0.1195 157.6);\n\n  /* Typography */\n  --font-display: \"Manrope\", system-ui, sans-serif;\n  --font-body: \"Inter\", system-ui, sans-serif;\n  --font-mono: \"Source Code Pro\", ui-monospace, monospace;\n\n  /* Radii & Spacing */\n  --radius-card: 21.33px;\n  --radius-button: 9999px;\n  --space-xs: 2px;\n  --space-sm: 8px;\n  --space-md: 16px;\n  --space-lg: 24px;\n  --space-xl: 128px;\n\n  /* Elevation */\n  --shadow-inner: rgba(0, 0, 0, 0.04) 0px 1px 3px 0px, rgba(0, 0, 0, 0.027) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.04) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.067) 0px 0px 0px 1px inset;\n  --shadow-sm: rgba(0, 0, 0, 0.1) 0px 10px 15px -3px, rgba(0, 0, 0, 0.1) 0px 4px 6px -4px;\n  --shadow-md: none;\n  --shadow-card: none;\n  --shadow-cta: rgba(0, 0, 0, 0.04) 0px 1px 3px 0px, rgba(0, 0, 0, 0.027) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.04) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.067) 0px 0px 0px 1px inset;\n}\n",
+ "design_md": "# Supabase — Computed Design System Specification (`supabase.com`)\n\n> Extracted live via **Context.dev** (`brand.retrieve` + `web.extractStyleguide`, mode: `light`) and compiled to W3C DTCG 2025.10 + CSS Color 4 OKLCH.\n\n## 1. Brand Identity\n- **Brand:** Supabase (`supabase.com`)\n- **Summary:** Supabase is a developer platform that provides a fully portable Postgres database and integrated backend services for building and scaling applications. Its offerings include authentication, data APIs, serverless...\n- **Primary Logo:** https://media.brand.dev/8b18d4b2-35e0-4422-8796-94e2f664e384.svg\n\n## 2. Semantic Color Tokens (Hex + CSS Color 4 OKLCH)\n| Role | Hex / Value | OKLCH |\n|---|---|---|\n| Canvas (`--brand-canvas`) | `#fdfdfd` | `oklch(0.994 0.0000 0.0)` |\n| Surface (`--brand-surface`) | `#ffffff` | `oklch(1.000 0.0000 0.0)` |\n| Primary Ink (`--brand-ink`) | `#030303` | `oklch(0.097 0.0000 0.0)` |\n| Brand Accent (`--brand-accent`) | `#0e7e4e` | `oklch(0.524 0.1195 157.6)` |\n| Primary CTA (`--brand-cta-bg`) | `#0e7e4e` | `oklch(0.524 0.1195 157.6)` |\n| Primary CTA Ink (`--brand-cta-ink`) | `#fafcfb` | `oklch(0.989 0.0025 165.1)` |\n| Hairline Border (`--brand-border`) | `#00000015` | — |\n\n## 3. WCAG 2.1 Contrast Verification (SC 1.4.3)\n| Pair | Tokens | Ratio | Grade |\n|---|---|---:|---|\n| Ink on Canvas | `#030303` on `#fdfdfd` | **20.28:1** | **AAA** |\n| Ink on Card Surface | `#030303` on `#ffffff` | **20.62:1** | **AAA** |\n| CTA Ink on CTA Bg | `#fafcfb` on `#0e7e4e` | **4.96:1** | **AA** |\n| Accent on Canvas | `#0e7e4e` on `#fdfdfd` | **5.02:1** | **AA** |\n\n## 4. Computed Typography & Component Geometry\n- **Display Font:** `Manrope` (font file extracted)\n- **Body Font:** `Inter` | **Mono Font:** `Source Code Pro`\n- **H1:** `46px` / weight `500` / line-height `46px` / tracking `0px`\n- **Body:** `14px` / weight `450` / line-height `20px`\n- **Primary CTA:** radius `9999px`, padding `8px 16px`, shadow `rgba(0, 0, 0, 0.04) 0px 1px 3px 0px, rgba(0, 0, 0, 0.027) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.04) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.067) 0px 0px 0px 1px inset`\n- **Secondary CTA:** bg `#fdfdfd`, radius `9999px`\n- **Card:** radius `21.33px`, padding `24px`, border `1px solid #00000015`, shadow `none`\n- **Spacing Scale:** `xs=2px`, `sm=8px`, `md=16px`, `lg=24px`, `xl=128px`\n",
+ "audit": {
+  "domain": "supabase.com",
+  "title": "Supabase",
+  "mode": "light",
+  "requested_mode": "auto",
+  "mode_enforced_by_site": false,
+  "logo_url": "https://media.brand.dev/8b18d4b2-35e0-4422-8796-94e2f664e384.svg",
+  "logo_mode": "light",
+  "logo_is_svg": true,
+  "slogan": "Build in a weekend. Scale to millions.",
+  "description": "Supabase is a developer platform that provides a fully portable Postgres database and integrated backend services for building and scaling applications. Its offerings include authentication, data APIs, serverless...",
+  "extract_latency_sec": 0,
+  "colors": {
+   "canvas": "#fdfdfd",
+   "canvas_oklch": "oklch(0.994 0.0000 0.0)",
+   "surface": "#ffffff",
+   "surface_oklch": "oklch(1.000 0.0000 0.0)",
+   "ink": "#030303",
+   "ink_oklch": "oklch(0.097 0.0000 0.0)",
+   "raw_ink": "#030303",
+   "ink_sanitized": false,
+   "ink_sanitize_reason": null,
+   "accent": "#0e7e4e",
+   "accent_oklch": "oklch(0.524 0.1195 157.6)",
+   "accent_text_safe": "#0e7e4e",
+   "border": "#00000015",
+   "cta_bg": "#0e7e4e",
+   "cta_bg_oklch": "oklch(0.524 0.1195 157.6)",
+   "cta_ink": "#fafcfb",
+   "cta_ink_oklch": "oklch(0.989 0.0025 165.1)",
+   "palette": [
+    {
+     "hex": "#0e7e4e",
+     "name": "Woodland Soul",
+     "oklch": "oklch(0.524 0.1195 157.6)"
+    },
+    {
+     "hex": "#1c1c1c",
+     "name": "Eerie Black",
+     "oklch": "oklch(0.226 0.0000 0.0)"
+    },
+    {
+     "hex": "#4d4d4d",
+     "name": "Thunder",
+     "oklch": "oklch(0.420 0.0000 0.0)"
+    },
+    {
+     "hex": "#37bd81",
+     "name": "Greenish Teal",
+     "oklch": "oklch(0.712 0.1448 159.3)"
+    },
+    {
+     "hex": "#040404",
+     "name": "Armor Wash",
+     "oklch": "oklch(0.107 0.0000 0.0)"
+    }
+   ]
+  },
+  "typography": {
+   "display_font": "Manrope",
+   "body_font": "Inter",
+   "mono_font": "Source Code Pro",
+   "display_font_loaded": true,
+   "emitted_font_faces": 12,
+   "h1": {
+    "size": "46px",
+    "weight": 500,
+    "line_height": "46px",
+    "letter_spacing": "0px"
+   },
+   "body": {
+    "size": "14px",
+    "weight": 450,
+    "line_height": "20px",
+    "letter_spacing": "0px"
+   }
+  },
+  "geometry": {
+   "button_radius": "9999px",
+   "button_padding": "8px 16px",
+   "button_shadow": "rgba(0, 0, 0, 0.04) 0px 1px 3px 0px, rgba(0, 0, 0, 0.027) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.04) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.067) 0px 0px 0px 1px inset",
+   "card_radius": "21.33px",
+   "card_padding": "24px",
+   "card_shadow": "none",
+   "spacing": {
+    "xs": "2px",
+    "sm": "8px",
+    "md": "16px",
+    "lg": "24px",
+    "xl": "128px"
+   },
+   "shadows": {
+    "sm": "rgba(0, 0, 0, 0.1) 0px 10px 15px -3px, rgba(0, 0, 0, 0.1) 0px 4px 6px -4px",
+    "md": "none",
+    "lg": "none",
+    "xl": "none",
+    "inner": "rgba(0, 0, 0, 0.04) 0px 1px 3px 0px, rgba(0, 0, 0, 0.027) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.04) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.067) 0px 0px 0px 1px inset"
+   }
+  },
+  "wcag": [
+   {
+    "pair": "Ink on Canvas",
+    "fg": "#030303",
+    "bg": "#fdfdfd",
+    "ratio": 20.28,
+    "grade": "AAA",
+    "wcag_aa": true,
+    "wcag_aa_large": true,
+    "wcag_aaa": true
+   },
+   {
+    "pair": "Ink on Card Surface",
+    "fg": "#030303",
+    "bg": "#ffffff",
+    "ratio": 20.62,
+    "grade": "AAA",
+    "wcag_aa": true,
+    "wcag_aa_large": true,
+    "wcag_aaa": true
+   },
+   {
+    "pair": "CTA Ink on CTA Bg",
+    "fg": "#fafcfb",
+    "bg": "#0e7e4e",
+    "ratio": 4.96,
+    "grade": "AA",
+    "wcag_aa": true,
+    "wcag_aa_large": true,
+    "wcag_aaa": false
+   },
+   {
+    "pair": "Accent on Canvas",
+    "fg": "#0e7e4e",
+    "bg": "#fdfdfd",
+    "ratio": 5.02,
+    "grade": "AA",
+    "wcag_aa": true,
+    "wcag_aa_large": true,
+    "wcag_aaa": false
+   }
+  ],
+  "empirical_metrics": {
+   "baseline_polarity": "light",
+   "baseline_delta_e_2000": {
+    "canvas": 0.4,
+    "surface": 1.62,
+    "ink": 11.95,
+    "accent": 48.83,
+    "cta_bg": 48.83
+   },
+   "baseline_mean_delta_e": 22.33,
+   "token_coverage_extracted": 8,
+   "token_coverage_total": 8,
+   "token_coverage_missing": [],
+   "skill_bytes": 1895,
+   "skill_est_tokens": 474,
+   "full_bundle_est_tokens": 5212,
+   "raw_context_json_bytes": 24081,
+   "raw_context_json_est_tokens": 6020,
+   "json_to_skill_compression_pct": 92.1
+  },
+  "anti_slop_rules": [
+   "NEVER force an unsolicited dark-mode neon theme; preserve the native light canvas #fdfdfd (OKLCH L=0.99).",
+   "NEVER apply blurry drop shadows (shadow-lg / shadow-xl); md, lg, xl are explicitly none — separate layers with 1px #00000015 borders.",
+   "NEVER use boxy 6px/8px default buttons for primary CTAs — primary buttons are full pills (9999px).",
+   "NEVER introduce generic purple/indigo gradients (from-indigo-500 to-purple-600) or glowing orbs — anchor accents to #0e7e4e."
+  ],
+  "font_faces": [
+   {
+    "family": "Manrope",
+    "url": "https://fonts.gstatic.com/s/manrope/v23/xn7_YHE41ni1AdIRqAuZuw1Bx9mbZk6jFO_F87jxeN7B.ttf",
+    "proxy_url": "https://fonts.gstatic.com/s/manrope/v23/xn7_YHE41ni1AdIRqAuZuw1Bx9mbZk6jFO_F87jxeN7B.ttf",
+    "format": "truetype",
+    "weight": "300",
+    "style": "normal"
+   },
+   {
+    "family": "Manrope",
+    "url": "https://fonts.gstatic.com/s/manrope/v23/xn7_YHE41ni1AdIRqAuZuw1Bx9mbZk79FO_F87jxeN7B.ttf",
+    "proxy_url": "https://fonts.gstatic.com/s/manrope/v23/xn7_YHE41ni1AdIRqAuZuw1Bx9mbZk79FO_F87jxeN7B.ttf",
+    "format": "truetype",
+    "weight": "400",
+    "style": "normal"
+   },
+   {
+    "family": "Manrope",
+    "url": "https://fonts.gstatic.com/s/manrope/v23/xn7_YHE41ni1AdIRqAuZuw1Bx9mbZk7PFO_F87jxeN7B.ttf",
+    "proxy_url": "https://fonts.gstatic.com/s/manrope/v23/xn7_YHE41ni1AdIRqAuZuw1Bx9mbZk7PFO_F87jxeN7B.ttf",
+    "format": "truetype",
+    "weight": "500",
+    "style": "normal"
+   },
+   {
+    "family": "Manrope",
+    "url": "https://fonts.gstatic.com/s/manrope/v23/xn7_YHE41ni1AdIRqAuZuw1Bx9mbZk4jE-_F87jxeN7B.ttf",
+    "proxy_url": "https://fonts.gstatic.com/s/manrope/v23/xn7_YHE41ni1AdIRqAuZuw1Bx9mbZk4jE-_F87jxeN7B.ttf",
+    "format": "truetype",
+    "weight": "600",
+    "style": "normal"
+   },
+   {
+    "family": "Manrope",
+    "url": "https://fonts.gstatic.com/s/manrope/v23/xn7_YHE41ni1AdIRqAuZuw1Bx9mbZk4aE-_F87jxeN7B.ttf",
+    "proxy_url": "https://fonts.gstatic.com/s/manrope/v23/xn7_YHE41ni1AdIRqAuZuw1Bx9mbZk4aE-_F87jxeN7B.ttf",
+    "format": "truetype",
+    "weight": "700",
+    "style": "normal"
+   },
+   {
+    "family": "Inter",
+    "url": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuOKfMZhrib2Bg-4.ttf",
+    "proxy_url": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuOKfMZhrib2Bg-4.ttf",
+    "format": "truetype",
+    "weight": "300",
+    "style": "normal"
+   },
+   {
+    "family": "Inter",
+    "url": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfMZhrib2Bg-4.ttf",
+    "proxy_url": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfMZhrib2Bg-4.ttf",
+    "format": "truetype",
+    "weight": "400",
+    "style": "normal"
+   },
+   {
+    "family": "Inter",
+    "url": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuI6fMZhrib2Bg-4.ttf",
+    "proxy_url": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuI6fMZhrib2Bg-4.ttf",
+    "format": "truetype",
+    "weight": "500",
+    "style": "normal"
+   },
+   {
+    "family": "Inter",
+    "url": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuGKYMZhrib2Bg-4.ttf",
+    "proxy_url": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuGKYMZhrib2Bg-4.ttf",
+    "format": "truetype",
+    "weight": "600",
+    "style": "normal"
+   },
+   {
+    "family": "Inter",
+    "url": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuFuYMZhrib2Bg-4.ttf",
+    "proxy_url": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuFuYMZhrib2Bg-4.ttf",
+    "format": "truetype",
+    "weight": "700",
+    "style": "normal"
+   },
+   {
+    "family": "Source Code Pro",
+    "url": "https://fonts.gstatic.com/s/sourcecodepro/v32/HI_diYsKILxRpg3hIP6sJ7fM7PqPMcMnZFqUwX28DJKQhM5hTXUcdJg.ttf",
+    "proxy_url": "https://fonts.gstatic.com/s/sourcecodepro/v32/HI_diYsKILxRpg3hIP6sJ7fM7PqPMcMnZFqUwX28DJKQhM5hTXUcdJg.ttf",
+    "format": "truetype",
+    "weight": "300",
+    "style": "normal"
+   },
+   {
+    "family": "Source Code Pro",
+    "url": "https://fonts.gstatic.com/s/sourcecodepro/v32/HI_diYsKILxRpg3hIP6sJ7fM7PqPMcMnZFqUwX28DMyQhM5hTXUcdJg.ttf",
+    "proxy_url": "https://fonts.gstatic.com/s/sourcecodepro/v32/HI_diYsKILxRpg3hIP6sJ7fM7PqPMcMnZFqUwX28DMyQhM5hTXUcdJg.ttf",
+    "format": "truetype",
+    "weight": "400",
+    "style": "normal"
+   }
+  ]
+ }
+}

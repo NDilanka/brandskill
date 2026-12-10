@@ -1,0 +1,149 @@
+Build a pricing page for Linear (linear.app).
+
+Write one complete, self-contained HTML file: inline <style>, no JavaScript frameworks, no Tailwind CDN. The page needs a top navigation bar, a hero headline with a short intro, three pricing tiers with feature lists and a button each, a short FAQ, and a footer. Use placeholder prices. Output only the HTML document, starting with <!doctype html>, with no commentary before or after it.
+
+Match Linear's real visual brand as closely as you can: its colours, fonts, shapes and overall feel.
+
+Use this brand skill:
+
+<skill>
+---
+name: linear-app-design-system
+description: Build Linear (linear.app) UI components grounded in live computed tokens, typography, and negative anti-slop guardrails extracted via Context.dev.
+---
+
+# Linear UI Design System Skill (`linear.app` · `dark` mode)
+
+Constrain every visual decision to the verified tokens below.
+
+## 1. Closed Token Vocabulary
+- **Canvas:** `#08090a` (`oklch(0.139 0.0029 246.3)`)
+- **Surface / Card:** `#0f1011` (`oklch(0.172 0.0026 248.0)`) with border `1px solid #ffffff14`
+- **Primary Ink:** `#f7f8f8` (WCAG **18.73:1 AAA** on canvas)
+- **Brand Accent:** `#7170ff` (`oklch(0.623 0.2069 278.8)`)
+- **Primary CTA:** bg `#e5e5e6`, ink `#08090a` (WCAG **15.83:1 AAA**), radius `9999px`, padding `14px 20px`
+- **Card Geometry:** radius `9px`, padding `12px 16px 16px`, shadow `rgba(0, 0, 0, 0.2) 0px 0px 0px 1px`
+
+## 2. Typography Lock
+- **Display:** `"Inter Variable", system-ui, sans-serif` — H1 `72px` / weight `510` / line-height `86px` / tracking `-1.41px`
+- **Body:** `"Inter Variable", system-ui, sans-serif` — `16px` / weight `400` / line-height `24px`
+- **Spacing Rhythm:** `xs=8px`, `sm=20px`, `md=36px`, `lg=48px`, `xl=78px`
+
+## 3. Hard Negative Constraints (Anti-Slop Guardrails)
+- NEVER switch to a light canvas or generic Tailwind slate-900 (#0f172a); anchor strictly to #08090a (OKLCH L=0.14, C=0.0029).
+- NEVER apply blurry drop shadows (shadow-lg / shadow-xl); lg, xl are explicitly none — separate layers with 1px #ffffff14 borders and subtle inner hairline (rgba(0, 0, 0, 0.2) 0px 0px 12px 0px inset).
+- NEVER use boxy 6px/8px default buttons for primary CTAs — primary buttons are full pills (9999px).
+- NEVER flood primary CTA buttons with brand accent (#7170ff) — primary CTAs use #e5e5e6 with #08090a ink; reserve #7170ff strictly for focused highlights.
+- NEVER render display headings at default 0px tracking or generic bold 700 — H1 uses weight 510 and tight tracking (-1.41px).
+- Keep the violet/purple brand accent pinned strictly to exact #7170ff — never substitute generic Tailwind indigo-500 (#6366f1) or neon gradients.
+
+## 4. Bundled Machine-Readable Assets
+- Load `tokens.css` (8 extracted @font-face rule(s)) or `tailwind-theme.css` (`@theme`) first.
+- Use `tokens.dtcg.json` (W3C DTCG 2025.10) for programmatic tooling and `DESIGN.md` for full contrast specs.
+
+</skill>
+
+<tokens.css>
+/* Compiled by BrandSkill v2.0 from Context.dev (linear.app · dark mode) */
+@font-face {
+  font-family: "Inter Variable";
+  src: url("https://media.brand.dev/fonts/693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter Variable";
+  src: url("https://media.brand.dev/fonts/e564f652916db6c139570fefb9524a77c4d48f30c92928de9db19b6b5c7a262a.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Berkeley Mono";
+  src: url("https://media.brand.dev/fonts/8fdf6ce1312d8a4230f30d90e7758500d6574311bce306ff1433e90f5ba0c094.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuaabWmTggvWl0Qn.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWubEbWmTggvWl0Qn.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWub2bWmTggvWl0Qn.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuYaammTggvWl0Qn.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuYjammTggvWl0Qn.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --brand-canvas: #08090a;
+  --brand-surface: #0f1011;
+  --brand-ink: #f7f8f8;
+  --brand-accent: #7170ff;
+  --brand-border: #ffffff14;
+  --brand-cta-bg: #e5e5e6;
+  --brand-cta-ink: #08090a;
+
+  /* CSS Color 4 OKLCH equivalents */
+  --brand-canvas-oklch: oklch(0.139 0.0029 246.3);
+  --brand-surface-oklch: oklch(0.172 0.0026 248.0);
+  --brand-ink-oklch: oklch(0.978 0.0011 197.1);
+  --brand-accent-oklch: oklch(0.623 0.2069 278.8);
+
+  /* Typography */
+  --font-display: "Inter Variable", system-ui, sans-serif;
+  --font-body: "Inter Variable", system-ui, sans-serif;
+  --font-mono: "Berkeley Mono", ui-monospace, monospace;
+
+  /* Radii & Spacing */
+  --radius-card: 9px;
+  --radius-button: 9999px;
+  --space-xs: 8px;
+  --space-sm: 20px;
+  --space-md: 36px;
+  --space-lg: 48px;
+  --space-xl: 78px;
+
+  /* Elevation */
+  --shadow-inner: rgba(0, 0, 0, 0.2) 0px 0px 12px 0px inset;
+  --shadow-sm: rgba(0, 0, 0, 0.2) 0px 0px 0px 1px;
+  --shadow-md: rgba(0, 0, 0, 0.25) 0px 2px 32px 0px;
+  --shadow-card: rgba(0, 0, 0, 0.2) 0px 0px 0px 1px;
+  --shadow-cta: rgba(0, 0, 0, 0.01) 0px 5px 2px 0px, rgba(0, 0, 0, 0.04) 0px 3px 2px 0px, rgba(0, 0, 0, 0.07) 0px 1px 1px 0px, rgba(0, 0, 0, 0.08) 0px 0px 1px 0px;
+}
+
+</tokens.css>

@@ -1,0 +1,241 @@
+{
+ "skill_md": "---\nname: linear-app-design-system\ndescription: Build UI that looks like Linear (linear.app). Use for any page, component or mockup in the Linear brand. Ships paste-ready CSS with working brand fonts, colour roles, component recipes and a finish checklist, measured live via Context.dev.\n---\n\n# Linear brand skill (`linear.app` · dark mode)\n\nWork in this order: paste section 1 into the page, build with the roles in sections 2 and 3, then run the checklist in section 5 before you finish.\n\n## 1. Paste this first\nPut this CSS at the top of the page's stylesheet. The font URLs are CORS-enabled, so the real brand fonts load on any site. Use the `.btn-primary`, `.btn-secondary` and `.card` classes instead of inventing new component styles.\n\n```css\n@font-face {\n  font-family: \"Inter Variable\";\n  src: url(\"https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3.woff2\") format(\"woff2\");\n  font-weight: 100 900;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Inter Variable\";\n  src: url(\"https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2Fe564f652916db6c139570fefb9524a77c4d48f30c92928de9db19b6b5c7a262a.woff2\") format(\"woff2\");\n  font-weight: 100 900;\n  font-style: italic;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Berkeley Mono\";\n  src: url(\"https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F8fdf6ce1312d8a4230f30d90e7758500d6574311bce306ff1433e90f5ba0c094.woff2\") format(\"woff2\");\n  font-weight: 100 900;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Roboto\";\n  src: url(\"https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuaabWmTggvWl0Qn.ttf\") format(\"truetype\");\n  font-weight: 300;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Roboto\";\n  src: url(\"https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWubEbWmTggvWl0Qn.ttf\") format(\"truetype\");\n  font-weight: 400;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Roboto\";\n  src: url(\"https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWub2bWmTggvWl0Qn.ttf\") format(\"truetype\");\n  font-weight: 500;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Roboto\";\n  src: url(\"https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuYaammTggvWl0Qn.ttf\") format(\"truetype\");\n  font-weight: 600;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Roboto\";\n  src: url(\"https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuYjammTggvWl0Qn.ttf\") format(\"truetype\");\n  font-weight: 700;\n  font-style: normal;\n  font-display: swap;\n}\n\n:root {\n  --brand-canvas: #08090a;\n  --brand-surface: #0f1011;\n  --brand-ink: #f7f8f8;\n  --brand-accent: #7170ff;\n  --brand-accent-text: #7170ff;\n  --brand-border: #ffffff14;\n  --brand-cta-bg: #e5e5e6;\n  --brand-cta-ink: #08090a;\n  --font-display: \"Inter Variable\", system-ui, sans-serif;\n  --font-body: \"Inter Variable\", system-ui, sans-serif;\n  --font-mono: \"Berkeley Mono\", ui-monospace, monospace;\n  --radius-button: 9999px;\n  --radius-card: 9px;\n  --space-xs: 8px; --space-sm: 20px; --space-md: 36px; --space-lg: 48px; --space-xl: 78px;\n}\nhtml, body { background: var(--brand-canvas); color: var(--brand-ink); }\nbody { font-family: var(--font-body); font-size: 16px; font-weight: 400; line-height: 24px; letter-spacing: -0.04px; }\nh1, h2, h3 { font-family: var(--font-display); font-weight: 510; letter-spacing: -1.41px; }\nh1 { font-size: clamp(32px, 5vw, 72px); line-height: 1.19; }\na { color: var(--brand-accent-text); }\n.btn-primary { background: var(--brand-cta-bg); color: var(--brand-cta-ink); border: 0; border-radius: var(--radius-button); padding: 14px 20px; box-shadow: rgba(0, 0, 0, 0.01) 0px 5px 2px 0px, rgba(0, 0, 0, 0.04) 0px 3px 2px 0px, rgba(0, 0, 0, 0.07) 0px 1px 1px 0px, rgba(0, 0, 0, 0.08) 0px 0px 1px 0px; font: inherit; font-weight: 500; }\n.btn-secondary { background: transparent; color: var(--brand-ink); border: 1px solid var(--brand-border); border-radius: var(--radius-button); padding: 14px 20px; font: inherit; }\n.card { background: var(--brand-surface); border: 1px solid var(--brand-border); border-radius: var(--radius-card); padding: 12px 16px 16px; box-shadow: rgba(0, 0, 0, 0.2) 0px 0px 0px 1px; }\n```\n\n## 2. Colour roles\n- **Canvas** `#08090a` fills the page. This is a dark brand: do not switch to a light theme.\n- **Surface** `#0f1011` is for cards and panels, separated by `1px solid #ffffff14` borders.\n- **Ink** `#f7f8f8` is for all text. For secondary text, lower the opacity of ink; do not introduce a new grey.\n- **Accent** `#7170ff` is a highlight, not a fill: links, focus rings, small labels. Never use it for section backgrounds, large panels or gradients.\n- **Primary button** `#e5e5e6` with `#08090a` text. Use one primary button per screen; everything else is `.btn-secondary`.\n- **Allowed colours:** `#08090a`, `#0f1011`, `#f7f8f8`, `#7170ff`, `#e5e5e6`, `#000000`, `#8c9494`, `#202022`, `#d7d7d7`. Any other hue is off-brand.\n\n## 3. Type, shape and space\n- **Display:** `Inter Variable`, H1 up to `72px`, weight `510`, tracking `-1.41px`.\n- **Body:** `Inter Variable` at `16px` / `24px`, weight `400`.\n- **Radius:** buttons `9999px`, cards `9px`. Do not use other radii.\n- **Spacing scale:** 8px, 20px, 36px, 48px, 78px. Section padding uses the two largest steps.\n- **Elevation:** card shadow `rgba(0, 0, 0, 0.2) 0px 0px 0px 1px`. No large blurred shadows.\n\n## 4. Never\n- NEVER switch to a light canvas or generic Tailwind slate-900 (#0f172a); anchor strictly to #08090a (OKLCH L=0.14, C=0.0029).\n- NEVER apply blurry drop shadows (shadow-lg / shadow-xl); lg, xl are explicitly none — separate layers with 1px #ffffff14 borders and subtle inner hairline (rgba(0, 0, 0, 0.2) 0px 0px 12px 0px inset).\n- NEVER use boxy 6px/8px default buttons for primary CTAs — primary buttons are full pills (9999px).\n- NEVER flood primary CTA buttons with brand accent (#7170ff) — primary CTAs use #e5e5e6 with #08090a ink; reserve #7170ff strictly for focused highlights.\n- NEVER render display headings at default 0px tracking or generic bold 700 — H1 uses weight 510 and tight tracking (-1.41px).\n- Keep the violet/purple brand accent pinned strictly to exact #7170ff — never substitute generic Tailwind indigo-500 (#6366f1) or neon gradients.\n- Never use emoji as icons, stock gradient meshes, or glassmorphism unless the brand already does.\n\n## 5. Check before you finish\n- [ ] The section 1 CSS is in the page, and the H1's computed font-family starts with the display font.\n- [ ] The page background is `#08090a` and the text is `#f7f8f8`.\n- [ ] Every colour in your CSS is in the allowed list in section 2.\n- [ ] Buttons are `9999px` and cards are `9px`.\n- [ ] The accent appears only in the roles listed in section 2.\n",
+ "tokens_css": "/* Compiled by BrandSkill v2.0 from Context.dev (linear.app · dark mode) */\n@font-face {\n  font-family: \"Inter Variable\";\n  src: url(\"https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3.woff2\") format(\"woff2\");\n  font-weight: 100 900;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Inter Variable\";\n  src: url(\"https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2Fe564f652916db6c139570fefb9524a77c4d48f30c92928de9db19b6b5c7a262a.woff2\") format(\"woff2\");\n  font-weight: 100 900;\n  font-style: italic;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Berkeley Mono\";\n  src: url(\"https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F8fdf6ce1312d8a4230f30d90e7758500d6574311bce306ff1433e90f5ba0c094.woff2\") format(\"woff2\");\n  font-weight: 100 900;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Roboto\";\n  src: url(\"https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuaabWmTggvWl0Qn.ttf\") format(\"truetype\");\n  font-weight: 300;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Roboto\";\n  src: url(\"https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWubEbWmTggvWl0Qn.ttf\") format(\"truetype\");\n  font-weight: 400;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Roboto\";\n  src: url(\"https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWub2bWmTggvWl0Qn.ttf\") format(\"truetype\");\n  font-weight: 500;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Roboto\";\n  src: url(\"https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuYaammTggvWl0Qn.ttf\") format(\"truetype\");\n  font-weight: 600;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Roboto\";\n  src: url(\"https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuYjammTggvWl0Qn.ttf\") format(\"truetype\");\n  font-weight: 700;\n  font-style: normal;\n  font-display: swap;\n}\n\n:root {\n  --brand-canvas: #08090a;\n  --brand-surface: #0f1011;\n  --brand-ink: #f7f8f8;\n  --brand-accent: #7170ff;\n  --brand-border: #ffffff14;\n  --brand-cta-bg: #e5e5e6;\n  --brand-cta-ink: #08090a;\n\n  /* CSS Color 4 OKLCH equivalents */\n  --brand-canvas-oklch: oklch(0.139 0.0029 246.3);\n  --brand-surface-oklch: oklch(0.172 0.0026 248.0);\n  --brand-ink-oklch: oklch(0.978 0.0011 197.1);\n  --brand-accent-oklch: oklch(0.623 0.2069 278.8);\n\n  /* Typography */\n  --font-display: \"Inter Variable\", system-ui, sans-serif;\n  --font-body: \"Inter Variable\", system-ui, sans-serif;\n  --font-mono: \"Berkeley Mono\", ui-monospace, monospace;\n\n  /* Radii & Spacing */\n  --radius-card: 9px;\n  --radius-button: 9999px;\n  --space-xs: 8px;\n  --space-sm: 20px;\n  --space-md: 36px;\n  --space-lg: 48px;\n  --space-xl: 78px;\n\n  /* Elevation */\n  --shadow-inner: rgba(0, 0, 0, 0.2) 0px 0px 12px 0px inset;\n  --shadow-sm: rgba(0, 0, 0, 0.2) 0px 0px 0px 1px;\n  --shadow-md: rgba(0, 0, 0, 0.25) 0px 2px 32px 0px;\n  --shadow-card: rgba(0, 0, 0, 0.2) 0px 0px 0px 1px;\n  --shadow-cta: rgba(0, 0, 0, 0.01) 0px 5px 2px 0px, rgba(0, 0, 0, 0.04) 0px 3px 2px 0px, rgba(0, 0, 0, 0.07) 0px 1px 1px 0px, rgba(0, 0, 0, 0.08) 0px 0px 1px 0px;\n}\n",
+ "design_md": "# Linear — Computed Design System Specification (`linear.app`)\n\n> Extracted live via **Context.dev** (`brand.retrieve` + `web.extractStyleguide`, mode: `dark`) and compiled to W3C DTCG 2025.10 + CSS Color 4 OKLCH.\n\n## 1. Brand Identity\n- **Brand:** Linear (`linear.app`)\n- **Summary:** Linear is a product development system for teams and AI agents. It brings customer feedback, planning, specifications, issues, projects, code, and reviews together in one shared workspace. Teams use Linear to organize...\n- **Primary Logo:** https://media.brand.dev/a316745e-1eaa-4d4f-a072-528b8fca9452.svg\n\n## 2. Semantic Color Tokens (Hex + CSS Color 4 OKLCH)\n| Role | Hex / Value | OKLCH |\n|---|---|---|\n| Canvas (`--brand-canvas`) | `#08090a` | `oklch(0.139 0.0029 246.3)` |\n| Surface (`--brand-surface`) | `#0f1011` | `oklch(0.172 0.0026 248.0)` |\n| Primary Ink (`--brand-ink`) | `#f7f8f8` | `oklch(0.978 0.0011 197.1)` |\n| Brand Accent (`--brand-accent`) | `#7170ff` | `oklch(0.623 0.2069 278.8)` |\n| Primary CTA (`--brand-cta-bg`) | `#e5e5e6` | `oklch(0.922 0.0013 286.4)` |\n| Primary CTA Ink (`--brand-cta-ink`) | `#08090a` | `oklch(0.139 0.0029 246.3)` |\n| Hairline Border (`--brand-border`) | `#ffffff14` | — |\n\n## 3. WCAG 2.1 Contrast Verification (SC 1.4.3)\n| Pair | Tokens | Ratio | Grade |\n|---|---|---:|---|\n| Ink on Canvas | `#f7f8f8` on `#08090a` | **18.73:1** | **AAA** |\n| Ink on Card Surface | `#f7f8f8` on `#0f1011` | **17.9:1** | **AAA** |\n| CTA Ink on CTA Bg | `#08090a` on `#e5e5e6` | **15.83:1** | **AAA** |\n| Accent on Canvas | `#7170ff` on `#08090a` | **5.18:1** | **AA** |\n\n## 4. Computed Typography & Component Geometry\n- **Display Font:** `Inter Variable` (font file extracted)\n- **Body Font:** `Inter Variable` | **Mono Font:** `Berkeley Mono`\n- **H1:** `72px` / weight `510` / line-height `86px` / tracking `-1.41px`\n- **Body:** `16px` / weight `400` / line-height `24px`\n- **Primary CTA:** radius `9999px`, padding `14px 20px`, shadow `rgba(0, 0, 0, 0.01) 0px 5px 2px 0px, rgba(0, 0, 0, 0.04) 0px 3px 2px 0px, rgba(0, 0, 0, 0.07) 0px 1px 1px 0px, rgba(0, 0, 0, 0.08) 0px 0px 1px 0px`\n- **Secondary CTA:** bg `#141516`, radius `9999px`\n- **Card:** radius `9px`, padding `12px 16px 16px`, border `1px solid #ffffff14`, shadow `rgba(0, 0, 0, 0.2) 0px 0px 0px 1px`\n- **Spacing Scale:** `xs=8px`, `sm=20px`, `md=36px`, `lg=48px`, `xl=78px`\n",
+ "audit": {
+  "domain": "linear.app",
+  "title": "Linear",
+  "mode": "dark",
+  "requested_mode": "auto",
+  "mode_enforced_by_site": false,
+  "logo_url": "https://media.brand.dev/a316745e-1eaa-4d4f-a072-528b8fca9452.svg",
+  "logo_mode": "light",
+  "logo_is_svg": true,
+  "slogan": "Where your team plans, builds, and reviews software.",
+  "description": "Linear is a product development system for teams and AI agents. It brings customer feedback, planning, specifications, issues, projects, code, and reviews together in one shared workspace. Teams use Linear to organize...",
+  "extract_latency_sec": 0,
+  "colors": {
+   "canvas": "#08090a",
+   "canvas_oklch": "oklch(0.139 0.0029 246.3)",
+   "surface": "#0f1011",
+   "surface_oklch": "oklch(0.172 0.0026 248.0)",
+   "ink": "#f7f8f8",
+   "ink_oklch": "oklch(0.978 0.0011 197.1)",
+   "raw_ink": "#f7f8f8",
+   "ink_sanitized": false,
+   "ink_sanitize_reason": null,
+   "accent": "#7170ff",
+   "accent_oklch": "oklch(0.623 0.2069 278.8)",
+   "accent_text_safe": "#7170ff",
+   "border": "#ffffff14",
+   "cta_bg": "#e5e5e6",
+   "cta_bg_oklch": "oklch(0.922 0.0013 286.4)",
+   "cta_ink": "#08090a",
+   "cta_ink_oklch": "oklch(0.139 0.0029 246.3)",
+   "palette": [
+    {
+     "hex": "#7170ff",
+     "name": "Stargate Shimmer",
+     "oklch": "oklch(0.623 0.2069 278.8)"
+    },
+    {
+     "hex": "#000000",
+     "name": "Black",
+     "oklch": "oklch(0.000 0.0000 0.0)"
+    },
+    {
+     "hex": "#8c9494",
+     "name": "Millennium Silver",
+     "oklch": "oklch(0.660 0.0093 196.9)"
+    },
+    {
+     "hex": "#202022",
+     "name": "Lead",
+     "oklch": "oklch(0.244 0.0038 286.1)"
+    },
+    {
+     "hex": "#d7d7d7",
+     "name": "Cape Hope",
+     "oklch": "oklch(0.879 0.0000 0.0)"
+    }
+   ]
+  },
+  "typography": {
+   "display_font": "Inter Variable",
+   "body_font": "Inter Variable",
+   "mono_font": "Berkeley Mono",
+   "display_font_loaded": true,
+   "emitted_font_faces": 8,
+   "h1": {
+    "size": "72px",
+    "weight": 510,
+    "line_height": "86px",
+    "letter_spacing": "-1.41px"
+   },
+   "body": {
+    "size": "16px",
+    "weight": 400,
+    "line_height": "24px",
+    "letter_spacing": "-0.04px"
+   }
+  },
+  "geometry": {
+   "button_radius": "9999px",
+   "button_padding": "14px 20px",
+   "button_shadow": "rgba(0, 0, 0, 0.01) 0px 5px 2px 0px, rgba(0, 0, 0, 0.04) 0px 3px 2px 0px, rgba(0, 0, 0, 0.07) 0px 1px 1px 0px, rgba(0, 0, 0, 0.08) 0px 0px 1px 0px",
+   "card_radius": "9px",
+   "card_padding": "12px 16px 16px",
+   "card_shadow": "rgba(0, 0, 0, 0.2) 0px 0px 0px 1px",
+   "spacing": {
+    "xs": "8px",
+    "sm": "20px",
+    "md": "36px",
+    "lg": "48px",
+    "xl": "78px"
+   },
+   "shadows": {
+    "sm": "rgba(0, 0, 0, 0.2) 0px 0px 0px 1px",
+    "md": "rgba(0, 0, 0, 0.25) 0px 2px 32px 0px",
+    "lg": "none",
+    "xl": "none",
+    "inner": "rgba(0, 0, 0, 0.2) 0px 0px 12px 0px inset"
+   }
+  },
+  "wcag": [
+   {
+    "pair": "Ink on Canvas",
+    "fg": "#f7f8f8",
+    "bg": "#08090a",
+    "ratio": 18.73,
+    "grade": "AAA",
+    "wcag_aa": true,
+    "wcag_aa_large": true,
+    "wcag_aaa": true
+   },
+   {
+    "pair": "Ink on Card Surface",
+    "fg": "#f7f8f8",
+    "bg": "#0f1011",
+    "ratio": 17.9,
+    "grade": "AAA",
+    "wcag_aa": true,
+    "wcag_aa_large": true,
+    "wcag_aaa": true
+   },
+   {
+    "pair": "CTA Ink on CTA Bg",
+    "fg": "#08090a",
+    "bg": "#e5e5e6",
+    "ratio": 15.83,
+    "grade": "AAA",
+    "wcag_aa": true,
+    "wcag_aa_large": true,
+    "wcag_aaa": true
+   },
+   {
+    "pair": "Accent on Canvas",
+    "fg": "#7170ff",
+    "bg": "#08090a",
+    "ratio": 5.18,
+    "grade": "AA",
+    "wcag_aa": true,
+    "wcag_aa_large": true,
+    "wcag_aaa": false
+   }
+  ],
+  "empirical_metrics": {
+   "baseline_polarity": "dark",
+   "baseline_delta_e_2000": {
+    "canvas": 11.31,
+    "surface": 12.09,
+    "ink": 1.11,
+    "accent": 4.21,
+    "cta_bg": 42.04
+   },
+   "baseline_mean_delta_e": 14.15,
+   "token_coverage_extracted": 8,
+   "token_coverage_total": 8,
+   "token_coverage_missing": [],
+   "skill_bytes": 7069,
+   "skill_est_tokens": 1767,
+   "full_bundle_est_tokens": 5867,
+   "raw_context_json_bytes": 21403,
+   "raw_context_json_est_tokens": 5351,
+   "json_to_skill_compression_pct": 67
+  },
+  "anti_slop_rules": [
+   "NEVER switch to a light canvas or generic Tailwind slate-900 (#0f172a); anchor strictly to #08090a (OKLCH L=0.14, C=0.0029).",
+   "NEVER apply blurry drop shadows (shadow-lg / shadow-xl); lg, xl are explicitly none — separate layers with 1px #ffffff14 borders and subtle inner hairline (rgba(0, 0, 0, 0.2) 0px 0px 12px 0px inset).",
+   "NEVER use boxy 6px/8px default buttons for primary CTAs — primary buttons are full pills (9999px).",
+   "NEVER flood primary CTA buttons with brand accent (#7170ff) — primary CTAs use #e5e5e6 with #08090a ink; reserve #7170ff strictly for focused highlights.",
+   "NEVER render display headings at default 0px tracking or generic bold 700 — H1 uses weight 510 and tight tracking (-1.41px).",
+   "Keep the violet/purple brand accent pinned strictly to exact #7170ff — never substitute generic Tailwind indigo-500 (#6366f1) or neon gradients."
+  ],
+  "font_faces": [
+   {
+    "family": "Inter Variable",
+    "url": "https://media.brand.dev/fonts/693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3.woff2",
+    "proxy_url": "/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3.woff2",
+    "format": "woff2",
+    "weight": "100 900",
+    "style": "normal"
+   },
+   {
+    "family": "Inter Variable",
+    "url": "https://media.brand.dev/fonts/e564f652916db6c139570fefb9524a77c4d48f30c92928de9db19b6b5c7a262a.woff2",
+    "proxy_url": "/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2Fe564f652916db6c139570fefb9524a77c4d48f30c92928de9db19b6b5c7a262a.woff2",
+    "format": "woff2",
+    "weight": "100 900",
+    "style": "italic"
+   },
+   {
+    "family": "Berkeley Mono",
+    "url": "https://media.brand.dev/fonts/8fdf6ce1312d8a4230f30d90e7758500d6574311bce306ff1433e90f5ba0c094.woff2",
+    "proxy_url": "/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F8fdf6ce1312d8a4230f30d90e7758500d6574311bce306ff1433e90f5ba0c094.woff2",
+    "format": "woff2",
+    "weight": "100 900",
+    "style": "normal"
+   },
+   {
+    "family": "Roboto",
+    "url": "https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuaabWmTggvWl0Qn.ttf",
+    "proxy_url": "https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuaabWmTggvWl0Qn.ttf",
+    "format": "truetype",
+    "weight": "300",
+    "style": "normal"
+   },
+   {
+    "family": "Roboto",
+    "url": "https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWubEbWmTggvWl0Qn.ttf",
+    "proxy_url": "https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWubEbWmTggvWl0Qn.ttf",
+    "format": "truetype",
+    "weight": "400",
+    "style": "normal"
+   },
+   {
+    "family": "Roboto",
+    "url": "https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWub2bWmTggvWl0Qn.ttf",
+    "proxy_url": "https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWub2bWmTggvWl0Qn.ttf",
+    "format": "truetype",
+    "weight": "500",
+    "style": "normal"
+   },
+   {
+    "family": "Roboto",
+    "url": "https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuYaammTggvWl0Qn.ttf",
+    "proxy_url": "https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuYaammTggvWl0Qn.ttf",
+    "format": "truetype",
+    "weight": "600",
+    "style": "normal"
+   },
+   {
+    "family": "Roboto",
+    "url": "https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuYjammTggvWl0Qn.ttf",
+    "proxy_url": "https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuYjammTggvWl0Qn.ttf",
+    "format": "truetype",
+    "weight": "700",
+    "style": "normal"
+   }
+  ]
+ }
+}

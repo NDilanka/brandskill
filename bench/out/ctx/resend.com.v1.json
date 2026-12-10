@@ -1,0 +1,219 @@
+{
+ "skill_md": "---\nname: resend-com-design-system\ndescription: Build Resend (resend.com) UI components grounded in live computed tokens, typography, and negative anti-slop guardrails extracted via Context.dev.\n---\n\n# Resend UI Design System Skill (`resend.com` · `dark` mode)\n\nConstrain every visual decision to the verified tokens below.\n\n## 1. Closed Token Vocabulary\n- **Canvas:** `#000000` (`oklch(0.000 0.0000 0.0)`)\n- **Surface / Card:** `#000000` (`oklch(0.000 0.0000 0.0)`) with border `1px solid #ffffff1a`\n- **Primary Ink:** `#a1a4a5` (WCAG **8.37:1 AAA** on canvas)\n- **Brand Accent:** `#caecff` (`oklch(0.925 0.0440 232.4)`)\n- **Primary CTA:** bg `#f0f0e4`, ink `#ffffff` (WCAG **1.15:1 FAIL**), radius `16px`, padding `16px 20px`\n- **Card Geometry:** radius `24px`, padding `24px`, shadow `none`\n\n## 2. Typography Lock\n- **Display:** `\"domaine\", system-ui, sans-serif` — H1 `96px` / weight `400` / line-height `96px` / tracking `-0.96px`\n- **Body:** `\"Inter Website\", system-ui, sans-serif` — `16px` / weight `400` / line-height `27px`\n- **Spacing Rhythm:** `xs=6px`, `sm=14px`, `md=32px`, `lg=48px`, `xl=80px`\n\n## 3. Hard Negative Constraints (Anti-Slop Guardrails)\n- NEVER switch to a light canvas or generic Tailwind slate-900 (#0f172a); anchor strictly to #000000 (OKLCH L=0.00, C=0.0000).\n- NEVER apply blurry drop shadows (shadow-lg / shadow-xl); md, lg, xl are explicitly none — separate layers with 1px #ffffff1a borders.\n- NEVER flood primary CTA buttons with brand accent (#caecff) — primary CTAs use #f0f0e4 with #ffffff ink; reserve #caecff strictly for focused highlights.\n- NEVER render display headings at default 0px tracking or generic bold 700 — H1 uses weight 400 and tight tracking (-0.96px).\n- NEVER introduce generic purple/indigo gradients (from-indigo-500 to-purple-600) or glowing orbs — anchor accents to #caecff.\n\n## 4. Bundled Machine-Readable Assets\n- Load `tokens.css` (6 extracted @font-face rule(s)) or `tailwind-theme.css` (`@theme`) first.\n- Use `tokens.dtcg.json` (W3C DTCG 2025.10) for programmatic tooling and `DESIGN.md` for full contrast specs.\n",
+ "tokens_css": "/* Compiled by BrandSkill v2.0 from Context.dev (resend.com · dark mode) */\n@font-face {\n  font-family: \"domaine\";\n  src: url(\"https://media.brand.dev/fonts/6f6884ed8477e3d189a54c750d4ec4561ffff39acfa8808a3bf35398bc2ed2ce.woff2\") format(\"woff2\");\n  font-weight: 400;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"domaine\";\n  src: url(\"https://media.brand.dev/fonts/c5ceb5ea1286169e2e0a59a3415a12090d6ea77cc32e047d5abc1f69500e2083.woff2\") format(\"woff2\");\n  font-weight: 500;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"domaine\";\n  src: url(\"https://media.brand.dev/fonts/7ae994d3a13a1a4e32cc2b6f5b87563e1580faf3de12d85e929ad8a991f91ce6.woff2\") format(\"woff2\");\n  font-weight: 700;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Inter Website\";\n  src: url(\"https://media.brand.dev/fonts/eb71fd6bd636016560ef949e6bcfb4df830efcb4792b3ac10c8c99541bf67ae1.woff2\") format(\"woff2\");\n  font-weight: 100 900;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Commit Mono Website\";\n  src: url(\"https://media.brand.dev/fonts/b25e8a0cba7addd6ae3148d5619bb5b49ba283a3380a73b7e3311bc8e7258303.woff2\") format(\"woff2\");\n  font-weight: 400;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Commit Mono Website\";\n  src: url(\"https://media.brand.dev/fonts/ad800a5c88446ff8435da6012aa194e2acfb10dffab4092241e3191aefe10f86.woff2\") format(\"woff2\");\n  font-weight: 400;\n  font-style: italic;\n  font-display: swap;\n}\n\n:root {\n  --brand-canvas: #000000;\n  --brand-surface: #000000;\n  --brand-ink: #a1a4a5;\n  --brand-accent: #caecff;\n  --brand-border: #ffffff1a;\n  --brand-cta-bg: #f0f0e4;\n  --brand-cta-ink: #ffffff;\n\n  /* CSS Color 4 OKLCH equivalents */\n  --brand-canvas-oklch: oklch(0.000 0.0000 0.0);\n  --brand-surface-oklch: oklch(0.000 0.0000 0.0);\n  --brand-ink-oklch: oklch(0.717 0.0037 219.5);\n  --brand-accent-oklch: oklch(0.925 0.0440 232.4);\n\n  /* Typography */\n  --font-display: \"domaine\", system-ui, sans-serif;\n  --font-body: \"Inter Website\", system-ui, sans-serif;\n  --font-mono: \"Commit Mono Website\", ui-monospace, monospace;\n\n  /* Radii & Spacing */\n  --radius-card: 24px;\n  --radius-button: 16px;\n  --space-xs: 6px;\n  --space-sm: 14px;\n  --space-md: 32px;\n  --space-lg: 48px;\n  --space-xl: 80px;\n\n  /* Elevation */\n  --shadow-inner: none;\n  --shadow-sm: rgba(24, 25, 28, 0.88) 0px 0px 0px 1px;\n  --shadow-md: none;\n  --shadow-card: none;\n  --shadow-cta: rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px;\n}\n",
+ "design_md": "# Resend — Computed Design System Specification (`resend.com`)\n\n> Extracted live via **Context.dev** (`brand.retrieve` + `web.extractStyleguide`, mode: `dark`) and compiled to W3C DTCG 2025.10 + CSS Color 4 OKLCH.\n\n## 1. Brand Identity\n- **Brand:** Resend (`resend.com`)\n- **Summary:** Resend is an email platform built for developers to send transactional and marketing emails reliably at scale. It offers APIs, SDKs, and integrations for popular programming languages and frameworks, along with tools...\n- **Primary Logo:** https://media.brand.dev/6945749d-ce85-47e7-8b4e-cd5bf57b3084.svg\n\n## 2. Semantic Color Tokens (Hex + CSS Color 4 OKLCH)\n| Role | Hex / Value | OKLCH |\n|---|---|---|\n| Canvas (`--brand-canvas`) | `#000000` | `oklch(0.000 0.0000 0.0)` |\n| Surface (`--brand-surface`) | `#000000` | `oklch(0.000 0.0000 0.0)` |\n| Primary Ink (`--brand-ink`) | `#a1a4a5` | `oklch(0.717 0.0037 219.5)` |\n| Brand Accent (`--brand-accent`) | `#caecff` | `oklch(0.925 0.0440 232.4)` |\n| Primary CTA (`--brand-cta-bg`) | `#f0f0e4` | `oklch(0.952 0.0159 106.7)` |\n| Primary CTA Ink (`--brand-cta-ink`) | `#ffffff` | `oklch(1.000 0.0000 0.0)` |\n| Hairline Border (`--brand-border`) | `#ffffff1a` | — |\n\n## 3. WCAG 2.1 Contrast Verification (SC 1.4.3)\n| Pair | Tokens | Ratio | Grade |\n|---|---|---:|---|\n| Ink on Canvas | `#a1a4a5` on `#000000` | **8.37:1** | **AAA** |\n| Ink on Card Surface | `#a1a4a5` on `#000000` | **8.37:1** | **AAA** |\n| CTA Ink on CTA Bg | `#ffffff` on `#f0f0e4` | **1.15:1** | **FAIL** |\n| Accent on Canvas | `#caecff` on `#000000` | **16.95:1** | **AAA** |\n\n## 4. Computed Typography & Component Geometry\n- **Display Font:** `domaine` (font file extracted)\n- **Body Font:** `Inter Website` | **Mono Font:** `Commit Mono Website`\n- **H1:** `96px` / weight `400` / line-height `96px` / tracking `-0.96px`\n- **Body:** `16px` / weight `400` / line-height `27px`\n- **Primary CTA:** radius `16px`, padding `16px 20px`, shadow `rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px`\n- **Secondary CTA:** bg `#f0f0f0`, radius `16px`\n- **Card:** radius `24px`, padding `24px`, border `1px solid #ffffff1a`, shadow `none`\n- **Spacing Scale:** `xs=6px`, `sm=14px`, `md=32px`, `lg=48px`, `xl=80px`\n",
+ "audit": {
+  "domain": "resend.com",
+  "title": "Resend",
+  "mode": "dark",
+  "requested_mode": "auto",
+  "mode_enforced_by_site": false,
+  "logo_url": "https://media.brand.dev/6945749d-ce85-47e7-8b4e-cd5bf57b3084.svg",
+  "logo_mode": "light",
+  "logo_is_svg": true,
+  "slogan": "Email for developers.",
+  "description": "Resend is an email platform built for developers to send transactional and marketing emails reliably at scale. It offers APIs, SDKs, and integrations for popular programming languages and frameworks, along with tools...",
+  "extract_latency_sec": 0,
+  "colors": {
+   "canvas": "#000000",
+   "canvas_oklch": "oklch(0.000 0.0000 0.0)",
+   "surface": "#000000",
+   "surface_oklch": "oklch(0.000 0.0000 0.0)",
+   "ink": "#a1a4a5",
+   "ink_oklch": "oklch(0.717 0.0037 219.5)",
+   "raw_ink": "#a1a4a5",
+   "ink_sanitized": false,
+   "ink_sanitize_reason": null,
+   "accent": "#caecff",
+   "accent_oklch": "oklch(0.925 0.0440 232.4)",
+   "accent_text_safe": "#caecff",
+   "border": "#ffffff1a",
+   "cta_bg": "#f0f0e4",
+   "cta_bg_oklch": "oklch(0.952 0.0159 106.7)",
+   "cta_ink": "#ffffff",
+   "cta_ink_oklch": "oklch(1.000 0.0000 0.0)",
+   "palette": [
+    {
+     "hex": "#caecff",
+     "name": "Lucid Dreams",
+     "oklch": "oklch(0.925 0.0440 232.4)"
+    },
+    {
+     "hex": "#000000",
+     "name": "Black",
+     "oklch": "oklch(0.000 0.0000 0.0)"
+    },
+    {
+     "hex": "#848484",
+     "name": "Dover Grey",
+     "oklch": "oklch(0.613 0.0000 0.0)"
+    },
+    {
+     "hex": "#c2c4c5",
+     "name": "Light Aluminium",
+     "oklch": "oklch(0.819 0.0026 228.8)"
+    }
+   ]
+  },
+  "typography": {
+   "display_font": "domaine",
+   "body_font": "Inter Website",
+   "mono_font": "Commit Mono Website",
+   "display_font_loaded": true,
+   "emitted_font_faces": 6,
+   "h1": {
+    "size": "96px",
+    "weight": 400,
+    "line_height": "96px",
+    "letter_spacing": "-0.96px"
+   },
+   "body": {
+    "size": "16px",
+    "weight": 400,
+    "line_height": "27px",
+    "letter_spacing": "0px"
+   }
+  },
+  "geometry": {
+   "button_radius": "16px",
+   "button_padding": "16px 20px",
+   "button_shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+   "card_radius": "24px",
+   "card_padding": "24px",
+   "card_shadow": "none",
+   "spacing": {
+    "xs": "6px",
+    "sm": "14px",
+    "md": "32px",
+    "lg": "48px",
+    "xl": "80px"
+   },
+   "shadows": {
+    "sm": "rgba(24, 25, 28, 0.88) 0px 0px 0px 1px",
+    "md": "none",
+    "lg": "none",
+    "xl": "none",
+    "inner": "none"
+   }
+  },
+  "wcag": [
+   {
+    "pair": "Ink on Canvas",
+    "fg": "#a1a4a5",
+    "bg": "#000000",
+    "ratio": 8.37,
+    "grade": "AAA",
+    "wcag_aa": true,
+    "wcag_aa_large": true,
+    "wcag_aaa": true
+   },
+   {
+    "pair": "Ink on Card Surface",
+    "fg": "#a1a4a5",
+    "bg": "#000000",
+    "ratio": 8.37,
+    "grade": "AAA",
+    "wcag_aa": true,
+    "wcag_aa_large": true,
+    "wcag_aaa": true
+   },
+   {
+    "pair": "CTA Ink on CTA Bg",
+    "fg": "#ffffff",
+    "bg": "#f0f0e4",
+    "ratio": 1.15,
+    "grade": "FAIL",
+    "wcag_aa": false,
+    "wcag_aa_large": false,
+    "wcag_aaa": false
+   },
+   {
+    "pair": "Accent on Canvas",
+    "fg": "#caecff",
+    "bg": "#000000",
+    "ratio": 16.95,
+    "grade": "AAA",
+    "wcag_aa": true,
+    "wcag_aa_large": true,
+    "wcag_aaa": true
+   }
+  ],
+  "empirical_metrics": {
+   "baseline_polarity": "dark",
+   "baseline_delta_e_2000": {
+    "canvas": 12.12,
+    "surface": 14.3,
+    "ink": 20.9,
+    "accent": 34.02,
+    "cta_bg": 50.47
+   },
+   "baseline_mean_delta_e": 26.36,
+   "token_coverage_extracted": 8,
+   "token_coverage_total": 8,
+   "token_coverage_missing": [],
+   "skill_bytes": 2095,
+   "skill_est_tokens": 524,
+   "full_bundle_est_tokens": 3922,
+   "raw_context_json_bytes": 12040,
+   "raw_context_json_est_tokens": 3010,
+   "json_to_skill_compression_pct": 82.6
+  },
+  "anti_slop_rules": [
+   "NEVER switch to a light canvas or generic Tailwind slate-900 (#0f172a); anchor strictly to #000000 (OKLCH L=0.00, C=0.0000).",
+   "NEVER apply blurry drop shadows (shadow-lg / shadow-xl); md, lg, xl are explicitly none — separate layers with 1px #ffffff1a borders.",
+   "NEVER flood primary CTA buttons with brand accent (#caecff) — primary CTAs use #f0f0e4 with #ffffff ink; reserve #caecff strictly for focused highlights.",
+   "NEVER render display headings at default 0px tracking or generic bold 700 — H1 uses weight 400 and tight tracking (-0.96px).",
+   "NEVER introduce generic purple/indigo gradients (from-indigo-500 to-purple-600) or glowing orbs — anchor accents to #caecff."
+  ],
+  "font_faces": [
+   {
+    "family": "domaine",
+    "url": "https://media.brand.dev/fonts/6f6884ed8477e3d189a54c750d4ec4561ffff39acfa8808a3bf35398bc2ed2ce.woff2",
+    "proxy_url": "/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F6f6884ed8477e3d189a54c750d4ec4561ffff39acfa8808a3bf35398bc2ed2ce.woff2",
+    "format": "woff2",
+    "weight": "400",
+    "style": "normal"
+   },
+   {
+    "family": "domaine",
+    "url": "https://media.brand.dev/fonts/c5ceb5ea1286169e2e0a59a3415a12090d6ea77cc32e047d5abc1f69500e2083.woff2",
+    "proxy_url": "/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2Fc5ceb5ea1286169e2e0a59a3415a12090d6ea77cc32e047d5abc1f69500e2083.woff2",
+    "format": "woff2",
+    "weight": "500",
+    "style": "normal"
+   },
+   {
+    "family": "domaine",
+    "url": "https://media.brand.dev/fonts/7ae994d3a13a1a4e32cc2b6f5b87563e1580faf3de12d85e929ad8a991f91ce6.woff2",
+    "proxy_url": "/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F7ae994d3a13a1a4e32cc2b6f5b87563e1580faf3de12d85e929ad8a991f91ce6.woff2",
+    "format": "woff2",
+    "weight": "700",
+    "style": "normal"
+   },
+   {
+    "family": "Inter Website",
+    "url": "https://media.brand.dev/fonts/eb71fd6bd636016560ef949e6bcfb4df830efcb4792b3ac10c8c99541bf67ae1.woff2",
+    "proxy_url": "/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2Feb71fd6bd636016560ef949e6bcfb4df830efcb4792b3ac10c8c99541bf67ae1.woff2",
+    "format": "woff2",
+    "weight": "100 900",
+    "style": "normal"
+   },
+   {
+    "family": "Commit Mono Website",
+    "url": "https://media.brand.dev/fonts/b25e8a0cba7addd6ae3148d5619bb5b49ba283a3380a73b7e3311bc8e7258303.woff2",
+    "proxy_url": "/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2Fb25e8a0cba7addd6ae3148d5619bb5b49ba283a3380a73b7e3311bc8e7258303.woff2",
+    "format": "woff2",
+    "weight": "400",
+    "style": "normal"
+   },
+   {
+    "family": "Commit Mono Website",
+    "url": "https://media.brand.dev/fonts/ad800a5c88446ff8435da6012aa194e2acfb10dffab4092241e3191aefe10f86.woff2",
+    "proxy_url": "/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2Fad800a5c88446ff8435da6012aa194e2acfb10dffab4092241e3191aefe10f86.woff2",
+    "format": "woff2",
+    "weight": "400",
+    "style": "italic"
+   }
+  ]
+ }
+}

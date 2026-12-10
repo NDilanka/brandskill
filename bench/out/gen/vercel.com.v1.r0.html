@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing – Vercel</title>
+<style>
+@font-face{font-family:"GeistSans";src:url("https://media.brand.dev/fonts/5c5588027e59e74e205b9d6c7fd877b261091cee367f6bb3a8d505da14cae512.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url("https://fonts.gstatic.com/s/geistmono/v6/or3yQ6H-1_WfwkMZI_qYPLs1a-t7PU0AbeE9KJ5T7ihaO_CS.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url("https://fonts.gstatic.com/s/geistmono/v6/or3yQ6H-1_WfwkMZI_qYPLs1a-t7PU0AbeEPKJ5T7ihaO_CS.ttf") format("truetype");font-weight:500;font-style:normal;font-display:swap}
+:root{
+--brand-canvas:#fafafa;--brand-surface:#fafafa;--brand-ink:#171717;--brand-accent:#000;--brand-border:#e5e7eb;
+--brand-cta-bg:#171717;--brand-cta-ink:#fff;--muted:#4d4d4d;--subtle:#666;
+--font-display:"GeistSans",system-ui,sans-serif;--font-body:"GeistSans",system-ui,sans-serif;--font-mono:"Geist Mono",ui-monospace,monospace;
+--radius-card:8px;--radius-button:9999px;
+--space-xs:2px;--space-sm:10px;--space-md:20px;--space-lg:24px;--space-xl:40px;
+--shadow-inner:rgba(0,0,0,.08) 0 0 0 1px inset;--shadow-sm:rgb(235,235,235) 0 0 0 1px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{background:var(--brand-canvas);color:var(--brand-ink);font-family:var(--font-body);font-size:16px;line-height:24px}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 var(--space-lg)}
+
+/* Nav */
+header{position:sticky;top:0;z-index:10;background:rgba(250,250,250,.85);backdrop-filter:saturate(180%) blur(5px);-webkit-backdrop-filter:saturate(180%) blur(5px);border-bottom:1px solid var(--brand-border)}
+.nav{height:64px;display:flex;align-items:center;gap:var(--space-xl);max-width:1248px;margin:0 auto;padding:0 var(--space-lg)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:18px;letter-spacing:-.4px}
+.logo svg{width:22px;height:20px}
+.links{display:flex;gap:4px;flex:1}
+.links a{font-size:14px;color:var(--muted);padding:6px 12px;border-radius:var(--radius-button);transition:background .15s,color .15s}
+.links a:hover{color:var(--brand-ink);background:rgba(0,0,0,.05)}
+.links a[aria-current]{color:var(--brand-ink)}
+.actions{display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 12px;font-family:inherit;font-size:14px;font-weight:500;border-radius:var(--radius-button);border:0;cursor:pointer;transition:background .15s,box-shadow .15s;white-space:nowrap}
+.btn-primary{background:var(--brand-cta-bg);color:var(--brand-cta-ink)}
+.btn-primary:hover{background:#383838}
+.btn-secondary{background:#fff;color:var(--brand-ink);box-shadow:var(--shadow-sm)}
+.btn-secondary:hover{background:#f2f2f2}
+.btn-lg{height:48px;padding:0 var(--space-md);font-size:16px}
+.btn-block{width:100%;height:40px}
+
+/* Hero */
+.hero{text-align:center;padding:96px 0 64px;border-bottom:1px solid var(--brand-border);background-image:linear-gradient(var(--brand-border) 1px,transparent 1px),linear-gradient(90deg,var(--brand-border) 1px,transparent 1px);background-size:80px 80px;background-position:center -1px}
+.hero .inner{background:var(--brand-canvas);display:inline-block;padding:var(--space-xl) var(--space-xl);max-width:820px;box-shadow:var(--shadow-sm)}
+.eyebrow{font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--subtle);margin-bottom:var(--space-md)}
+h1{font-family:var(--font-display);font-size:64px;line-height:64px;font-weight:400;letter-spacing:-3.84px;color:var(--brand-accent)}
+.lede{font-size:24px;line-height:36px;color:var(--muted);margin:var(--space-lg) auto 0;max-width:640px;letter-spacing:-.3px}
+.hero-ctas{display:flex;gap:12px;justify-content:center;margin-top:var(--space-xl)}
+
+/* Toggle */
+.toggle{display:inline-flex;margin:56px auto 0;padding:var(--space-xs);border-radius:var(--radius-button);box-shadow:var(--shadow-sm);background:#fff}
+.toggle span{font-size:14px;padding:6px 16px;border-radius:var(--radius-button);color:var(--muted)}
+.toggle .on{background:var(--brand-cta-bg);color:#fff}
+.center{text-align:center}
+
+/* Pricing */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);margin:var(--space-xl) 0 96px;border:1px solid var(--brand-border);border-radius:var(--radius-card);overflow:hidden;background:var(--brand-surface)}
+.tier{padding:32px var(--space-lg);display:flex;flex-direction:column;border-right:1px solid var(--brand-border)}
+.tier:last-child{border-right:0}
+.tier.featured{background:#fff;box-shadow:var(--shadow-inner)}
+.tier-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-sm)}
+.tier h2{font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.96px}
+.badge{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.4px;padding:2px 8px;border-radius:var(--radius-button);background:var(--brand-cta-bg);color:#fff}
+.tier p.desc{color:var(--muted);font-size:14px;line-height:20px;min-height:40px}
+.price{display:flex;align-items:baseline;gap:6px;margin:var(--space-lg) 0}
+.price strong{font-size:48px;line-height:48px;font-weight:500;letter-spacing:-2.4px}
+.price small{color:var(--subtle);font-size:14px}
+.tier .btn{margin-bottom:var(--space-lg)}
+.features{border-top:1px solid var(--brand-border);padding-top:var(--space-lg);display:grid;gap:12px;font-size:14px;line-height:20px}
+.features li{display:flex;gap:10px;align-items:flex-start;color:var(--brand-ink)}
+.features svg{flex:none;width:16px;height:16px;margin-top:2px}
+.features .label{font-family:var(--font-mono);font-size:12px;color:var(--subtle);text-transform:uppercase;letter-spacing:.4px}
+
+/* FAQ */
+.faq{border-top:1px solid var(--brand-border);padding:96px 0}
+.faq-grid{display:grid;grid-template-columns:1fr 2fr;gap:var(--space-xl)}
+.faq h3{font-size:40px;line-height:48px;font-weight:400;letter-spacing:-2.4px}
+.faq .sub{color:var(--muted);margin-top:12px}
+.faq .sub a{text-decoration:underline;text-underline-offset:3px}
+details{border-bottom:1px solid var(--brand-border)}
+details:first-child{border-top:1px solid var(--brand-border)}
+summary{list-style:none;cursor:pointer;padding:var(--space-md) 0;font-size:16px;font-weight:500;display:flex;justify-content:space-between;align-items:center;gap:var(--space-md)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:10px;height:10px;border-right:1.5px solid var(--brand-ink);border-bottom:1.5px solid var(--brand-ink);transform:rotate(45deg) translateY(-3px);transition:transform .2s;flex:none}
+details[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+details p{color:var(--muted);padding:0 0 var(--space-md);font-size:15px;line-height:24px;max-width:620px}
+
+/* CTA band */
+.band{border:1px solid var(--brand-border);border-radius:var(--radius-card);padding:var(--space-xl);display:flex;justify-content:space-between;align-items:center;gap:var(--space-lg);margin-bottom:96px;background:#fff}
+.band h4{font-size:32px;line-height:40px;font-weight:400;letter-spacing:-1.6px}
+
+/* Footer */
+footer{border-top:1px solid var(--brand-border);padding:56px 0 40px;font-size:14px}
+.foot{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:var(--space-lg)}
+.foot h5{font-size:14px;font-weight:500;margin-bottom:12px}
+.foot li{margin-bottom:8px}
+.foot li a{color:var(--subtle)}
+.foot li a:hover{color:var(--brand-ink)}
+.legal{display:flex;justify-content:space-between;align-items:center;margin-top:56px;color:var(--subtle);font-size:13px}
+.status{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:12px}
+.dot{width:8px;height:8px;border-radius:50%;background:#0070f3}
+
+@media (max-width:900px){
+.links{display:none}
+.nav{justify-content:space-between}
+.tiers{grid-template-columns:1fr}
+.tier{border-right:0;border-bottom:1px solid var(--brand-border)}
+.tier:last-child{border-bottom:0}
+.faq-grid{grid-template-columns:1fr}
+.foot{grid-template-columns:1fr 1fr}
+.band{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:600px){
+h1{font-size:44px;line-height:46px;letter-spacing:-2.2px}
+.lede{font-size:18px;line-height:28px}
+.hero .inner{padding:var(--space-lg)}
+.actions .btn-secondary{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav" aria-label="Main">
+    <a href="#" class="logo" aria-label="Vercel home">
+      <svg viewBox="0 0 76 65" aria-hidden="true"><path d="M37.5274 0L75.0548 65H0L37.5274 0Z" fill="#000"/></svg>
+      Vercel
+    </a>
+    <div class="links">
+      <a href="#">Products</a>
+      <a href="#">Solutions</a>
+      <a href="#">Resources</a>
+      <a href="#">Enterprise</a>
+      <a href="#">Docs</a>
+      <a href="#" aria-current="page">Pricing</a>
+    </div>
+    <div class="actions">
+      <a href="#" class="btn btn-secondary">Log In</a>
+      <a href="#" class="btn btn-secondary">Contact</a>
+      <a href="#" class="btn btn-primary">Sign Up</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="inner">
+        <p class="eyebrow">Pricing</p>
+        <h1>Find a plan to power your apps.</h1>
+        <p class="lede">Vercel supports teams of all sizes, with pricing that scales from your first side project to global production traffic.</p>
+        <div class="hero-ctas">
+          <a href="#plans" class="btn btn-primary btn-lg">Start Deploying</a>
+          <a href="#" class="btn btn-secondary btn-lg">Talk to an Expert</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap" id="plans">
+    <div class="center">
+      <div class="toggle" role="group" aria-label="Billing period">
+        <span class="on">Monthly</span>
+        <span>Yearly</span>
+      </div>
+    </div>
+
+    <section class="tiers" aria-label="Pricing plans">
+      <article class="tier">
+        <div class="tier-head"><h2>Hobby</h2></div>
+        <p class="desc">The perfect starting place for your web app or personal project.</p>
+        <div class="price"><strong>$0</strong><small>forever</small></div>
+        <a href="#" class="btn btn-secondary btn-block">Start Deploying</a>
+        <ul class="features">
+          <li class="label">Includes</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="#171717" stroke-width="1.5"/></svg>Import your repo, deploy in seconds</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="#171717" stroke-width="1.5"/></svg>Automatic CI/CD with Git</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="#171717" stroke-width="1.5"/></svg>Global CDN and automatic HTTPS</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="#171717" stroke-width="1.5"/></svg>Preview deployments for every push</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="#171717" stroke-width="1.5"/></svg>Web Application Firewall</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="#171717" stroke-width="1.5"/></svg>Community support</li>
+        </ul>
+      </article>
+
+      <article class="tier featured">
+        <div class="tier-head"><h2>Pro</h2><span class="badge">Popular</span></div>
+        <p class="desc">Everything you need to build and scale your app, with usage-based credit included.</p>
+        <div class="price"><strong>$XX</strong><small>/month per seat</small></div>
+        <a href="#" class="btn btn-primary btn-block">Start a Free Trial</a>
+        <ul class="features">
+          <li class="label">Everything in Hobby, plus</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="#171717" stroke-width="1.5"/></svg>$XX of included usage credit</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="#171717" stroke-width="1.5"/></svg>Faster builds with concurrent workers</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="#171717" stroke-width="1.5"/></svg>Team collaboration and free viewer seats</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="#171717" stroke-width="1.5"/></svg>Advanced spend management</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="#171717" stroke-width="1.5"/></svg>Observability and Web Analytics</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="#171717" stroke-width="1.5"/></svg>Email support</li>
+        </ul>
+      </article>
+
+      <article class="tier">
+        <div class="tier-head"><h2>Enterprise</h2></div>
+        <p class="desc">Critical security, performance, observability and dedicated support for large teams.</p>
+        <div class="price"><strong>Custom</strong></div>
+        <a href="#" class="btn btn-secondary btn-block">Contact Sales</a>
+        <ul class="features">
+          <li class="label">Everything in Pro, plus</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="#171717" stroke-width="1.5"/></svg>Guest and team access controls</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="#171717" stroke-width="1.5"/></svg>SSO, SCIM and directory sync</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="#171717" stroke-width="1.5"/></svg>Multi-region compute and failover</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="#171717" stroke-width="1.5"/></svg>99.99% SLA</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="#171717" stroke-width="1.5"/></svg>Advanced compliance and audit logs</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="#171717" stroke-width="1.5"/></svg>Dedicated success manager</li>
+        </ul>
+      </article>
+    </section>
+  </div>
+
+  <section class="faq">
+    <div class="wrap">
+      <div class="faq-grid">
+        <div>
+          <h3>Frequently asked questions</h3>
+          <p class="sub">Can't find an answer? <a href="#">Contact our team</a>.</p>
+        </div>
+        <div>
+          <details open>
+            <summary>Can I use the Hobby plan for commercial projects?</summary>
+            <p>The Hobby plan is for personal, non-commercial use. For commercial projects or teams, upgrade to Pro to unlock collaboration features and higher limits.</p>
+          </details>
+          <details>
+            <summary>How does usage-based billing work?</summary>
+            <p>Pro includes a monthly usage credit. Any usage beyond that, such as bandwidth, function invocations or build minutes, is billed at the end of the cycle. Spend controls let you set hard limits.</p>
+          </details>
+          <details>
+            <summary>Is there a free trial for Pro?</summary>
+            <p>Yes. You can start a Pro trial from your dashboard and explore every Pro feature before you're billed.</p>
+          </details>
+          <details>
+            <summary>Can I change plans at any time?</summary>
+            <p>You can upgrade or downgrade whenever you like. Changes take effect immediately and charges are prorated.</p>
+          </details>
+          <details>
+            <summary>Do you offer discounts for startups or open source?</summary>
+            <p>We run programs for eligible startups and open-source projects. Reach out to our sales team to learn more.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="band">
+      <h4>Ready to deploy? Start building with a free account.</h4>
+      <div class="hero-ctas" style="margin-top:0">
+        <a href="#" class="btn btn-primary btn-lg">Start Deploying</a>
+        <a href="#" class="btn btn-secondary btn-lg">Get a Demo</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#" class="logo" aria-label="Vercel home">
+          <svg viewBox="0 0 76 65" aria-hidden="true"><path d="M37.5274 0L75.0548 65H0L37.5274 0Z" fill="#000"/></svg>
+        </a>
+      </div>
+      <div>
+        <h5>Products</h5>
+        <ul><li><a href="#">AI</a></li><li><a href="#">Enterprise</a></li><li><a href="#">Fluid Compute</a></li><li><a href="#">Next.js</a></li><li><a href="#">Observability</a></li></ul>
+      </div>
+      <div>
+        <h5>Resources</h5>
+        <ul><li><a href="#">Community</a></li><li><a href="#">Docs</a></li><li><a href="#">Guides</a></li><li><a href="#">Templates</a></li><li><a href="#">Changelog</a></li></ul>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <ul><li><a href="#">About</a></li><li><a href="#">Blog</a></li><li><a href="#">Careers</a></li><li><a href="#">Customers</a></li><li><a href="#">Partners</a></li></ul>
+      </div>
+      <div>
+        <h5>Legal</h5>
+        <ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms</a></li><li><a href="#">Security</a></li><li><a href="#">Cookie Preferences</a></li></ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Vercel, Inc.</span>
+      <span class="status"><span class="dot"></span>All systems normal.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

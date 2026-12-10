@@ -1,0 +1,222 @@
+{
+ "skill_md": "---\nname: raycast-com-design-system\ndescription: Build UI that looks like Raycast (raycast.com). Use for any page, component or mockup in the Raycast brand. Ships paste-ready CSS with working brand fonts, colour roles, component recipes and a finish checklist, measured live via Context.dev.\n---\n\n# Raycast brand skill (`raycast.com` · dark mode)\n\nWork in this order: paste section 1 into the page, build with the roles in sections 2 and 3, then run the checklist in section 5 before you finish.\n\n## 1. Paste this first\nPut this CSS at the top of the page's stylesheet. The font URLs are CORS-enabled, so the real brand fonts load on any site. Use the `.btn-primary`, `.btn-secondary` and `.card` classes instead of inventing new component styles.\n\n```css\n@font-face {\n  font-family: \"Inter\";\n  src: url(\"https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuOKfMZhrib2Bg-4.ttf\") format(\"truetype\");\n  font-weight: 300;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Inter\";\n  src: url(\"https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfMZhrib2Bg-4.ttf\") format(\"truetype\");\n  font-weight: 400;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Inter\";\n  src: url(\"https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuI6fMZhrib2Bg-4.ttf\") format(\"truetype\");\n  font-weight: 500;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Inter\";\n  src: url(\"https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuGKYMZhrib2Bg-4.ttf\") format(\"truetype\");\n  font-weight: 600;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Inter\";\n  src: url(\"https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuFuYMZhrib2Bg-4.ttf\") format(\"truetype\");\n  font-weight: 700;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"GeistMono\";\n  src: url(\"https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F119f3e159fc15dd77311e929d3a657a193b57a3e625234666bc43c6e2b1127f7.woff2\") format(\"woff2\");\n  font-weight: 100 900;\n  font-style: normal;\n  font-display: swap;\n}\n\n:root {\n  --brand-canvas: #07080a;\n  --brand-surface: #07080a;\n  --brand-ink: #ffffff;\n  --brand-accent: #ff6363;\n  --brand-accent-text: #ff6363;\n  --brand-border: #ffffff0f;\n  --brand-cta-bg: #e6e6e6;\n  --brand-cta-ink: #2f3031;\n  --font-display: \"Inter\", system-ui, sans-serif;\n  --font-body: \"Inter\", system-ui, sans-serif;\n  --font-mono: \"GeistMono\", ui-monospace, monospace;\n  --radius-button: 8px;\n  --radius-card: 12px;\n  --space-xs: 6px; --space-sm: 16px; --space-md: 24px; --space-lg: 48px; --space-xl: 96px;\n}\nhtml, body { background: var(--brand-canvas); color: var(--brand-ink); }\nbody { font-family: var(--font-body); font-size: 18px; font-weight: 400; line-height: normal; letter-spacing: 0.2px; }\nh1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: 0px; }\nh1 { font-size: clamp(32px, 5vw, 64px); line-height: 1.1; }\na { color: var(--brand-accent-text); }\n.btn-primary { background: var(--brand-cta-bg); color: var(--brand-cta-ink); border: 0; border-radius: var(--radius-button); padding: 8px 12px; box-shadow: rgba(0, 0, 0, 0.5) 0px 0px 0px 2px, rgba(255, 255, 255, 0.19) 0px 0px 14px 0px, rgba(0, 0, 0, 0.2) 0px -1px 0.4px 0px inset, rgb(255, 255, 255) 0px 1px 0.4px 0px inset; font: inherit; font-weight: 500; }\n.btn-secondary { background: transparent; color: var(--brand-ink); border: 1px solid var(--brand-border); border-radius: var(--radius-button); padding: 8px 12px; font: inherit; }\n.card { background: var(--brand-surface); border: 1px solid var(--brand-border); border-radius: var(--radius-card); padding: 24px; box-shadow: rgba(255, 255, 255, 0.15) 0px 1px 1px 0px inset; }\n```\n\n## 2. Colour roles\n- **Canvas** `#07080a` fills the page. This is a dark brand: do not switch to a light theme.\n- **Surface** `#07080a` is for cards and panels, separated by `1px solid #ffffff0f` borders.\n- **Ink** `#ffffff` is for all text. For secondary text, lower the opacity of ink; do not introduce a new grey.\n- **Accent** `#ff6363` is a highlight, not a fill: links, focus rings, small labels. Never use it for section backgrounds, large panels or gradients.\n- **Primary button** `#e6e6e6` with `#2f3031` text. Use one primary button per screen; everything else is `.btn-secondary`.\n- **Allowed colours:** `#07080a`, `#ffffff`, `#ff6363`, `#e6e6e6`, `#2f3031`, `#434345`, `#ef6060`, `#7a3838`, `#141414`, `#e4e4e4`. Any other hue is off-brand.\n\n## 3. Type, shape and space\n- **Display:** `Inter`, H1 up to `64px`, weight `600`, tracking `0px`.\n- **Body:** `Inter` at `18px` / `normal`, weight `400`.\n- **Radius:** buttons `8px`, cards `12px`. Do not use other radii.\n- **Spacing scale:** 6px, 16px, 24px, 48px, 96px. Section padding uses the two largest steps.\n- **Elevation:** card shadow `rgba(255, 255, 255, 0.15) 0px 1px 1px 0px inset`. \n\n## 4. Never\n- NEVER switch to a light canvas or generic Tailwind slate-900 (#0f172a); anchor strictly to #07080a (OKLCH L=0.13, C=0.0051).\n- NEVER flood primary CTA buttons with brand accent (#ff6363) — primary CTAs use #e6e6e6 with #2f3031 ink; reserve #ff6363 strictly for focused highlights.\n- NEVER introduce generic purple/indigo gradients (from-indigo-500 to-purple-600) or glowing orbs — anchor accents to #ff6363.\n- Never use emoji as icons, stock gradient meshes, or glassmorphism unless the brand already does.\n\n## 5. Check before you finish\n- [ ] The section 1 CSS is in the page, and the H1's computed font-family starts with the display font.\n- [ ] The page background is `#07080a` and the text is `#ffffff`.\n- [ ] Every colour in your CSS is in the allowed list in section 2.\n- [ ] Buttons are `8px` and cards are `12px`.\n- [ ] The accent appears only in the roles listed in section 2.\n",
+ "tokens_css": "/* Compiled by BrandSkill v2.0 from Context.dev (raycast.com · dark mode) */\n@font-face {\n  font-family: \"Inter\";\n  src: url(\"https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuOKfMZhrib2Bg-4.ttf\") format(\"truetype\");\n  font-weight: 300;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Inter\";\n  src: url(\"https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfMZhrib2Bg-4.ttf\") format(\"truetype\");\n  font-weight: 400;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Inter\";\n  src: url(\"https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuI6fMZhrib2Bg-4.ttf\") format(\"truetype\");\n  font-weight: 500;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Inter\";\n  src: url(\"https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuGKYMZhrib2Bg-4.ttf\") format(\"truetype\");\n  font-weight: 600;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Inter\";\n  src: url(\"https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuFuYMZhrib2Bg-4.ttf\") format(\"truetype\");\n  font-weight: 700;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"GeistMono\";\n  src: url(\"https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F119f3e159fc15dd77311e929d3a657a193b57a3e625234666bc43c6e2b1127f7.woff2\") format(\"woff2\");\n  font-weight: 100 900;\n  font-style: normal;\n  font-display: swap;\n}\n\n:root {\n  --brand-canvas: #07080a;\n  --brand-surface: #07080a;\n  --brand-ink: #ffffff;\n  --brand-accent: #ff6363;\n  --brand-border: #ffffff0f;\n  --brand-cta-bg: #e6e6e6;\n  --brand-cta-ink: #2f3031;\n\n  /* CSS Color 4 OKLCH equivalents */\n  --brand-canvas-oklch: oklch(0.134 0.0051 262.3);\n  --brand-surface-oklch: oklch(0.134 0.0051 262.3);\n  --brand-ink-oklch: oklch(1.000 0.0000 0.0);\n  --brand-accent-oklch: oklch(0.700 0.1907 23.4);\n\n  /* Typography */\n  --font-display: \"Inter\", system-ui, sans-serif;\n  --font-body: \"Inter\", system-ui, sans-serif;\n  --font-mono: \"GeistMono\", ui-monospace, monospace;\n\n  /* Radii & Spacing */\n  --radius-card: 12px;\n  --radius-button: 8px;\n  --space-xs: 6px;\n  --space-sm: 16px;\n  --space-md: 24px;\n  --space-lg: 48px;\n  --space-xl: 96px;\n\n  /* Elevation */\n  --shadow-inner: rgba(0, 0, 0, 0.4) 0px 1.5px 0.5px 2.5px, rgb(0, 0, 0) 0px 0px 0.5px 1px, rgba(0, 0, 0, 0.25) 0px 2px 1px 1px inset, rgba(255, 255, 255, 0.2) 0px 1px 1px 1px inset;\n  --shadow-sm: rgba(0, 0, 0, 0.28) 0px 1.189px 2.377px 0px;\n  --shadow-md: rgba(0, 0, 0, 0.11) 0px -4px 10px 0px;\n  --shadow-card: rgba(255, 255, 255, 0.15) 0px 1px 1px 0px inset;\n  --shadow-cta: rgba(0, 0, 0, 0.5) 0px 0px 0px 2px, rgba(255, 255, 255, 0.19) 0px 0px 14px 0px, rgba(0, 0, 0, 0.2) 0px -1px 0.4px 0px inset, rgb(255, 255, 255) 0px 1px 0.4px 0px inset;\n}\n",
+ "design_md": "# Raycast — Computed Design System Specification (`raycast.com`)\n\n> Extracted live via **Context.dev** (`brand.retrieve` + `web.extractStyleguide`, mode: `dark`) and compiled to W3C DTCG 2025.10 + CSS Color 4 OKLCH.\n\n## 1. Brand Identity\n- **Brand:** Raycast (`raycast.com`)\n- **Summary:** Raycast is a productivity software company that builds an extendable launcher for macOS, helping users quickly find and open apps, run commands, manage tasks, and access everyday tools from one keyboard-first interface...\n- **Primary Logo:** https://media.brand.dev/68a7ba47-93d2-4817-be44-0903611d91f7.svg\n\n## 2. Semantic Color Tokens (Hex + CSS Color 4 OKLCH)\n| Role | Hex / Value | OKLCH |\n|---|---|---|\n| Canvas (`--brand-canvas`) | `#07080a` | `oklch(0.134 0.0051 262.3)` |\n| Surface (`--brand-surface`) | `#07080a` | `oklch(0.134 0.0051 262.3)` |\n| Primary Ink (`--brand-ink`) | `#ffffff` | `oklch(1.000 0.0000 0.0)` |\n| Brand Accent (`--brand-accent`) | `#ff6363` | `oklch(0.700 0.1907 23.4)` |\n| Primary CTA (`--brand-cta-bg`) | `#e6e6e6` | `oklch(0.925 0.0000 0.0)` |\n| Primary CTA Ink (`--brand-cta-ink`) | `#2f3031` | `oklch(0.309 0.0023 247.9)` |\n| Hairline Border (`--brand-border`) | `#ffffff0f` | — |\n\n## 3. WCAG 2.1 Contrast Verification (SC 1.4.3)\n| Pair | Tokens | Ratio | Grade |\n|---|---|---:|---|\n| Ink on Canvas | `#ffffff` on `#07080a` | **20.04:1** | **AAA** |\n| Ink on Card Surface | `#ffffff` on `#07080a` | **20.04:1** | **AAA** |\n| CTA Ink on CTA Bg | `#2f3031` on `#e6e6e6` | **10.6:1** | **AAA** |\n| Accent on Canvas | `#ff6363` on `#07080a` | **6.89:1** | **AA** |\n\n## 4. Computed Typography & Component Geometry\n- **Display Font:** `Inter` (font file extracted)\n- **Body Font:** `Inter` | **Mono Font:** `GeistMono`\n- **H1:** `64px` / weight `600` / line-height `70.4px` / tracking `0px`\n- **Body:** `18px` / weight `400` / line-height `normal`\n- **Primary CTA:** radius `8px`, padding `8px 12px`, shadow `rgba(0, 0, 0, 0.5) 0px 0px 0px 2px, rgba(255, 255, 255, 0.19) 0px 0px 14px 0px, rgba(0, 0, 0, 0.2) 0px -1px 0.4px 0px inset, rgb(255, 255, 255) 0px 1px 0.4px 0px inset`\n- **Secondary CTA:** bg `transparent`, radius `6px`\n- **Card:** radius `12px`, padding `24px`, border `1px solid #ffffff0f`, shadow `rgba(255, 255, 255, 0.15) 0px 1px 1px 0px inset`\n- **Spacing Scale:** `xs=6px`, `sm=16px`, `md=24px`, `lg=48px`, `xl=96px`\n",
+ "audit": {
+  "domain": "raycast.com",
+  "title": "Raycast",
+  "mode": "dark",
+  "requested_mode": "auto",
+  "mode_enforced_by_site": false,
+  "logo_url": "https://media.brand.dev/68a7ba47-93d2-4817-be44-0903611d91f7.svg",
+  "logo_mode": "dark",
+  "logo_is_svg": true,
+  "slogan": "Your shortcut to everything.",
+  "description": "Raycast is a productivity software company that builds an extendable launcher for macOS, helping users quickly find and open apps, run commands, manage tasks, and access everyday tools from one keyboard-first interface...",
+  "extract_latency_sec": 0,
+  "colors": {
+   "canvas": "#07080a",
+   "canvas_oklch": "oklch(0.134 0.0051 262.3)",
+   "surface": "#07080a",
+   "surface_oklch": "oklch(0.134 0.0051 262.3)",
+   "ink": "#ffffff",
+   "ink_oklch": "oklch(1.000 0.0000 0.0)",
+   "raw_ink": "#ffffff",
+   "ink_sanitized": false,
+   "ink_sanitize_reason": null,
+   "accent": "#ff6363",
+   "accent_oklch": "oklch(0.700 0.1907 23.4)",
+   "accent_text_safe": "#ff6363",
+   "border": "#ffffff0f",
+   "cta_bg": "#e6e6e6",
+   "cta_bg_oklch": "oklch(0.925 0.0000 0.0)",
+   "cta_ink": "#2f3031",
+   "cta_ink_oklch": "oklch(0.309 0.0023 247.9)",
+   "palette": [
+    {
+     "hex": "#434345",
+     "name": "Goshawk Grey",
+     "oklch": "oklch(0.384 0.0033 286.2)"
+    },
+    {
+     "hex": "#ef6060",
+     "name": "Firecracker Salmon",
+     "oklch": "oklch(0.672 0.1772 23.1)"
+    },
+    {
+     "hex": "#7a3838",
+     "name": "Madder Brown",
+     "oklch": "oklch(0.428 0.0924 21.7)"
+    },
+    {
+     "hex": "#141414",
+     "name": "Sooty",
+     "oklch": "oklch(0.191 0.0000 0.0)"
+    },
+    {
+     "hex": "#e4e4e4",
+     "name": "Titanium White",
+     "oklch": "oklch(0.919 0.0000 0.0)"
+    }
+   ]
+  },
+  "typography": {
+   "display_font": "Inter",
+   "body_font": "Inter",
+   "mono_font": "GeistMono",
+   "display_font_loaded": true,
+   "emitted_font_faces": 6,
+   "h1": {
+    "size": "64px",
+    "weight": 600,
+    "line_height": "70.4px",
+    "letter_spacing": "0px"
+   },
+   "body": {
+    "size": "18px",
+    "weight": 400,
+    "line_height": "normal",
+    "letter_spacing": "0.2px"
+   }
+  },
+  "geometry": {
+   "button_radius": "8px",
+   "button_padding": "8px 12px",
+   "button_shadow": "rgba(0, 0, 0, 0.5) 0px 0px 0px 2px, rgba(255, 255, 255, 0.19) 0px 0px 14px 0px, rgba(0, 0, 0, 0.2) 0px -1px 0.4px 0px inset, rgb(255, 255, 255) 0px 1px 0.4px 0px inset",
+   "card_radius": "12px",
+   "card_padding": "24px",
+   "card_shadow": "rgba(255, 255, 255, 0.15) 0px 1px 1px 0px inset",
+   "spacing": {
+    "xs": "6px",
+    "sm": "16px",
+    "md": "24px",
+    "lg": "48px",
+    "xl": "96px"
+   },
+   "shadows": {
+    "sm": "rgba(0, 0, 0, 0.28) 0px 1.189px 2.377px 0px",
+    "md": "rgba(0, 0, 0, 0.11) 0px -4px 10px 0px",
+    "lg": "rgba(215, 201, 175, 0.05) 0px 0px 20px 5px, rgba(215, 201, 175, 0.05) 0px 0px 16px -7px",
+    "xl": "none",
+    "inner": "rgba(0, 0, 0, 0.4) 0px 1.5px 0.5px 2.5px, rgb(0, 0, 0) 0px 0px 0.5px 1px, rgba(0, 0, 0, 0.25) 0px 2px 1px 1px inset, rgba(255, 255, 255, 0.2) 0px 1px 1px 1px inset"
+   }
+  },
+  "wcag": [
+   {
+    "pair": "Ink on Canvas",
+    "fg": "#ffffff",
+    "bg": "#07080a",
+    "ratio": 20.04,
+    "grade": "AAA",
+    "wcag_aa": true,
+    "wcag_aa_large": true,
+    "wcag_aaa": true
+   },
+   {
+    "pair": "Ink on Card Surface",
+    "fg": "#ffffff",
+    "bg": "#07080a",
+    "ratio": 20.04,
+    "grade": "AAA",
+    "wcag_aa": true,
+    "wcag_aa_large": true,
+    "wcag_aaa": true
+   },
+   {
+    "pair": "CTA Ink on CTA Bg",
+    "fg": "#2f3031",
+    "bg": "#e6e6e6",
+    "ratio": 10.6,
+    "grade": "AAA",
+    "wcag_aa": true,
+    "wcag_aa_large": true,
+    "wcag_aaa": true
+   },
+   {
+    "pair": "Accent on Canvas",
+    "fg": "#ff6363",
+    "bg": "#07080a",
+    "ratio": 6.89,
+    "grade": "AA",
+    "wcag_aa": true,
+    "wcag_aa_large": true,
+    "wcag_aaa": false
+   }
+  ],
+  "empirical_metrics": {
+   "baseline_polarity": "dark",
+   "baseline_delta_e_2000": {
+    "canvas": 10.98,
+    "surface": 12.86,
+    "ink": 1.62,
+    "accent": 41.54,
+    "cta_bg": 42.65
+   },
+   "baseline_mean_delta_e": 21.93,
+   "token_coverage_extracted": 8,
+   "token_coverage_total": 8,
+   "token_coverage_missing": [],
+   "skill_bytes": 5952,
+   "skill_est_tokens": 1488,
+   "full_bundle_est_tokens": 6099,
+   "raw_context_json_bytes": 15356,
+   "raw_context_json_est_tokens": 3839,
+   "json_to_skill_compression_pct": 61.2
+  },
+  "anti_slop_rules": [
+   "NEVER switch to a light canvas or generic Tailwind slate-900 (#0f172a); anchor strictly to #07080a (OKLCH L=0.13, C=0.0051).",
+   "NEVER flood primary CTA buttons with brand accent (#ff6363) — primary CTAs use #e6e6e6 with #2f3031 ink; reserve #ff6363 strictly for focused highlights.",
+   "NEVER introduce generic purple/indigo gradients (from-indigo-500 to-purple-600) or glowing orbs — anchor accents to #ff6363."
+  ],
+  "font_faces": [
+   {
+    "family": "Inter",
+    "url": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuOKfMZhrib2Bg-4.ttf",
+    "proxy_url": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuOKfMZhrib2Bg-4.ttf",
+    "format": "truetype",
+    "weight": "300",
+    "style": "normal"
+   },
+   {
+    "family": "Inter",
+    "url": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfMZhrib2Bg-4.ttf",
+    "proxy_url": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfMZhrib2Bg-4.ttf",
+    "format": "truetype",
+    "weight": "400",
+    "style": "normal"
+   },
+   {
+    "family": "Inter",
+    "url": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuI6fMZhrib2Bg-4.ttf",
+    "proxy_url": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuI6fMZhrib2Bg-4.ttf",
+    "format": "truetype",
+    "weight": "500",
+    "style": "normal"
+   },
+   {
+    "family": "Inter",
+    "url": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuGKYMZhrib2Bg-4.ttf",
+    "proxy_url": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuGKYMZhrib2Bg-4.ttf",
+    "format": "truetype",
+    "weight": "600",
+    "style": "normal"
+   },
+   {
+    "family": "Inter",
+    "url": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuFuYMZhrib2Bg-4.ttf",
+    "proxy_url": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuFuYMZhrib2Bg-4.ttf",
+    "format": "truetype",
+    "weight": "700",
+    "style": "normal"
+   },
+   {
+    "family": "GeistMono",
+    "url": "https://media.brand.dev/fonts/119f3e159fc15dd77311e929d3a657a193b57a3e625234666bc43c6e2b1127f7.woff2",
+    "proxy_url": "/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F119f3e159fc15dd77311e929d3a657a193b57a3e625234666bc43c6e2b1127f7.woff2",
+    "format": "woff2",
+    "weight": "100 900",
+    "style": "normal"
+   }
+  ]
+ }
+}

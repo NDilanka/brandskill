@@ -1,0 +1,127 @@
+Build a pricing page for Vercel (vercel.com).
+
+Write one complete, self-contained HTML file: inline <style>, no JavaScript frameworks, no Tailwind CDN. The page needs a top navigation bar, a hero headline with a short intro, three pricing tiers with feature lists and a button each, a short FAQ, and a footer. Use placeholder prices. Output only the HTML document, starting with <!doctype html>, with no commentary before or after it.
+
+Match Vercel's real visual brand as closely as you can: its colours, fonts, shapes and overall feel.
+
+Use this brand skill:
+
+<skill>
+---
+name: vercel-com-design-system
+description: Build UI that looks like Vercel (vercel.com). Use for any page, component or mockup in the Vercel brand. Ships paste-ready CSS with working brand fonts, colour roles, component recipes and a finish checklist, measured live via Context.dev.
+---
+
+# Vercel brand skill (`vercel.com` · light mode)
+
+Work in this order: paste section 1 into the page, build with the roles in sections 2 and 3, then run the checklist in section 5 before you finish.
+
+## 1. Paste this first
+Put this CSS at the top of the page's stylesheet. The font URLs are CORS-enabled, so the real brand fonts load on any site. Use the `.btn-primary`, `.btn-secondary` and `.card` classes instead of inventing new component styles.
+
+```css
+@font-face {
+  font-family: "GeistSans";
+  src: url("https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F5c5588027e59e74e205b9d6c7fd877b261091cee367f6bb3a8d505da14cae512.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("https://fonts.gstatic.com/s/geistmono/v6/or3yQ6H-1_WfwkMZI_qYPLs1a-t7PU0AbeFjKJ5T7ihaO_CS.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("https://fonts.gstatic.com/s/geistmono/v6/or3yQ6H-1_WfwkMZI_qYPLs1a-t7PU0AbeE9KJ5T7ihaO_CS.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("https://fonts.gstatic.com/s/geistmono/v6/or3yQ6H-1_WfwkMZI_qYPLs1a-t7PU0AbeEPKJ5T7ihaO_CS.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("https://fonts.gstatic.com/s/geistmono/v6/or3yQ6H-1_WfwkMZI_qYPLs1a-t7PU0AbeHjL55T7ihaO_CS.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("https://fonts.gstatic.com/s/geistmono/v6/or3yQ6H-1_WfwkMZI_qYPLs1a-t7PU0AbeHaL55T7ihaO_CS.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --brand-canvas: #fafafa;
+  --brand-surface: #fafafa;
+  --brand-ink: #171717;
+  --brand-accent: #000000;
+  --brand-accent-text: #000000;
+  --brand-border: #e5e7eb;
+  --brand-cta-bg: #171717;
+  --brand-cta-ink: #ffffff;
+  --font-display: "GeistSans", system-ui, sans-serif;
+  --font-body: "GeistSans", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --radius-button: 9999px;
+  --radius-card: 8px;
+  --space-xs: 2px; --space-sm: 10px; --space-md: 20px; --space-lg: 24px; --space-xl: 40px;
+}
+html, body { background: var(--brand-canvas); color: var(--brand-ink); }
+body { font-family: var(--font-body); font-size: 24px; font-weight: 400; line-height: 36px; letter-spacing: -0.96px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; letter-spacing: -3.84px; }
+h1 { font-size: clamp(32px, 5vw, 64px); line-height: 1; }
+a { color: var(--brand-accent-text); }
+.btn-primary { background: var(--brand-cta-bg); color: var(--brand-cta-ink); border: 0; border-radius: var(--radius-button); padding: 12px 12px; box-shadow: none; font: inherit; font-weight: 500; }
+.btn-secondary { background: transparent; color: var(--brand-ink); border: 1px solid var(--brand-border); border-radius: var(--radius-button); padding: 12px 12px; font: inherit; }
+.card { background: var(--brand-surface); border: 1px solid var(--brand-border); border-radius: var(--radius-card); padding: 16px; box-shadow: none; }
+```
+
+## 2. Colour roles
+- **Canvas** `#fafafa` fills the page. This is a light brand: do not switch to a dark theme.
+- **Surface** `#fafafa` is for cards and panels, separated by `1px solid #e5e7eb` borders.
+- **Ink** `#171717` is for all text. For secondary text, lower the opacity of ink; do not introduce a new grey.
+- **Accent** `#000000` is a highlight, not a fill: links, focus rings, small labels. Never use it for section backgrounds, large panels or gradients.
+- **Primary button** `#171717` with `#ffffff` text. Use one primary button per screen; everything else is `.btn-secondary`.
+- **Allowed colours:** `#fafafa`, `#171717`, `#000000`, `#ffffff`, `#7c7c7c`, `#cdcdcd`. Any other hue is off-brand.
+
+## 3. Type, shape and space
+- **Display:** `GeistSans`, H1 up to `64px`, weight `400`, tracking `-3.84px`.
+- **Body:** `GeistSans` at `24px` / `36px`, weight `400`.
+- **Radius:** buttons `9999px`, cards `8px`. Do not use other radii.
+- **Spacing scale:** 2px, 10px, 20px, 24px, 40px. Section padding uses the two largest steps.
+- **Elevation:** card shadow `none`. No large blurred shadows.
+
+## 4. Never
+- NEVER force an unsolicited dark-mode neon theme; preserve the native light canvas #fafafa (OKLCH L=0.99).
+- NEVER apply blurry drop shadows (shadow-lg / shadow-xl); md, lg, xl are explicitly none — separate layers with 1px #e5e7eb borders and subtle inner hairline (rgba(0, 0, 0, 0.08) 0px 0px 0px 1px inset).
+- NEVER use boxy 6px/8px default buttons for primary CTAs — primary buttons are full pills (9999px).
+- NEVER render display headings at default 0px tracking or generic bold 700 — H1 uses weight 400 and tight tracking (-3.84px).
+- NEVER introduce generic purple/indigo gradients (from-indigo-500 to-purple-600) or glowing orbs — anchor accents to #000000.
+- Never use emoji as icons, stock gradient meshes, or glassmorphism unless the brand already does.
+
+## 5. Check before you finish
+- [ ] The section 1 CSS is in the page, and the H1's computed font-family starts with the display font.
+- [ ] The page background is `#fafafa` and the text is `#171717`.
+- [ ] Every colour in your CSS is in the allowed list in section 2.
+- [ ] Buttons are `9999px` and cards are `8px`.
+- [ ] The accent appears only in the roles listed in section 2.
+
+</skill>

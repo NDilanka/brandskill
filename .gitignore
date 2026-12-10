@@ -4,3 +4,11 @@ node_modules
 .env.local
 .vercel
 *.log
+.taste-skill/
+.vercel
+.env*
+*.tsbuildinfo
+bench/out/raw/
+bench/out/rawhtml/
+bench/out/prompts/*.raw.*
+bench/out/**/*.jpg

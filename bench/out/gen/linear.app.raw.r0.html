@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing – Linear</title>
+<style>
+  :root {
+    --bg: #08090a;
+    --bg-elev: #0f1011;
+    --bg-card: #141516;
+    --border: rgba(255,255,255,0.08);
+    --border-strong: rgba(255,255,255,0.14);
+    --text: #f7f8f8;
+    --text-2: #d0d6e0;
+    --text-3: #8a8f98;
+    --text-4: #62666d;
+    --accent: #5e6ad2;
+    --accent-hover: #7170ff;
+    --radius: 8px;
+    --radius-lg: 12px;
+    --font: "Inter Variable", "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: "Berkeley Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.6;
+    font-feature-settings: "cv01", "ss03";
+  }
+  a { color: inherit; text-decoration: none; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  header.nav {
+    position: sticky; top: 0; z-index: 10;
+    height: 64px;
+    background: rgba(8,9,10,0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; letter-spacing: -0.01em; }
+  .logo svg { width: 18px; height: 18px; }
+  .nav-links { display: flex; gap: 4px; list-style: none; }
+  .nav-links a {
+    display: block; padding: 6px 12px; font-size: 13px; color: var(--text-3);
+    border-radius: 6px; transition: color .15s;
+  }
+  .nav-links a:hover, .nav-links a[aria-current] { color: var(--text); }
+  .nav-actions { display: flex; gap: 8px; align-items: center; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 32px; padding: 0 14px; font-size: 13px; font-weight: 510;
+    border-radius: var(--radius); border: 1px solid transparent;
+    cursor: pointer; font-family: inherit; transition: background .15s, border-color .15s, color .15s;
+    white-space: nowrap;
+  }
+  .btn-ghost { color: var(--text-3); background: transparent; }
+  .btn-ghost:hover { color: var(--text); }
+  .btn-primary { background: #e6e6e6; color: #08090a; }
+  .btn-primary:hover { background: #fff; }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-accent:hover { background: var(--accent-hover); }
+  .btn-secondary { background: rgba(255,255,255,0.04); color: var(--text); border-color: var(--border-strong); }
+  .btn-secondary:hover { background: rgba(255,255,255,0.08); }
+  .btn-lg { height: 40px; padding: 0 18px; font-size: 14px; width: 100%; }
+
+  /* Hero */
+  .hero { position: relative; text-align: center; padding: 120px 0 72px; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: -200px 0 auto 0; height: 600px; pointer-events: none;
+    background: radial-gradient(ellipse 50% 50% at 50% 40%, rgba(94,106,210,0.16), transparent 70%);
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; color: var(--text-3);
+    padding: 4px 12px 4px 4px; border: 1px solid var(--border); border-radius: 999px;
+    background: rgba(255,255,255,0.02); margin-bottom: 28px; position: relative;
+  }
+  .eyebrow span {
+    background: rgba(94,106,210,0.18); color: #a5acff; border-radius: 999px;
+    padding: 1px 8px; font-size: 12px; font-weight: 510;
+  }
+  .hero h1 {
+    position: relative;
+    font-size: clamp(40px, 6vw, 64px); line-height: 1.05; font-weight: 510;
+    letter-spacing: -0.022em; max-width: 800px; margin: 0 auto 20px;
+    background: linear-gradient(to bottom right, #fff 30%, rgba(255,255,255,0.55));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero p { position: relative; font-size: 18px; color: var(--text-3); max-width: 560px; margin: 0 auto; line-height: 1.55; }
+
+  .billing {
+    position: relative; display: inline-flex; margin-top: 40px; padding: 3px;
+    background: var(--bg-elev); border: 1px solid var(--border); border-radius: 999px; font-size: 13px;
+  }
+  .billing label { position: relative; cursor: pointer; }
+  .billing input { position: absolute; opacity: 0; }
+  .billing label span { display: block; padding: 5px 14px; border-radius: 999px; color: var(--text-3); transition: .15s; }
+  .billing input:checked + span { background: rgba(255,255,255,0.08); color: var(--text); }
+  .billing input:focus-visible + span { outline: 2px solid var(--accent); }
+  .billing em { font-style: normal; color: #a5acff; margin-left: 4px; }
+
+  /* Pricing */
+  .tiers {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+    border: 1px solid var(--border); border-radius: var(--radius-lg);
+    background: var(--bg-elev); overflow: hidden;
+  }
+  .tier { padding: 32px 28px 36px; display: flex; flex-direction: column; position: relative; }
+  .tier + .tier { border-left: 1px solid var(--border); }
+  .tier.featured {
+    background: linear-gradient(180deg, rgba(94,106,210,0.10), rgba(94,106,210,0) 60%), var(--bg-card);
+  }
+  .tier.featured::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(129,140,248,0.9), transparent);
+  }
+  .tier-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  .tier h2 { font-size: 17px; font-weight: 590; letter-spacing: -0.01em; }
+  .badge {
+    font-size: 11px; font-weight: 510; color: #a5acff;
+    border: 1px solid rgba(113,112,255,0.35); border-radius: 999px; padding: 1px 8px;
+  }
+  .tier .desc { color: var(--text-3); font-size: 14px; min-height: 44px; }
+  .price { margin: 24px 0 4px; display: flex; align-items: baseline; gap: 6px; }
+  .price strong { font-size: 40px; font-weight: 510; letter-spacing: -0.03em; line-height: 1; }
+  .price small { color: var(--text-3); font-size: 13px; }
+  .price-note { font-size: 13px; color: var(--text-4); margin-bottom: 24px; min-height: 20px; }
+  .features { list-style: none; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border); }
+  .features .lead { font-size: 13px; color: var(--text-3); margin-bottom: 12px; }
+  .features li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--text-2); padding: 5px 0; }
+  .features li svg { flex: none; width: 16px; height: 16px; margin-top: 3px; color: var(--text-3); }
+  .tier.featured .features li svg { color: #8b93ff; }
+
+  .yearly-only { display: inline; }
+  .monthly-only { display: none; }
+  body:has(#monthly:checked) .yearly-only { display: none; }
+  body:has(#monthly:checked) .monthly-only { display: inline; }
+
+  .trust { text-align: center; color: var(--text-4); font-size: 13px; margin: 28px 0 0; }
+
+  /* FAQ */
+  section.faq { padding: 140px 0 120px; }
+  .faq-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 64px; }
+  .faq h2 { font-size: 32px; font-weight: 510; letter-spacing: -0.02em; line-height: 1.15; }
+  .faq .sub { color: var(--text-3); margin-top: 12px; font-size: 15px; }
+  .faq .sub a { color: var(--text-2); border-bottom: 1px solid var(--border-strong); }
+  details { border-bottom: 1px solid var(--border); }
+  details:first-child { border-top: 1px solid var(--border); }
+  summary {
+    list-style: none; cursor: pointer; padding: 20px 0; font-size: 15px; font-weight: 510;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "+"; color: var(--text-3); font-size: 20px; font-weight: 300; line-height: 1; transition: transform .2s;
+  }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--text-3); padding: 0 40px 22px 0; font-size: 14px; line-height: 1.65; }
+
+  /* CTA */
+  .cta { text-align: center; padding: 0 0 120px; }
+  .cta h2 { font-size: clamp(32px, 4vw, 48px); font-weight: 510; letter-spacing: -0.022em; line-height: 1.1; }
+  .cta h2 span { color: var(--text-3); }
+  .cta .actions { display: flex; gap: 10px; justify-content: center; margin-top: 32px; }
+  .cta .btn { height: 40px; padding: 0 18px; font-size: 14px; }
+
+  /* Footer */
+  footer { border-top: 1px solid var(--border); padding: 64px 0 48px; font-size: 13px; }
+  .foot-grid { display: grid; grid-template-columns: 2fr repeat(4, 1fr); gap: 32px; }
+  .foot-grid h3 { font-size: 13px; font-weight: 510; color: var(--text); margin-bottom: 16px; }
+  .foot-grid ul { list-style: none; }
+  .foot-grid li { margin-bottom: 10px; }
+  .foot-grid li a { color: var(--text-3); transition: color .15s; }
+  .foot-grid li a:hover { color: var(--text); }
+  .foot-bottom { margin-top: 56px; color: var(--text-4); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .mono { font-family: var(--mono); font-size: 12px; }
+
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .tiers { grid-template-columns: 1fr; }
+    .tier + .tier { border-left: 0; border-top: 1px solid var(--border); }
+    .faq-grid { grid-template-columns: 1fr; gap: 32px; }
+    .foot-grid { grid-template-columns: repeat(2, 1fr); }
+    .foot-grid > div:first-child { grid-column: 1 / -1; }
+    .hero { padding: 88px 0 56px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="#" class="logo" aria-label="Linear home">
+      <svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+        <path d="M1.2 61.5c-.2-1 1-1.6 1.7-.9l36.5 36.5c.7.7.1 1.9-.9 1.7C20.1 94.9 5.1 79.9 1.2 61.5zM0 46.9c0 .3.1.6.3.8l52 52c.2.2.5.3.8.3 2.4-.2 4.7-.5 7-1 .8-.2 1-1.1.5-1.7L2.7 39.4c-.6-.6-1.5-.3-1.7.5-.5 2.3-.8 4.6-1 7zM4.2 29.7c-.2.4-.1.8.2 1.1l64.8 64.8c.3.3.8.4 1.1.2 1.8-.8 3.5-1.7 5.2-2.7.6-.3.6-1.1.2-1.6L8.5 24.3c-.5-.5-1.2-.4-1.6.2-1 1.7-1.9 3.4-2.7 5.2zM12.7 17.8c-.4-.4-.4-1 0-1.4C21.8 6.3 35.2 0 50 0c27.6 0 50 22.4 50 50 0 14.8-6.3 28.2-16.4 37.3-.4.4-1 .4-1.4 0L12.7 17.8z"/>
+      </svg>
+      Linear
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="#">Product</a></li>
+        <li><a href="#">Resources</a></li>
+        <li><a href="#">Customers</a></li>
+        <li><a href="#" aria-current="page">Pricing</a></li>
+        <li><a href="#">Now</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a href="#" class="btn btn-ghost">Log in</a>
+      <a href="#" class="btn btn-primary">Sign up</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <a href="#" class="eyebrow"><span>New</span> Linear for teams of every size →</a>
+      <h1>Pricing built for teams that ship</h1>
+      <p>Use Linear for free with your whole team. Upgrade for unlimited issues, advanced workflows, and enterprise-grade security.</p>
+      <div class="billing" role="radiogroup" aria-label="Billing period">
+        <label><input type="radio" name="billing" id="yearly" checked><span>Yearly<em>Save 20%</em></span></label>
+        <label><input type="radio" name="billing" id="monthly"><span>Monthly</span></label>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" aria-label="Pricing plans">
+    <div class="tiers">
+      <article class="tier">
+        <div class="tier-head"><h2>Free</h2></div>
+        <p class="desc">For individuals and small teams getting started.</p>
+        <div class="price"><strong>$0</strong></div>
+        <div class="price-note">Free forever</div>
+        <a href="#" class="btn btn-secondary btn-lg">Get started</a>
+        <ul class="features">
+          <li class="lead">Includes:</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.5 8.5l3 3 6-7"/></svg>Up to 250 issues</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.5 8.5l3 3 6-7"/></svg>Two teams</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.5 8.5l3 3 6-7"/></svg>Cycles and projects</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.5 8.5l3 3 6-7"/></svg>Slack and GitHub integrations</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.5 8.5l3 3 6-7"/></svg>API and webhooks</li>
+        </ul>
+      </article>
+
+      <article class="tier featured">
+        <div class="tier-head"><h2>Business</h2><span class="badge">Most popular</span></div>
+        <p class="desc">For growing teams that need more structure and insight.</p>
+        <div class="price">
+          <strong><span class="yearly-only">$00</span><span class="monthly-only">$00</span></strong>
+          <small>per user / month</small>
+        </div>
+        <div class="price-note"><span class="yearly-only">Billed yearly</span><span class="monthly-only">Billed monthly</span></div>
+        <a href="#" class="btn btn-accent btn-lg">Start free trial</a>
+        <ul class="features">
+          <li class="lead">Everything in Free, plus:</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.5 8.5l3 3 6-7"/></svg>Unlimited issues and teams</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.5 8.5l3 3 6-7"/></svg>Initiatives and roadmaps</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.5 8.5l3 3 6-7"/></svg>Insights and analytics</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.5 8.5l3 3 6-7"/></svg>Private teams and guests</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.5 8.5l3 3 6-7"/></svg>Triage and SLAs</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.5 8.5l3 3 6-7"/></svg>Priority support</li>
+        </ul>
+      </article>
+
+      <article class="tier">
+        <div class="tier-head"><h2>Enterprise</h2></div>
+        <p class="desc">For large organizations with advanced security needs.</p>
+        <div class="price"><strong>Custom</strong></div>
+        <div class="price-note">Annual billing only</div>
+        <a href="#" class="btn btn-secondary btn-lg">Contact sales</a>
+        <ul class="features">
+          <li class="lead">Everything in Business, plus:</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.5 8.5l3 3 6-7"/></svg>SAML SSO and SCIM provisioning</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.5 8.5l3 3 6-7"/></svg>Advanced security controls</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.5 8.5l3 3 6-7"/></svg>Audit log</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.5 8.5l3 3 6-7"/></svg>Data residency options</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.5 8.5l3 3 6-7"/></svg>Dedicated account manager</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.5 8.5l3 3 6-7"/></svg>Uptime SLA</li>
+        </ul>
+      </article>
+    </div>
+    <p class="trust">Prices are placeholders. Taxes may apply. Discounts are available for nonprofits and early-stage startups.</p>
+  </section>
+
+  <section class="faq">
+    <div class="container faq-grid">
+      <div>
+        <h2>Frequently asked questions</h2>
+        <p class="sub">Can't find what you need? <a href="#">Contact our team</a>.</p>
+      </div>
+      <div>
+        <details open>
+          <summary>Can I try paid features before I upgrade?</summary>
+          <p>Yes. Every workspace can start a free trial of the Business plan. You get access to every Business feature, with no credit card required.</p>
+        </details>
+        <details>
+          <summary>How does per-user billing work?</summary>
+          <p>You're billed for each active member in your workspace. Guests and deactivated users don't count toward your total. If you add members partway through a billing period, we prorate the charge.</p>
+        </details>
+        <details>
+          <summary>Can I switch plans later?</summary>
+          <p>Yes. You can upgrade, downgrade, or switch between monthly and yearly billing at any time from your workspace settings. Changes take effect right away.</p>
+        </details>
+        <details>
+          <summary>What happens when I reach the Free plan's issue limit?</summary>
+          <p>Your existing issues stay available. To create new ones, you can archive older issues or upgrade to a paid plan for unlimited issues.</p>
+        </details>
+        <details>
+          <summary>Which payment methods do you accept?</summary>
+          <p>We accept all major credit cards. Enterprise customers can also pay by invoice.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <h2>Plan the present. <span>Build the future.</span></h2>
+      <div class="actions">
+        <a href="#" class="btn btn-primary">Get started</a>
+        <a href="#" class="btn btn-secondary">Contact sales</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a href="#" class="logo" aria-label="Linear home">
+          <svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+            <path d="M1.2 61.5c-.2-1 1-1.6 1.7-.9l36.5 36.5c.7.7.1 1.9-.9 1.7C20.1 94.9 5.1 79.9 1.2 61.5zM0 46.9c0 .3.1.6.3.8l52 52c.2.2.5.3.8.3 2.4-.2 4.7-.5 7-1 .8-.2 1-1.1.5-1.7L2.7 39.4c-.6-.6-1.5-.3-1.7.5-.5 2.3-.8 4.6-1 7zM4.2 29.7c-.2.4-.1.8.2 1.1l64.8 64.8c.3.3.8.4 1.1.2 1.8-.8 3.5-1.7 5.2-2.7.6-.3.6-1.1.2-1.6L8.5 24.3c-.5-.5-1.2-.4-1.6.2-1 1.7-1.9 3.4-2.7 5.2zM12.7 17.8c-.4-.4-.4-1 0-1.4C21.8 6.3 35.2 0 50 0c27.6 0 50 22.4 50 50 0 14.8-6.3 28.2-16.4 37.3-.4.4-1 .4-1.4 0L12.7 17.8z"/>
+          </svg>
+          Linear
+        </a>
+      </div>
+      <div>
+        <h3>Product</h3>
+        <ul>
+          <li><a href="#">Intake</a></li>
+          <li><a href="#">Plan</a></li>
+          <li><a href="#">Build</a></li>
+          <li><a href="#">Insights</a></li>
+          <li><a href="#">Pricing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Features</h3>
+        <ul>
+          <li><a href="#">Projects</a></li>
+          <li><a href="#">Cycles</a></li>
+          <li><a href="#">Integrations</a></li>
+          <li><a href="#">Mobile</a></li>
+          <li><a href="#">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Company</h3>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Customers</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Method</a></li>
+          <li><a href="#">Brand</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Resources</h3>
+        <ul>
+          <li><a href="#">Docs</a></li>
+          <li><a href="#">Developers</a></li>
+          <li><a href="#">Status</a></li>
+          <li><a href="#">Security</a></li>
+          <li><a href="#">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Linear Orbit, Inc.</span>
+      <span class="mono">Designed worldwide</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

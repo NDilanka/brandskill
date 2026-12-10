@@ -1,0 +1,66 @@
+{
+ "url": "https://hatchet.run/pricing",
+ "heading_font": "judge-extended",
+ "body_font": "monaspace-neon",
+ "h1_px": 96,
+ "button_radius": null,
+ "card_radius": 0,
+ "n_buttons": 0,
+ "n_cards": 7,
+ "height": 2700,
+ "title": "Pricing",
+ "ground": [
+  0.871,
+  -0.02,
+  -0.061
+ ],
+ "ground_share": 0.839,
+ "chromatic_share": 0.963,
+ "chromatic": [
+  {
+   "w": 0.877,
+   "lab": [
+    0.868,
+    -0.02,
+    -0.061
+   ],
+   "hex": "#b6d7fe"
+  },
+  {
+   "w": 0.064,
+   "lab": [
+    0.794,
+    -0.03,
+    -0.096
+   ],
+   "hex": "#8dc0fb"
+  },
+  {
+   "w": 0.014,
+   "lab": [
+    0.692,
+    -0.015,
+    -0.059
+   ],
+   "hex": "#839ec2"
+  },
+  {
+   "w": 0.006,
+   "lab": [
+    0.188,
+    0,
+    -0.057
+   ],
+   "hex": "#0a102c"
+  },
+  {
+   "w": 0.003,
+   "lab": [
+    0.569,
+    -0.012,
+    -0.053
+   ],
+   "hex": "#637898"
+  }
+ ]
+}

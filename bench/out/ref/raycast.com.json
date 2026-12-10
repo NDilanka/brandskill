@@ -1,0 +1,20 @@
+{
+ "url": "https://raycast.com",
+ "heading_font": "SF Pro Text",
+ "body_font": "Inter",
+ "h1_px": 64,
+ "button_radius": 8,
+ "card_radius": null,
+ "n_buttons": 4,
+ "n_cards": 0,
+ "height": 2700,
+ "title": "Raycast - Your shortcut to everything",
+ "ground": [
+  0.135,
+  -0.001,
+  -0.005
+ ],
+ "ground_share": 0.973,
+ "chromatic_share": 0,
+ "chromatic": []
+}

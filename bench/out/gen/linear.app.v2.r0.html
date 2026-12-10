@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing – Linear</title>
+<style>
+@font-face {
+  font-family: "Inter Variable";
+  src: url("https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter Variable";
+  src: url("https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2Fe564f652916db6c139570fefb9524a77c4d48f30c92928de9db19b6b5c7a262a.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Berkeley Mono";
+  src: url("https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F8fdf6ce1312d8a4230f30d90e7758500d6574311bce306ff1433e90f5ba0c094.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roboto";
+  src: url("https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuaabWmTggvWl0Qn.ttf") format("truetype");
+  font-weight: 300; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Roboto";
+  src: url("https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWubEbWmTggvWl0Qn.ttf") format("truetype");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Roboto";
+  src: url("https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWub2bWmTggvWl0Qn.ttf") format("truetype");
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Roboto";
+  src: url("https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuYaammTggvWl0Qn.ttf") format("truetype");
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Roboto";
+  src: url("https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuYjammTggvWl0Qn.ttf") format("truetype");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+
+:root {
+  --brand-canvas: #08090a;
+  --brand-surface: #0f1011;
+  --brand-ink: #f7f8f8;
+  --brand-accent: #7170ff;
+  --brand-accent-text: #7170ff;
+  --brand-border: #ffffff14;
+  --brand-cta-bg: #e5e5e6;
+  --brand-cta-ink: #08090a;
+  --font-display: "Inter Variable", system-ui, sans-serif;
+  --font-body: "Inter Variable", system-ui, sans-serif;
+  --font-mono: "Berkeley Mono", ui-monospace, monospace;
+  --radius-button: 9999px;
+  --radius-card: 9px;
+  --space-xs: 8px; --space-sm: 20px; --space-md: 36px; --space-lg: 48px; --space-xl: 78px;
+
+  --ink-80: rgba(247, 248, 248, 0.8);
+  --ink-60: rgba(247, 248, 248, 0.6);
+  --ink-40: rgba(247, 248, 248, 0.4);
+}
+html, body { background: var(--brand-canvas); color: var(--brand-ink); }
+body { font-family: var(--font-body); font-size: 16px; font-weight: 400; line-height: 24px; letter-spacing: -0.04px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 510; letter-spacing: -1.41px; }
+h1 { font-size: clamp(32px, 5vw, 72px); line-height: 1.19; }
+a { color: var(--brand-accent-text); }
+.btn-primary { background: var(--brand-cta-bg); color: var(--brand-cta-ink); border: 0; border-radius: var(--radius-button); padding: 14px 20px; box-shadow: rgba(0, 0, 0, 0.01) 0px 5px 2px 0px, rgba(0, 0, 0, 0.04) 0px 3px 2px 0px, rgba(0, 0, 0, 0.07) 0px 1px 1px 0px, rgba(0, 0, 0, 0.08) 0px 0px 1px 0px; font: inherit; font-weight: 500; }
+.btn-secondary { background: transparent; color: var(--brand-ink); border: 1px solid var(--brand-border); border-radius: var(--radius-button); padding: 14px 20px; font: inherit; }
+.card { background: var(--brand-surface); border: 1px solid var(--brand-border); border-radius: var(--radius-card); padding: 12px 16px 16px; box-shadow: rgba(0, 0, 0, 0.2) 0px 0px 0px 1px; }
+
+/* Page */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+h1, h2, h3, p, ul { margin: 0; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 var(--space-sm); }
+
+.btn-primary, .btn-secondary {
+  display: inline-flex; align-items: center; justify-content: center;
+  text-decoration: none; cursor: pointer; white-space: nowrap;
+  transition: background-color .15s ease, border-color .15s ease, opacity .15s ease;
+}
+.btn-primary:hover { background: var(--brand-ink); }
+.btn-secondary:hover { background: var(--brand-surface); border-color: var(--ink-40); }
+.btn-primary:focus-visible, .btn-secondary:focus-visible, a:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--brand-accent); outline-offset: 2px;
+}
+.btn-sm { padding: 6px 14px; font-size: 13px; line-height: 20px; }
+.btn-block { width: 100%; }
+
+/* Nav */
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--brand-canvas);
+  border-bottom: 1px solid var(--brand-border);
+}
+.nav-inner { display: flex; align-items: center; height: 64px; gap: var(--space-md); }
+.logo { display: inline-flex; align-items: center; gap: 10px; color: var(--brand-ink); text-decoration: none; font-weight: 590; font-size: 15px; letter-spacing: -0.2px; }
+.logo svg { width: 18px; height: 18px; }
+.nav-links { display: flex; gap: 4px; list-style: none; padding: 0; margin: 0; }
+.nav-links a { display: block; padding: 6px 10px; font-size: 13px; color: var(--ink-60); text-decoration: none; transition: color .15s ease; }
+.nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--brand-ink); }
+.nav-actions { margin-left: auto; display: flex; align-items: center; gap: var(--space-xs); }
+.nav-actions .text-link { font-size: 13px; color: var(--ink-60); text-decoration: none; padding: 6px 10px; }
+.nav-actions .text-link:hover { color: var(--brand-ink); }
+
+/* Hero */
+.hero { padding: var(--space-xl) 0 var(--space-lg); text-align: center; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0; text-transform: uppercase; color: var(--brand-accent-text); }
+.hero h1 { margin: var(--space-sm) auto 0; max-width: 820px; }
+.hero p { margin: var(--space-sm) auto 0; max-width: 560px; font-size: 18px; line-height: 28px; color: var(--ink-60); }
+
+/* Pricing */
+.pricing { padding: 0 0 var(--space-xl); }
+.tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-sm); }
+.tier { display: flex; flex-direction: column; padding: var(--space-md) 28px 28px; }
+.tier.featured { border-color: var(--ink-40); box-shadow: rgba(0, 0, 0, 0.2) 0px 0px 0px 1px, rgba(0, 0, 0, 0.2) 0px 0px 12px 0px inset; }
+.tier-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-xs); }
+.tier h3 { font-size: 20px; line-height: 28px; letter-spacing: -0.3px; }
+.badge {
+  font-size: 12px; line-height: 18px; font-weight: 510;
+  color: var(--brand-accent-text);
+  border: 1px solid var(--brand-border); border-radius: var(--radius-button);
+  padding: 2px 10px;
+}
+.tier-desc { margin-top: var(--space-xs); font-size: 14px; line-height: 21px; color: var(--ink-60); min-height: 42px; }
+.price { margin-top: var(--space-sm); display: flex; align-items: baseline; gap: var(--space-xs); }
+.price-amount { font-size: 48px; line-height: 1; font-weight: 510; letter-spacing: -1.41px; }
+.price-unit { font-size: 13px; line-height: 18px; color: var(--ink-60); }
+.tier .btn-primary, .tier .btn-secondary { margin-top: var(--space-sm); padding: 10px 20px; font-size: 14px; }
+.features { list-style: none; padding: var(--space-sm) 0 0; margin: var(--space-sm) 0 0; border-top: 1px solid var(--brand-border); display: grid; gap: 12px; }
+.features-label { font-size: 13px; color: var(--ink-40); }
+.features li { display: flex; gap: 10px; font-size: 14px; line-height: 21px; color: var(--ink-80); }
+.features svg { flex: none; width: 16px; height: 16px; margin-top: 2.5px; color: var(--ink-60); }
+.pricing-note { margin-top: var(--space-md); text-align: center; font-size: 14px; color: var(--ink-60); }
+.pricing-note a { text-decoration: none; }
+.pricing-note a:hover { text-decoration: underline; }
+
+/* FAQ */
+.faq { padding: var(--space-xl) 0; border-top: 1px solid var(--brand-border); }
+.faq-grid { display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-lg); }
+.faq h2 { font-size: 40px; line-height: 1.1; }
+.faq-intro { margin-top: var(--space-sm); color: var(--ink-60); font-size: 15px; }
+.faq-list { border-top: 1px solid var(--brand-border); }
+.faq details { border-bottom: 1px solid var(--brand-border); }
+.faq summary {
+  list-style: none; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);
+  padding: var(--space-sm) 0; font-size: 16px; font-weight: 510; color: var(--brand-ink);
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary svg { flex: none; width: 16px; height: 16px; color: var(--ink-40); transition: transform .2s ease; }
+.faq details[open] summary svg { transform: rotate(45deg); }
+.faq details p { padding: 0 0 var(--space-sm); max-width: 640px; color: var(--ink-60); font-size: 15px; }
+
+/* CTA */
+.cta { padding: var(--space-xl) 0; text-align: center; border-top: 1px solid var(--brand-border); }
+.cta h2 { font-size: clamp(28px, 4vw, 48px); line-height: 1.15; }
+.cta p { margin-top: var(--space-sm); color: var(--ink-60); }
+.cta .btn-secondary { margin-top: var(--space-md); }
+
+/* Footer */
+.footer { border-top: 1px solid var(--brand-border); padding: var(--space-lg) 0 var(--space-xl); }
+.footer-grid { display: grid; grid-template-columns: 2fr repeat(4, 1fr); gap: var(--space-md); }
+.footer h4 { margin: 0 0 12px; font-size: 13px; font-weight: 510; color: var(--brand-ink); }
+.footer ul { list-style: none; padding: 0; display: grid; gap: 10px; }
+.footer ul a { font-size: 13px; color: var(--ink-60); text-decoration: none; }
+.footer ul a:hover { color: var(--brand-ink); }
+.footer-meta { margin-top: var(--space-md); font-size: 13px; color: var(--ink-40); }
+
+@media (max-width: 960px) {
+  .tiers { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
+  .faq-grid { grid-template-columns: 1fr; gap: var(--space-md); }
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="logo" href="#" aria-label="Linear home">
+      <svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+        <path d="M1.2 61.5c-.2-.9.8-1.4 1.4-.8l36.7 36.7c.6.6.1 1.6-.8 1.4A50.1 50.1 0 0 1 1.2 61.5Z"/>
+        <path d="M0 46.9c0 .3.1.6.3.8l52 52c.2.2.5.3.8.3 2.4-.1 4.7-.4 7-.8.8-.1 1.1-1.1.5-1.7L1.6 38.6c-.6-.6-1.5-.3-1.7.5-.4 2.3-.7 4.6-.8 7Z"/>
+        <path d="M4.2 29.7c-.2.4-.1.9.2 1.2l64.7 64.7c.3.3.8.4 1.2.2 1.8-.8 3.5-1.7 5.1-2.7.6-.3.6-1.1.2-1.6L8.5 24.4c-.5-.5-1.3-.4-1.6.2-1 1.6-1.9 3.3-2.7 5.1Z"/>
+        <path d="M12.7 17.8c-.4-.4-.4-1 0-1.4A50 50 0 1 1 83.6 87.3c-.4.4-1 .4-1.4 0L12.7 17.8Z"/>
+      </svg>
+      Linear
+    </a>
+    <ul class="nav-links">
+      <li><a href="#">Product</a></li>
+      <li><a href="#">Resources</a></li>
+      <li><a href="#">Customers</a></li>
+      <li><a href="#" aria-current="page">Pricing</a></li>
+      <li><a href="#">Now</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="text-link" href="#">Log in</a>
+      <a class="btn-secondary btn-sm" href="#">Sign up</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Pricing</span>
+      <h1>Plans built for teams that move fast</h1>
+      <p>Begin for free and upgrade when you need more. Every plan includes the fast, keyboard-first workflow your team will rely on every day.</p>
+    </div>
+  </section>
+
+  <section class="pricing" aria-label="Pricing plans">
+    <div class="container">
+      <div class="tiers">
+
+        <article class="card tier">
+          <div class="tier-head"><h3>Free</h3></div>
+          <p class="tier-desc">For individuals and small teams trying things out.</p>
+          <div class="price">
+            <span class="price-amount">$0</span>
+            <span class="price-unit">free forever</span>
+          </div>
+          <a class="btn-secondary btn-block" href="#">Get started</a>
+          <ul class="features">
+            <li class="features-label">Includes</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Unlimited members</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>2 teams</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>250 active issues</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Slack and GitHub integrations</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>API and webhook access</li>
+          </ul>
+        </article>
+
+        <article class="card tier featured">
+          <div class="tier-head"><h3>Basic</h3><span class="badge">Most popular</span></div>
+          <p class="tier-desc">For growing teams that need more room and control.</p>
+          <div class="price">
+            <span class="price-amount">$X</span>
+            <span class="price-unit">per user / month<br>billed yearly</span>
+          </div>
+          <a class="btn-primary btn-block" href="#">Start free trial</a>
+          <ul class="features">
+            <li class="features-label">Everything in Free, plus</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>5 teams</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Unlimited issues</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Unlimited file uploads</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Admin roles</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Priority email support</li>
+          </ul>
+        </article>
+
+        <article class="card tier">
+          <div class="tier-head"><h3>Business</h3></div>
+          <p class="tier-desc">For organizations scaling planning across many teams.</p>
+          <div class="price">
+            <span class="price-amount">$Y</span>
+            <span class="price-unit">per user / month<br>billed yearly</span>
+          </div>
+          <a class="btn-secondary btn-block" href="#">Contact sales</a>
+          <ul class="features">
+            <li class="features-label">Everything in Basic, plus</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Unlimited teams</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Private teams and guests</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Product insights and analytics</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>SAML SSO and SCIM</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Dedicated support channel</li>
+          </ul>
+        </article>
+
+      </div>
+      <p class="pricing-note">Need custom security, contracts or volume pricing? <a href="#">Talk to our team &rarr;</a></p>
+    </div>
+  </section>
+
+  <section class="faq" aria-labelledby="faq-title">
+    <div class="container faq-grid">
+      <div>
+        <h2 id="faq-title">Questions and answers</h2>
+        <p class="faq-intro">Can't find what you're looking for? <a href="#">Contact support</a>.</p>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>Can I try a paid plan before committing?
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>
+          </summary>
+          <p>Yes. Each paid plan comes with a free trial, so your whole team can explore every feature first. You won't be charged until the trial ends.</p>
+        </details>
+        <details>
+          <summary>How does billing work for new members?
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>
+          </summary>
+          <p>Members are billed per seat. When someone joins partway through a billing period, we prorate the charge and include it on your next invoice.</p>
+        </details>
+        <details>
+          <summary>Can I switch plans later?
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>
+          </summary>
+          <p>You can upgrade or downgrade at any time from your workspace settings. Changes take effect right away, and any credit carries over.</p>
+        </details>
+        <details>
+          <summary>Do you offer discounts for nonprofits or startups?
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>
+          </summary>
+          <p>We support early-stage startups, nonprofits and education teams with discounted pricing. Reach out with details about your organization to apply.</p>
+        </details>
+        <details>
+          <summary>What happens to my data if I cancel?
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>
+          </summary>
+          <p>Your workspace returns to the Free plan and your data stays intact. You can also export everything at any time in standard formats.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <h2>Plan the present. Build the future.</h2>
+      <p>Set up your workspace in minutes and bring your team along.</p>
+      <a class="btn-secondary" href="#">Get started for free</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="#" aria-label="Linear home">
+          <svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+            <path d="M1.2 61.5c-.2-.9.8-1.4 1.4-.8l36.7 36.7c.6.6.1 1.6-.8 1.4A50.1 50.1 0 0 1 1.2 61.5Z"/>
+            <path d="M0 46.9c0 .3.1.6.3.8l52 52c.2.2.5.3.8.3 2.4-.1 4.7-.4 7-.8.8-.1 1.1-1.1.5-1.7L1.6 38.6c-.6-.6-1.5-.3-1.7.5-.4 2.3-.7 4.6-.8 7Z"/>
+            <path d="M4.2 29.7c-.2.4-.1.9.2 1.2l64.7 64.7c.3.3.8.4 1.2.2 1.8-.8 3.5-1.7 5.1-2.7.6-.3.6-1.1.2-1.6L8.5 24.4c-.5-.5-1.3-.4-1.6.2-1 1.6-1.9 3.3-2.7 5.1Z"/>
+            <path d="M12.7 17.8c-.4-.4-.4-1 0-1.4A50 50 0 1 1 83.6 87.3c-.4.4-1 .4-1.4 0L12.7 17.8Z"/>
+          </svg>
+          Linear
+        </a>
+        <p class="footer-meta">&copy; 2026 Linear. Placeholder content.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#">Planning</a></li>
+          <li><a href="#">Issue tracking</a></li>
+          <li><a href="#">Insights</a></li>
+          <li><a href="#">Integrations</a></li>
+          <li><a href="#">Pricing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Customers</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Docs</a></li>
+          <li><a href="#">Changelog</a></li>
+          <li><a href="#">Developers</a></li>
+          <li><a href="#">Status</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="#">Contact us</a></li>
+          <li><a href="#">Community</a></li>
+          <li><a href="#">X (Twitter)</a></li>
+          <li><a href="#">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

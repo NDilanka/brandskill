@@ -1,0 +1,132 @@
+Build a pricing page for Vercel (vercel.com).
+
+Write one complete, self-contained HTML file: inline <style>, no JavaScript frameworks, no Tailwind CDN. The page needs a top navigation bar, a hero headline with a short intro, three pricing tiers with feature lists and a button each, a short FAQ, and a footer. Use placeholder prices. Output only the HTML document, starting with <!doctype html>, with no commentary before or after it.
+
+Match Vercel's real visual brand as closely as you can: its colours, fonts, shapes and overall feel.
+
+Use this brand skill:
+
+<skill>
+---
+name: vercel-com-design-system
+description: Build Vercel (vercel.com) UI components grounded in live computed tokens, typography, and negative anti-slop guardrails extracted via Context.dev.
+---
+
+# Vercel UI Design System Skill (`vercel.com` · `light` mode)
+
+Constrain every visual decision to the verified tokens below.
+
+## 1. Closed Token Vocabulary
+- **Canvas:** `#fafafa` (`oklch(0.985 0.0000 0.0)`)
+- **Surface / Card:** `#fafafa` (`oklch(0.985 0.0000 0.0)`) with border `1px solid #e5e7eb`
+- **Primary Ink:** `#171717` (WCAG **17.18:1 AAA** on canvas)
+- **Brand Accent:** `#000000` (`oklch(0.000 0.0000 0.0)`)
+- **Primary CTA:** bg `#171717`, ink `#ffffff` (WCAG **17.93:1 AAA**), radius `9999px`, padding `12px 12px`
+- **Card Geometry:** radius `8px`, padding `16px`, shadow `none`
+
+## 2. Typography Lock
+- **Display:** `"GeistSans", system-ui, sans-serif` — H1 `64px` / weight `400` / line-height `64px` / tracking `-3.84px`
+- **Body:** `"GeistSans", system-ui, sans-serif` — `24px` / weight `400` / line-height `36px`
+- **Spacing Rhythm:** `xs=2px`, `sm=10px`, `md=20px`, `lg=24px`, `xl=40px`
+
+## 3. Hard Negative Constraints (Anti-Slop Guardrails)
+- NEVER force an unsolicited dark-mode neon theme; preserve the native light canvas #fafafa (OKLCH L=0.99).
+- NEVER apply blurry drop shadows (shadow-lg / shadow-xl); md, lg, xl are explicitly none — separate layers with 1px #e5e7eb borders and subtle inner hairline (rgba(0, 0, 0, 0.08) 0px 0px 0px 1px inset).
+- NEVER use boxy 6px/8px default buttons for primary CTAs — primary buttons are full pills (9999px).
+- NEVER render display headings at default 0px tracking or generic bold 700 — H1 uses weight 400 and tight tracking (-3.84px).
+- NEVER introduce generic purple/indigo gradients (from-indigo-500 to-purple-600) or glowing orbs — anchor accents to #000000.
+
+## 4. Bundled Machine-Readable Assets
+- Load `tokens.css` (6 extracted @font-face rule(s)) or `tailwind-theme.css` (`@theme`) first.
+- Use `tokens.dtcg.json` (W3C DTCG 2025.10) for programmatic tooling and `DESIGN.md` for full contrast specs.
+
+</skill>
+
+<tokens.css>
+/* Compiled by BrandSkill v2.0 from Context.dev (vercel.com · light mode) */
+@font-face {
+  font-family: "GeistSans";
+  src: url("https://media.brand.dev/fonts/5c5588027e59e74e205b9d6c7fd877b261091cee367f6bb3a8d505da14cae512.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("https://fonts.gstatic.com/s/geistmono/v6/or3yQ6H-1_WfwkMZI_qYPLs1a-t7PU0AbeFjKJ5T7ihaO_CS.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("https://fonts.gstatic.com/s/geistmono/v6/or3yQ6H-1_WfwkMZI_qYPLs1a-t7PU0AbeE9KJ5T7ihaO_CS.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("https://fonts.gstatic.com/s/geistmono/v6/or3yQ6H-1_WfwkMZI_qYPLs1a-t7PU0AbeEPKJ5T7ihaO_CS.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("https://fonts.gstatic.com/s/geistmono/v6/or3yQ6H-1_WfwkMZI_qYPLs1a-t7PU0AbeHjL55T7ihaO_CS.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("https://fonts.gstatic.com/s/geistmono/v6/or3yQ6H-1_WfwkMZI_qYPLs1a-t7PU0AbeHaL55T7ihaO_CS.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --brand-canvas: #fafafa;
+  --brand-surface: #fafafa;
+  --brand-ink: #171717;
+  --brand-accent: #000000;
+  --brand-border: #e5e7eb;
+  --brand-cta-bg: #171717;
+  --brand-cta-ink: #ffffff;
+
+  /* CSS Color 4 OKLCH equivalents */
+  --brand-canvas-oklch: oklch(0.985 0.0000 0.0);
+  --brand-surface-oklch: oklch(0.985 0.0000 0.0);
+  --brand-ink-oklch: oklch(0.205 0.0000 0.0);
+  --brand-accent-oklch: oklch(0.000 0.0000 0.0);
+
+  /* Typography */
+  --font-display: "GeistSans", system-ui, sans-serif;
+  --font-body: "GeistSans", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+
+  /* Radii & Spacing */
+  --radius-card: 8px;
+  --radius-button: 9999px;
+  --space-xs: 2px;
+  --space-sm: 10px;
+  --space-md: 20px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+
+  /* Elevation */
+  --shadow-inner: rgba(0, 0, 0, 0.08) 0px 0px 0px 1px inset;
+  --shadow-sm: rgb(235, 235, 235) 0px 0px 0px 1px;
+  --shadow-md: none;
+  --shadow-card: none;
+  --shadow-cta: none;
+}
+
+</tokens.css>

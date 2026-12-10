@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing | Notion</title>
+<meta name="description" content="One tool for your whole company. Free for teams to try.">
+<style>
+  :root {
+    --text: #191918;
+    --text-secondary: rgba(25, 25, 24, 0.65);
+    --text-tertiary: rgba(25, 25, 24, 0.45);
+    --bg: #ffffff;
+    --bg-muted: #f9f8f7;
+    --bg-warm: #f6f5f4;
+    --border: rgba(25, 25, 24, 0.1);
+    --border-strong: rgba(25, 25, 24, 0.16);
+    --blue: #0075de;
+    --blue-hover: #005bab;
+    --blue-soft: #f2f9ff;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --font: "NotionInter", Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif;
+    --font-display: "Die Grotesk", "NotionInter", Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    color: var(--text);
+    background: var(--bg);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1252px; margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  header.site {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: saturate(180%) blur(12px);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid transparent;
+  }
+  nav.main { display: flex; align-items: center; height: 64px; gap: 4px; }
+  .logo { display: flex; align-items: center; margin-right: 12px; }
+  .logo svg { width: 30px; height: 30px; }
+  .nav-links { display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; }
+  .nav-links a, .nav-right a.plain {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: var(--radius-sm);
+    font-size: 15px; font-weight: 500;
+    transition: background .15s;
+  }
+  .nav-links a:hover, .nav-right a.plain:hover { background: rgba(25,25,24,0.05); }
+  .nav-links a[aria-current="page"] { background: rgba(25,25,24,0.05); }
+  .nav-right { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: inherit; font-weight: 500; font-size: 15px;
+    line-height: 1; border-radius: var(--radius-sm);
+    padding: 0 14px; height: 36px; border: 1px solid transparent;
+    cursor: pointer; transition: background .15s, border-color .15s;
+    white-space: nowrap;
+  }
+  .btn-sm { height: 32px; padding: 0 12px; font-size: 14px; }
+  .btn-lg { height: 44px; padding: 0 18px; font-size: 16px; }
+  .btn-primary { background: var(--blue); color: #fff; }
+  .btn-primary:hover { background: var(--blue-hover); }
+  .btn-secondary { background: var(--blue-soft); color: var(--blue); }
+  .btn-secondary:hover { background: #e0f0ff; }
+  .btn-outline { background: #fff; color: var(--text); border-color: var(--border-strong); }
+  .btn-outline:hover { background: var(--bg-warm); }
+  .btn-dark { background: var(--text); color: #fff; }
+  .btn-dark:hover { background: #000; }
+  .btn-block { width: 100%; }
+  .btn:focus-visible, a:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--blue); outline-offset: 2px;
+  }
+
+  /* Hero */
+  .hero { text-align: center; padding: 80px 0 48px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 14px; font-weight: 500; color: var(--text-secondary);
+    background: var(--bg-warm); border-radius: 999px; padding: 4px 12px 4px 6px;
+    margin-bottom: 24px;
+  }
+  .eyebrow .tag {
+    background: var(--blue); color: #fff; font-size: 12px; font-weight: 600;
+    border-radius: 999px; padding: 2px 8px;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(42px, 6.4vw, 72px);
+    line-height: 1.04; letter-spacing: -0.035em; font-weight: 700;
+    margin: 0 auto 20px; max-width: 900px;
+  }
+  .hero p.deck {
+    font-size: clamp(18px, 2vw, 22px); line-height: 1.4; color: var(--text-secondary);
+    max-width: 640px; margin: 0 auto 32px; letter-spacing: -0.01em;
+  }
+
+  /* Billing toggle (CSS-only) */
+  .billing { display: inline-flex; background: var(--bg-warm); border-radius: 10px; padding: 3px; gap: 2px; }
+  .billing input { position: absolute; opacity: 0; pointer-events: none; }
+  .billing label {
+    font-size: 14px; font-weight: 500; padding: 6px 14px; border-radius: 8px;
+    cursor: pointer; color: var(--text-secondary);
+  }
+  .billing label .save { color: var(--blue); font-weight: 600; margin-left: 4px; }
+  #yearly:checked ~ .billing label[for="yearly"],
+  #monthly:checked ~ .billing label[for="monthly"] {
+    background: #fff; color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 0 0 1px rgba(0,0,0,.04);
+  }
+  #yearly:focus-visible ~ .billing label[for="yearly"],
+  #monthly:focus-visible ~ .billing label[for="monthly"] { outline: 2px solid var(--blue); outline-offset: 1px; }
+  .price-monthly { display: none; }
+  #monthly:checked ~ .plans .price-yearly { display: none; }
+  #monthly:checked ~ .plans .price-monthly { display: inline; }
+  .toggle-root > input { position: absolute; opacity: 0; pointer-events: none; }
+
+  /* Plans */
+  .plans {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    margin: 40px 0 24px;
+  }
+  .plan {
+    position: relative; display: flex; flex-direction: column;
+    background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: 28px 24px 24px;
+  }
+  .plan.featured { background: var(--bg-muted); border-color: var(--border); }
+  .plan.featured::before {
+    content: ""; position: absolute; inset: -1px; border-radius: var(--radius-lg);
+    border: 2px solid var(--blue); pointer-events: none;
+  }
+  .badge {
+    position: absolute; top: 24px; right: 24px;
+    font-size: 12px; font-weight: 600; color: var(--blue);
+    background: var(--blue-soft); padding: 3px 8px; border-radius: 6px;
+  }
+  .plan-icon {
+    width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center;
+    background: var(--bg-warm); margin-bottom: 16px; font-size: 20px;
+  }
+  .plan h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.015em; margin: 0 0 4px; }
+  .plan .tagline { color: var(--text-secondary); font-size: 15px; margin: 0 0 20px; min-height: 45px; }
+  .price { display: flex; align-items: baseline; gap: 6px; margin-bottom: 4px; }
+  .price .amount {
+    font-family: var(--font-display); font-size: 44px; font-weight: 700;
+    letter-spacing: -0.03em; line-height: 1;
+  }
+  .price .per { font-size: 14px; color: var(--text-secondary); line-height: 1.3; }
+  .billed { font-size: 13px; color: var(--text-tertiary); margin: 0 0 20px; min-height: 20px; }
+  .plan .btn { margin-bottom: 24px; }
+  .feat-head { font-size: 13px; font-weight: 600; color: var(--text-secondary); margin: 0 0 10px; }
+  .features { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .features li { display: flex; gap: 10px; font-size: 15px; line-height: 1.4; }
+  .features svg { flex: none; width: 16px; height: 16px; margin-top: 2px; color: var(--text); }
+  .features .ai svg { color: var(--blue); }
+
+  .enterprise-strip {
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: 24px 28px; background: var(--bg-warm); margin-bottom: 96px;
+  }
+  .enterprise-strip h3 { margin: 0 0 4px; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+  .enterprise-strip p { margin: 0; color: var(--text-secondary); font-size: 15px; }
+  .enterprise-strip .actions { display: flex; gap: 8px; flex: none; }
+
+  /* Logos */
+  .trusted { text-align: center; margin-bottom: 112px; }
+  .trusted p { font-size: 14px; font-weight: 500; color: var(--text-tertiary); margin: 0 0 20px; }
+  .logo-row {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 48px;
+    font-weight: 700; font-size: 20px; color: rgba(25,25,24,0.55); letter-spacing: -0.02em;
+  }
+
+  /* FAQ */
+  .faq { display: grid; grid-template-columns: 1fr 2fr; gap: 48px; margin-bottom: 120px; }
+  .faq h2 {
+    font-family: var(--font-display); font-size: clamp(32px, 4vw, 48px); line-height: 1.08;
+    letter-spacing: -0.03em; font-weight: 700; margin: 0 0 12px;
+  }
+  .faq .side p { color: var(--text-secondary); margin: 0; }
+  .faq .side a { color: var(--blue); }
+  .faq .side a:hover { text-decoration: underline; }
+  details { border-bottom: 1px solid var(--border); }
+  details:first-child { border-top: 1px solid var(--border); }
+  summary {
+    list-style: none; cursor: pointer; padding: 20px 0;
+    font-size: 17px; font-weight: 600; letter-spacing: -0.01em;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary .chev { flex: none; width: 20px; height: 20px; color: var(--text-tertiary); transition: transform .2s; }
+  details[open] summary .chev { transform: rotate(45deg); }
+  details .answer { padding: 0 40px 20px 0; color: var(--text-secondary); font-size: 16px; }
+  details .answer p { margin: 0; }
+
+  /* CTA */
+  .cta {
+    text-align: center; padding: 72px 24px; border-radius: 20px;
+    background: var(--bg-warm); margin-bottom: 96px;
+  }
+  .cta h2 {
+    font-family: var(--font-display); font-size: clamp(32px, 4.5vw, 54px); line-height: 1.05;
+    letter-spacing: -0.03em; font-weight: 700; margin: 0 0 12px;
+  }
+  .cta p { color: var(--text-secondary); font-size: 18px; margin: 0 0 28px; }
+  .cta .actions { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+
+  /* Footer */
+  footer { border-top: 1px solid var(--border); padding: 56px 0 40px; }
+  .foot-grid { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 32px; }
+  .foot-brand .logo { margin-bottom: 20px; }
+  .socials { display: flex; gap: 14px; margin-bottom: 20px; color: var(--text-tertiary); }
+  .socials a:hover { color: var(--text); }
+  .socials svg { width: 18px; height: 18px; }
+  .lang {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 14px;
+    border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 6px 10px;
+  }
+  .foot-col h4 { font-size: 14px; font-weight: 600; margin: 0 0 14px; }
+  .foot-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .foot-col a { font-size: 14px; color: var(--text-secondary); }
+  .foot-col a:hover { color: var(--text); text-decoration: underline; }
+  .foot-bottom {
+    margin-top: 48px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    font-size: 13px; color: var(--text-tertiary);
+  }
+  .foot-bottom a:hover { color: var(--text); }
+  .foot-bottom .links { display: flex; gap: 16px; }
+
+  @media (max-width: 980px) {
+    .plans { grid-template-columns: 1fr; max-width: 520px; margin-left: auto; margin-right: auto; }
+    .plan .tagline { min-height: 0; }
+    .faq { grid-template-columns: 1fr; gap: 24px; }
+    .foot-grid { grid-template-columns: repeat(2, 1fr); }
+    .foot-brand { grid-column: 1 / -1; }
+    .enterprise-strip { flex-direction: column; align-items: flex-start; }
+  }
+  @media (max-width: 760px) {
+    .nav-links, .nav-right .hide-sm { display: none; }
+    .hero { padding-top: 56px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <nav class="main" aria-label="Main navigation">
+      <a class="logo" href="#" aria-label="Notion homepage">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <path fill="#fff" d="M6.017 4.313l55.333-4.087c6.797-.583 8.543-.19 12.817 2.917l17.663 12.443c2.913 2.14 3.883 2.723 3.883 5.053v68.243c0 4.277-1.553 6.807-6.99 7.193L24.467 99.967c-4.08.193-6.023-.39-8.16-3.113L3.3 79.94c-2.333-3.113-3.3-5.443-3.3-8.167V11.113c0-3.497 1.553-6.413 6.017-6.8z"/>
+          <path fill="#000" fill-rule="evenodd" d="M61.35.227L6.017 4.314C1.553 4.7 0 7.617 0 11.113v60.66c0 2.723.967 5.053 3.3 8.167l13.007 16.913c2.137 2.723 4.08 3.307 8.16 3.113l64.257-3.89c5.433-.387 6.99-2.917 6.99-7.193V20.64c0-2.21-.873-2.847-3.443-4.733L74.167 3.143C69.894.036 68.147-.357 61.35.226zM25.92 19.523c-5.247.353-6.437.433-9.417-1.99L8.927 11.507c-.77-.78-.383-1.753 1.557-1.947l53.193-3.887c4.467-.39 6.793 1.167 8.54 2.527l9.123 6.61c.39.197 1.36 1.36.193 1.36l-54.933 3.307-.68.047zM19.803 88.3V30.367c0-2.53.777-3.697 3.103-3.893L86 22.78c2.14-.193 3.107 1.167 3.107 3.693v57.547c0 2.53-.39 4.67-3.883 4.863l-60.377 3.5c-3.493.193-5.043-.97-5.043-4.083zm59.6-54.827c.387 1.75 0 3.5-1.75 3.7l-2.91.577v42.773c-2.527 1.36-4.853 2.137-6.797 2.137-3.107 0-3.883-.973-6.21-3.887l-19.03-29.94v28.967l6.02 1.363s0 3.5-4.857 3.5l-13.39.777c-.39-.78 0-2.723 1.357-3.11l3.497-.97v-38.3L30.48 40.667c-.39-1.75.58-4.277 3.3-4.473l14.367-.967 19.8 30.327v-26.83l-5.047-.58c-.39-2.143 1.163-3.7 3.103-3.89l13.4-.78z"/>
+        </svg>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#">Product</a></li>
+        <li><a href="#">How to</a></li>
+        <li><a href="#">Enterprise</a></li>
+        <li><a href="#">Resources</a></li>
+        <li><a href="#" aria-current="page">Pricing</a></li>
+        <li><a href="#">Request a demo</a></li>
+      </ul>
+      <div class="nav-right">
+        <a class="plain hide-sm" href="#">Log in</a>
+        <a class="btn btn-primary btn-sm" href="#">Try Notion</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap toggle-root">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="eyebrow"><span class="tag">New</span>Notion AI is included in Business and Enterprise</div>
+      <h1 id="hero-title">One tool for your whole company. Free for teams to try.</h1>
+      <p class="deck">Plans that grow with you, from your first notes to a shared brain for your team and agents.</p>
+    </section>
+
+    <input type="radio" name="billing" id="yearly" checked>
+    <input type="radio" name="billing" id="monthly">
+    <div class="billing" role="radiogroup" aria-label="Billing period" style="display:flex;width:max-content;margin:0 auto;">
+      <label for="yearly">Pay yearly <span class="save">Save 20%</span></label>
+      <label for="monthly">Pay monthly</label>
+    </div>
+
+    <section class="plans" aria-label="Pricing plans">
+      <article class="plan">
+        <div class="plan-icon" aria-hidden="true">📝</div>
+        <h2>Free</h2>
+        <p class="tagline">For individuals to organize personal projects and life.</p>
+        <div class="price">
+          <span class="amount">$0</span>
+          <span class="per">per member /<br>month</span>
+        </div>
+        <p class="billed">Free forever</p>
+        <a class="btn btn-outline btn-block" href="#">Sign up</a>
+        <p class="feat-head">Includes:</p>
+        <ul class="features">
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Unlimited pages and blocks for individuals</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Share with up to 10 guests</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>7-day page history</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Basic databases, forms and sites</li>
+          <li class="ai"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.5v3M8 11.5v3M1.5 8h3M11.5 8h3M3.4 3.4l2.1 2.1M10.5 10.5l2.1 2.1M3.4 12.6l2.1-2.1M10.5 5.5l2.1-2.1"/></svg>Try Notion AI with a limited trial</li>
+        </ul>
+      </article>
+
+      <article class="plan featured">
+        <span class="badge">Recommended</span>
+        <div class="plan-icon" aria-hidden="true">🚀</div>
+        <h2>Business</h2>
+        <p class="tagline">For growing teams that need AI and agents on every workflow.</p>
+        <div class="price">
+          <span class="amount"><span class="price-yearly">$00</span><span class="price-monthly">$00</span></span>
+          <span class="per">per member /<br>month</span>
+        </div>
+        <p class="billed"><span class="price-yearly">Billed yearly</span><span class="price-monthly">Billed monthly</span></p>
+        <a class="btn btn-primary btn-block" href="#">Get started</a>
+        <p class="feat-head">Everything in Free, plus:</p>
+        <ul class="features">
+          <li class="ai"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.5v3M8 11.5v3M1.5 8h3M11.5 8h3M3.4 3.4l2.1 2.1M10.5 10.5l2.1 2.1M3.4 12.6l2.1-2.1M10.5 5.5l2.1-2.1"/></svg>Notion AI and custom agents</li>
+          <li class="ai"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.5v3M8 11.5v3M1.5 8h3M11.5 8h3M3.4 3.4l2.1 2.1M10.5 10.5l2.1 2.1M3.4 12.6l2.1-2.1M10.5 5.5l2.1-2.1"/></svg>Enterprise search across connected apps</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Unlimited blocks for teams</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>SAML SSO and private teamspaces</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>90-day page history</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Bulk PDF export and custom sites</li>
+        </ul>
+      </article>
+
+      <article class="plan">
+        <div class="plan-icon" aria-hidden="true">🏢</div>
+        <h2>Enterprise</h2>
+        <p class="tagline">For organizations that need advanced security, control and support.</p>
+        <div class="price">
+          <span class="amount">Custom</span>
+        </div>
+        <p class="billed">Contact sales for pricing</p>
+        <a class="btn btn-dark btn-block" href="#">Request a demo</a>
+        <p class="feat-head">Everything in Business, plus:</p>
+        <ul class="features">
+          <li class="ai"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.5v3M8 11.5v3M1.5 8h3M11.5 8h3M3.4 3.4l2.1 2.1M10.5 10.5l2.1 2.1M3.4 12.6l2.1-2.1M10.5 5.5l2.1-2.1"/></svg>Admin controls for AI and agents</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>User provisioning (SCIM)</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Audit log and workspace analytics</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Unlimited page history</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Data retention and security integrations</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Dedicated success manager</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="enterprise-strip" aria-label="Plus plan">
+      <div>
+        <h3>Just a small team getting started?</h3>
+        <p>The Plus plan gives small teams unlimited collaboration for $00 per member per month.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-outline" href="#">Compare all plans</a>
+        <a class="btn btn-secondary" href="#">Try Plus</a>
+      </div>
+    </section>
+
+    <section class="trusted" aria-label="Customers">
+      <p>Trusted by teams at</p>
+      <div class="logo-row" aria-hidden="true">
+        <span>OpenAI</span><span>Figma</span><span>Ramp</span><span>Vercel</span><span>Cursor</span><span>Toyota</span>
+      </div>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <div class="side">
+        <h2 id="faq-title">Questions &amp; answers</h2>
+        <p>Can't find what you need? <a href="#">Visit the Help Center</a> or <a href="#">contact sales</a>.</p>
+      </div>
+      <div class="list">
+        <details open>
+          <summary>Can I try Notion for free?
+            <svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></summary>
+          <div class="answer"><p>Yes. The Free plan is free forever for individuals. Teams can try the Business plan before they commit.</p></div>
+        </details>
+        <details>
+          <summary>How does billing per member work?
+            <svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></summary>
+          <div class="answer"><p>You pay for each member in your workspace. Guests are free. If you add members partway through a billing cycle, you only pay for the time they use.</p></div>
+        </details>
+        <details>
+          <summary>Is Notion AI included in my plan?
+            <svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></summary>
+          <div class="answer"><p>Business and Enterprise include Notion AI, agents and enterprise search. Free plans come with a limited trial so you can see what it can do.</p></div>
+        </details>
+        <details>
+          <summary>Can I switch plans later?
+            <svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></summary>
+          <div class="answer"><p>Yes. You can upgrade or downgrade at any time from Settings. Any credit left over from your current plan carries over to the new one.</p></div>
+        </details>
+        <details>
+          <summary>Do you offer discounts for students and nonprofits?
+            <svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></summary>
+          <div class="answer"><p>Students and educators can use Plus for free with a school email address. Eligible nonprofits get a discount on paid plans.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="cta" aria-labelledby="cta-title">
+      <h2 id="cta-title">Try Notion today.</h2>
+      <p>Get started for free. Add your whole team as your needs grow.</p>
+      <div class="actions">
+        <a class="btn btn-primary btn-lg" href="#">Try Notion free</a>
+        <a class="btn btn-secondary btn-lg" href="#">Request a demo</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="#" aria-label="Notion homepage">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <path fill="#fff" d="M6.017 4.313l55.333-4.087c6.797-.583 8.543-.19 12.817 2.917l17.663 12.443c2.913 2.14 3.883 2.723 3.883 5.053v68.243c0 4.277-1.553 6.807-6.99 7.193L24.467 99.967c-4.08.193-6.023-.39-8.16-3.113L3.3 79.94c-2.333-3.113-3.3-5.443-3.3-8.167V11.113c0-3.497 1.553-6.413 6.017-6.8z"/>
+            <path fill="#000" fill-rule="evenodd" d="M61.35.227L6.017 4.314C1.553 4.7 0 7.617 0 11.113v60.66c0 2.723.967 5.053 3.3 8.167l13.007 16.913c2.137 2.723 4.08 3.307 8.16 3.113l64.257-3.89c5.433-.387 6.99-2.917 6.99-7.193V20.64c0-2.21-.873-2.847-3.443-4.733L74.167 3.143C69.894.036 68.147-.357 61.35.226zM25.92 19.523c-5.247.353-6.437.433-9.417-1.99L8.927 11.507c-.77-.78-.383-1.753 1.557-1.947l53.193-3.887c4.467-.39 6.793 1.167 8.54 2.527l9.123 6.61c.39.197 1.36 1.36.193 1.36l-54.933 3.307-.68.047zM19.803 88.3V30.367c0-2.53.777-3.697 3.103-3.893L86 22.78c2.14-.193 3.107 1.167 3.107 3.693v57.547c0 2.53-.39 4.67-3.883 4.863l-60.377 3.5c-3.493.193-5.043-.97-5.043-4.083zm59.6-54.827c.387 1.75 0 3.5-1.75 3.7l-2.91.577v42.773c-2.527 1.36-4.853 2.137-6.797 2.137-3.107 0-3.883-.973-6.21-3.887l-19.03-29.94v28.967l6.02 1.363s0 3.5-4.857 3.5l-13.39.777c-.39-.78 0-2.723 1.357-3.11l3.497-.97v-38.3L30.48 40.667c-.39-1.75.58-4.277 3.3-4.473l14.367-.967 19.8 30.327v-26.83l-5.047-.58c-.39-2.143 1.163-3.7 3.103-3.89l13.4-.78z"/>
+          </svg>
+        </a>
+        <div class="socials">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7 8 10.3h-6.2l-4.9-6.3L5.4 21H2.3l7.2-8.2L1.8 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5zM3 9.5h4V21H3V9.5zm7 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4V9.5z"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 00-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 001 7.2 31 31 0 00.5 12a31 31 0 00.5 4.8 3 3 0 002.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 002.1-2.1 31 31 0 00.5-4.8 31 31 0 00-.5-4.8zM9.7 15.1V8.9l5.8 3.1-5.8 3.1z"/></svg></a>
+        </div>
+        <span class="lang">🌐 English (US)</span>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <ul><li><a href="#">About us</a></li><li><a href="#">Careers</a></li><li><a href="#">Security</a></li><li><a href="#">Status</a></li><li><a href="#">Terms &amp; privacy</a></li></ul>
+      </div>
+      <div class="foot-col">
+        <h4>Download</h4>
+        <ul><li><a href="#">iOS &amp; Android</a></li><li><a href="#">Mac &amp; Windows</a></li><li><a href="#">Calendar</a></li><li><a href="#">Web Clipper</a></li></ul>
+      </div>
+      <div class="foot-col">
+        <h4>Resources</h4>
+        <ul><li><a href="#">Help center</a></li><li><a href="#">Pricing</a></li><li><a href="#">Blog</a></li><li><a href="#">Community</a></li><li><a href="#">Templates</a></li></ul>
+      </div>
+      <div class="foot-col">
+        <h4>Notion for</h4>
+        <ul><li><a href="#">Enterprise</a></li><li><a href="#">Small business</a></li><li><a href="#">Startups</a></li><li><a href="#">Developers</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Notion Labs, Inc.</span>
+      <div class="links"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookie settings</a></div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

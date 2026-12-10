@@ -1,0 +1,14 @@
+[
+ {"domain":"stripe.com","pricing":"https://stripe.com/pricing"},
+ {"domain":"linear.app","pricing":"https://linear.app/pricing"},
+ {"domain":"vercel.com","pricing":"https://vercel.com/pricing"},
+ {"domain":"notion.com","pricing":"https://www.notion.com/pricing"},
+ {"domain":"posthog.com","pricing":"https://posthog.com/pricing"},
+ {"domain":"resend.com","pricing":"https://resend.com/pricing"},
+ {"domain":"supabase.com","pricing":"https://supabase.com/pricing"},
+ {"domain":"raycast.com","pricing":"https://www.raycast.com/pricing"},
+ {"domain":"unkey.com","pricing":"https://www.unkey.com/pricing"},
+ {"domain":"hatchet.run","pricing":"https://hatchet.run/pricing"},
+ {"domain":"browserbase.com","pricing":"https://www.browserbase.com/pricing"},
+ {"domain":"e2b.dev","pricing":"https://e2b.dev/pricing"}
+]

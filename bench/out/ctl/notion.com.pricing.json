@@ -1,0 +1,20 @@
+{
+ "url": "https://www.notion.com/pricing",
+ "heading_font": "Die Grotesk",
+ "body_font": "Die Grotesk",
+ "h1_px": 80,
+ "button_radius": 999,
+ "card_radius": 5,
+ "n_buttons": 8,
+ "n_cards": 13,
+ "height": 2700,
+ "title": "Notion Pricing Plans: Free, Plus, Business, & Enterprise.",
+ "ground": [
+  0.997,
+  0,
+  0
+ ],
+ "ground_share": 0.931,
+ "chromatic_share": 0.001,
+ "chromatic": []
+}

@@ -1,0 +1,20 @@
+{
+ "url": "https://supabase.com",
+ "heading_font": "Manrope",
+ "body_font": "Inter",
+ "h1_px": 46,
+ "button_radius": 8.86154,
+ "card_radius": 15,
+ "n_buttons": 13,
+ "n_cards": 15,
+ "height": 2700,
+ "title": "Supabase | The Postgres Development Platform",
+ "ground": [
+  0.195,
+  -0.002,
+  0.001
+ ],
+ "ground_share": 0.948,
+ "chromatic_share": 0.001,
+ "chromatic": []
+}

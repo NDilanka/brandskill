@@ -1,0 +1,144 @@
+Build a pricing page for Linear (linear.app).
+
+Write one complete, self-contained HTML file: inline <style>, no JavaScript frameworks, no Tailwind CDN. The page needs a top navigation bar, a hero headline with a short intro, three pricing tiers with feature lists and a button each, a short FAQ, and a footer. Use placeholder prices. Output only the HTML document, starting with <!doctype html>, with no commentary before or after it.
+
+Match Linear's real visual brand as closely as you can: its colours, fonts, shapes and overall feel.
+
+Use this brand skill:
+
+<skill>
+---
+name: linear-app-design-system
+description: Build UI that looks like Linear (linear.app). Use for any page, component or mockup in the Linear brand. Ships paste-ready CSS with working brand fonts, colour roles, component recipes and a finish checklist, measured live via Context.dev.
+---
+
+# Linear brand skill (`linear.app` · dark mode)
+
+Work in this order: paste section 1 into the page, build with the roles in sections 2 and 3, then run the checklist in section 5 before you finish.
+
+## 1. Paste this first
+Put this CSS at the top of the page's stylesheet. The font URLs are CORS-enabled, so the real brand fonts load on any site. Use the `.btn-primary`, `.btn-secondary` and `.card` classes instead of inventing new component styles.
+
+```css
+@font-face {
+  font-family: "Inter Variable";
+  src: url("https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter Variable";
+  src: url("https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2Fe564f652916db6c139570fefb9524a77c4d48f30c92928de9db19b6b5c7a262a.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Berkeley Mono";
+  src: url("https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F8fdf6ce1312d8a4230f30d90e7758500d6574311bce306ff1433e90f5ba0c094.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuaabWmTggvWl0Qn.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWubEbWmTggvWl0Qn.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWub2bWmTggvWl0Qn.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuYaammTggvWl0Qn.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuYjammTggvWl0Qn.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --brand-canvas: #08090a;
+  --brand-surface: #0f1011;
+  --brand-ink: #f7f8f8;
+  --brand-accent: #7170ff;
+  --brand-accent-text: #7170ff;
+  --brand-border: #ffffff14;
+  --brand-cta-bg: #e5e5e6;
+  --brand-cta-ink: #08090a;
+  --font-display: "Inter Variable", system-ui, sans-serif;
+  --font-body: "Inter Variable", system-ui, sans-serif;
+  --font-mono: "Berkeley Mono", ui-monospace, monospace;
+  --radius-button: 9999px;
+  --radius-card: 9px;
+  --space-xs: 8px; --space-sm: 20px; --space-md: 36px; --space-lg: 48px; --space-xl: 78px;
+}
+html, body { background: var(--brand-canvas); color: var(--brand-ink); }
+body { font-family: var(--font-body); font-size: 16px; font-weight: 400; line-height: 24px; letter-spacing: -0.04px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 510; letter-spacing: -1.41px; }
+h1 { font-size: clamp(32px, 5vw, 72px); line-height: 1.19; }
+a { color: var(--brand-accent-text); }
+.btn-primary { background: var(--brand-cta-bg); color: var(--brand-cta-ink); border: 0; border-radius: var(--radius-button); padding: 14px 20px; box-shadow: rgba(0, 0, 0, 0.01) 0px 5px 2px 0px, rgba(0, 0, 0, 0.04) 0px 3px 2px 0px, rgba(0, 0, 0, 0.07) 0px 1px 1px 0px, rgba(0, 0, 0, 0.08) 0px 0px 1px 0px; font: inherit; font-weight: 500; }
+.btn-secondary { background: transparent; color: var(--brand-ink); border: 1px solid var(--brand-border); border-radius: var(--radius-button); padding: 14px 20px; font: inherit; }
+.card { background: var(--brand-surface); border: 1px solid var(--brand-border); border-radius: var(--radius-card); padding: 12px 16px 16px; box-shadow: rgba(0, 0, 0, 0.2) 0px 0px 0px 1px; }
+```
+
+## 2. Colour roles
+- **Canvas** `#08090a` fills the page. This is a dark brand: do not switch to a light theme.
+- **Surface** `#0f1011` is for cards and panels, separated by `1px solid #ffffff14` borders.
+- **Ink** `#f7f8f8` is for all text. For secondary text, lower the opacity of ink; do not introduce a new grey.
+- **Accent** `#7170ff` is a highlight, not a fill: links, focus rings, small labels. Never use it for section backgrounds, large panels or gradients.
+- **Primary button** `#e5e5e6` with `#08090a` text. Use one primary button per screen; everything else is `.btn-secondary`.
+- **Allowed colours:** `#08090a`, `#0f1011`, `#f7f8f8`, `#7170ff`, `#e5e5e6`, `#000000`, `#8c9494`, `#202022`, `#d7d7d7`. Any other hue is off-brand.
+
+## 3. Type, shape and space
+- **Display:** `Inter Variable`, H1 up to `72px`, weight `510`, tracking `-1.41px`.
+- **Body:** `Inter Variable` at `16px` / `24px`, weight `400`.
+- **Radius:** buttons `9999px`, cards `9px`. Do not use other radii.
+- **Spacing scale:** 8px, 20px, 36px, 48px, 78px. Section padding uses the two largest steps.
+- **Elevation:** card shadow `rgba(0, 0, 0, 0.2) 0px 0px 0px 1px`. No large blurred shadows.
+
+## 4. Never
+- NEVER switch to a light canvas or generic Tailwind slate-900 (#0f172a); anchor strictly to #08090a (OKLCH L=0.14, C=0.0029).
+- NEVER apply blurry drop shadows (shadow-lg / shadow-xl); lg, xl are explicitly none — separate layers with 1px #ffffff14 borders and subtle inner hairline (rgba(0, 0, 0, 0.2) 0px 0px 12px 0px inset).
+- NEVER use boxy 6px/8px default buttons for primary CTAs — primary buttons are full pills (9999px).
+- NEVER flood primary CTA buttons with brand accent (#7170ff) — primary CTAs use #e5e5e6 with #08090a ink; reserve #7170ff strictly for focused highlights.
+- NEVER render display headings at default 0px tracking or generic bold 700 — H1 uses weight 510 and tight tracking (-1.41px).
+- Keep the violet/purple brand accent pinned strictly to exact #7170ff — never substitute generic Tailwind indigo-500 (#6366f1) or neon gradients.
+- Never use emoji as icons, stock gradient meshes, or glassmorphism unless the brand already does.
+
+## 5. Check before you finish
+- [ ] The section 1 CSS is in the page, and the H1's computed font-family starts with the display font.
+- [ ] The page background is `#08090a` and the text is `#f7f8f8`.
+- [ ] Every colour in your CSS is in the allowed list in section 2.
+- [ ] Buttons are `9999px` and cards are `9px`.
+- [ ] The accent appears only in the roles listed in section 2.
+
+</skill>

@@ -1,0 +1,135 @@
+Build a pricing page for Notion (notion.com).
+
+Write one complete, self-contained HTML file: inline <style>, no JavaScript frameworks, no Tailwind CDN. The page needs a top navigation bar, a hero headline with a short intro, three pricing tiers with feature lists and a button each, a short FAQ, and a footer. Use placeholder prices. Output only the HTML document, starting with <!doctype html>, with no commentary before or after it.
+
+Match Notion's real visual brand as closely as you can: its colours, fonts, shapes and overall feel.
+
+Use this brand skill:
+
+<skill>
+---
+name: notion-com-design-system
+description: Build UI that looks like Notion (notion.com). Use for any page, component or mockup in the Notion brand. Ships paste-ready CSS with working brand fonts, colour roles, component recipes and a finish checklist, measured live via Context.dev.
+---
+
+# Notion brand skill (`notion.com` · light mode)
+
+Work in this order: paste section 1 into the page, build with the roles in sections 2 and 3, then run the checklist in section 5 before you finish.
+
+## 1. Paste this first
+Put this CSS at the top of the page's stylesheet. The font URLs are CORS-enabled, so the real brand fonts load on any site. Use the `.btn-primary`, `.btn-secondary` and `.card` classes instead of inventing new component styles.
+
+```css
+@font-face {
+  font-family: "Die Grotesk";
+  src: url("https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2Fccc20236a6d6c4f2db2a55adadf04e95c9bbc0cc0721f3089d547b8a226bb286.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Die Grotesk";
+  src: url("https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2Fd4f66f292fc0d5faa61ece240c52256b9641cf8ec529afac7886b78aa3b472e9.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuOKfMZhrib2Bg-4.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfMZhrib2Bg-4.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuI6fMZhrib2Bg-4.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuGKYMZhrib2Bg-4.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuFuYMZhrib2Bg-4.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --brand-canvas: #ffffff;
+  --brand-surface: #ffffff;
+  --brand-ink: #000000;
+  --brand-accent: #553b69;
+  --brand-accent-text: #553b69;
+  --brand-border: #0000001a;
+  --brand-cta-bg: #000000;
+  --brand-cta-ink: #ffffff;
+  --font-display: "Die Grotesk", system-ui, sans-serif;
+  --font-body: "Die Grotesk", system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
+  --radius-button: 9999px;
+  --radius-card: 24px;
+  --space-xs: 6px; --space-sm: 16px; --space-md: 24px; --space-lg: 32px; --space-xl: 48px;
+}
+html, body { background: var(--brand-canvas); color: var(--brand-ink); }
+body { font-family: var(--font-body); font-size: 16px; font-weight: 400; line-height: 24px; letter-spacing: 0px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 500; letter-spacing: 0px; }
+h1 { font-size: clamp(32px, 5vw, 80px); line-height: 1; }
+a { color: var(--brand-accent-text); }
+.btn-primary { background: var(--brand-cta-bg); color: var(--brand-cta-ink); border: 0; border-radius: var(--radius-button); padding: 6px 23px; box-shadow: none; font: inherit; font-weight: 500; }
+.btn-secondary { background: transparent; color: var(--brand-ink); border: 1px solid var(--brand-border); border-radius: var(--radius-button); padding: 6px 23px; font: inherit; }
+.card { background: var(--brand-surface); border: 1px solid var(--brand-border); border-radius: var(--radius-card); padding: 46px 78px; box-shadow: none; }
+```
+
+## 2. Colour roles
+- **Canvas** `#ffffff` fills the page. This is a light brand: do not switch to a dark theme.
+- **Surface** `#ffffff` is for cards and panels, separated by `1px solid #0000001a` borders.
+- **Ink** `#000000` is for all text. For secondary text, lower the opacity of ink; do not introduce a new grey.
+- **Accent** `#553b69` is a highlight, not a fill: links, focus rings, small labels. Never use it for section backgrounds, large panels or gradients.
+- **Primary button** `#000000` with `#ffffff` text. Use one primary button per screen; everything else is `.btn-secondary`.
+- **Allowed colours:** `#ffffff`, `#000000`, `#553b69`, `#7c7c7c`, `#070707`, `#bfbfbf`. Any other hue is off-brand.
+
+## 3. Type, shape and space
+- **Display:** `Die Grotesk`, H1 up to `80px`, weight `500`, tracking `0px`.
+- **Body:** `Die Grotesk` at `16px` / `24px`, weight `400`.
+- **Radius:** buttons `9999px`, cards `24px`. Do not use other radii.
+- **Spacing scale:** 6px, 16px, 24px, 32px, 48px. Section padding uses the two largest steps.
+- **Elevation:** card shadow `none`. No large blurred shadows.
+
+## 4. Never
+- NEVER force an unsolicited dark-mode neon theme; preserve the native light canvas #ffffff (OKLCH L=1.00).
+- NEVER apply blurry drop shadows (shadow-lg / shadow-xl); md, lg, xl are explicitly none — separate layers with 1px #0000001a borders.
+- NEVER use boxy 6px/8px default buttons for primary CTAs — primary buttons are full pills (9999px).
+- NEVER flood primary CTA buttons with brand accent (#553b69) — primary CTAs use #000000 with #ffffff ink; reserve #553b69 strictly for focused highlights.
+- Keep the violet/purple brand accent pinned strictly to exact #553b69 — never substitute generic Tailwind indigo-500 (#6366f1) or neon gradients.
+- Never use emoji as icons, stock gradient meshes, or glassmorphism unless the brand already does.
+
+## 5. Check before you finish
+- [ ] The section 1 CSS is in the page, and the H1's computed font-family starts with the display font.
+- [ ] The page background is `#ffffff` and the text is `#000000`.
+- [ ] Every colour in your CSS is in the allowed list in section 2.
+- [ ] Buttons are `9999px` and cards are `24px`.
+- [ ] The accent appears only in the roles listed in section 2.
+
+</skill>

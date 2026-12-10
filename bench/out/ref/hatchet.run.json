@@ -1,0 +1,39 @@
+{
+ "url": "https://hatchet.run",
+ "heading_font": "judge-extended",
+ "body_font": "terminal-departure",
+ "h1_px": 96,
+ "button_radius": null,
+ "card_radius": 0,
+ "n_buttons": 0,
+ "n_cards": 11,
+ "height": 2700,
+ "title": "Hatchet | The orchestration layer for modern apps",
+ "ground": [
+  0.184,
+  0,
+  -0.051
+ ],
+ "ground_share": 0.926,
+ "chromatic_share": 0.877,
+ "chromatic": [
+  {
+   "w": 0.873,
+   "lab": [
+    0.184,
+    0,
+    -0.052
+   ],
+   "hex": "#0a1029"
+  },
+  {
+   "w": 0.003,
+   "lab": [
+    0.309,
+    -0.002,
+    -0.053
+   ],
+   "hex": "#242f4b"
+  }
+ ]
+}

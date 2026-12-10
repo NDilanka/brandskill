@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing – Vercel</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #0a0a0a;
+    --muted: #666666;
+    --border: #eaeaea;
+    --subtle: #fafafa;
+    --accent: #0070f3;
+    --radius: 12px;
+    --font: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--font); color: var(--fg); background: var(--bg); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  .nav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,0.85); backdrop-filter: saturate(180%) blur(8px); -webkit-backdrop-filter: saturate(180%) blur(8px); border-bottom: 1px solid var(--border); }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .nav-left { display: flex; align-items: center; gap: 32px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: -0.02em; }
+  .logo svg { width: 22px; height: 22px; }
+  .nav-links { display: flex; gap: 24px; list-style: none; font-size: 14px; color: var(--muted); }
+  .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--fg); }
+  .nav-right { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 16px; border-radius: 8px; font-size: 14px; font-weight: 500; border: 1px solid var(--border); background: var(--bg); color: var(--fg); transition: background .15s, border-color .15s, color .15s; cursor: pointer; }
+  .btn:hover { background: var(--subtle); border-color: #d4d4d4; }
+  .btn-primary { background: var(--fg); color: #fff; border-color: var(--fg); }
+  .btn-primary:hover { background: #333; border-color: #333; }
+  .btn-sm { height: 32px; padding: 0 12px; }
+  .btn-block { width: 100%; }
+  .btn:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* Hero */
+  .hero { text-align: center; padding: 96px 0 56px; background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(0,112,243,0.07), transparent 70%); }
+  .eyebrow { display: inline-block; font-size: 13px; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; margin-bottom: 24px; background: var(--bg); }
+  .hero h1 { font-size: clamp(36px, 6vw, 60px); line-height: 1.05; letter-spacing: -0.045em; font-weight: 700; max-width: 820px; margin: 0 auto; }
+  .hero p { font-size: 18px; color: var(--muted); max-width: 600px; margin: 20px auto 0; }
+
+  /* Pricing */
+  .pricing { padding: 24px 0 96px; }
+  .tiers { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .tier { display: flex; flex-direction: column; padding: 32px; background: var(--bg); }
+  .tier + .tier { border-left: 1px solid var(--border); }
+  .tier.featured { background: var(--subtle); position: relative; }
+  .tier-head { display: flex; align-items: center; justify-content: space-between; }
+  .tier h2 { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+  .badge { font-size: 12px; font-weight: 500; color: var(--accent); background: rgba(0,112,243,0.1); padding: 2px 10px; border-radius: 999px; }
+  .tier .desc { color: var(--muted); font-size: 14px; margin-top: 8px; min-height: 42px; }
+  .price { margin: 24px 0; display: flex; align-items: baseline; gap: 6px; }
+  .price .amount { font-size: 40px; font-weight: 700; letter-spacing: -0.04em; }
+  .price .unit { color: var(--muted); font-size: 14px; }
+  .features { list-style: none; margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--border); display: grid; gap: 12px; font-size: 14px; flex: 1; }
+  .features li { display: flex; gap: 10px; align-items: flex-start; }
+  .features svg { flex: none; width: 16px; height: 16px; margin-top: 3px; color: var(--fg); }
+  .features .label { font-weight: 600; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .note { text-align: center; color: var(--muted); font-size: 13px; margin-top: 24px; }
+
+  /* FAQ */
+  .faq { padding: 80px 0; border-top: 1px solid var(--border); }
+  .faq-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 48px; }
+  .faq h2 { font-size: 32px; letter-spacing: -0.03em; line-height: 1.15; }
+  .faq .sub { color: var(--muted); margin-top: 12px; font-size: 15px; }
+  .faq .sub a { color: var(--accent); }
+  details { border-bottom: 1px solid var(--border); }
+  details:first-child { border-top: 1px solid var(--border); }
+  summary { list-style: none; cursor: pointer; padding: 20px 0; font-weight: 500; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-size: 20px; color: var(--muted); transition: transform .2s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--muted); font-size: 15px; padding: 0 0 20px; max-width: 640px; }
+
+  /* CTA */
+  .cta { text-align: center; padding: 72px 24px; border-top: 1px solid var(--border); background: var(--subtle); }
+  .cta h2 { font-size: 28px; letter-spacing: -0.03em; }
+  .cta p { color: var(--muted); margin: 8px 0 24px; }
+  .cta .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  /* Footer */
+  footer { border-top: 1px solid var(--border); padding: 56px 0 40px; font-size: 14px; }
+  .footer-grid { display: grid; grid-template-columns: 1.5fr repeat(4, 1fr); gap: 32px; }
+  .footer-grid h3 { font-size: 14px; font-weight: 600; margin-bottom: 14px; }
+  .footer-grid ul { list-style: none; display: grid; gap: 10px; color: var(--muted); }
+  .footer-grid a:hover { color: var(--fg); }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; gap: 16px; flex-wrap: wrap; }
+  .status { display: inline-flex; align-items: center; gap: 8px; }
+  .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #0bb07b; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .tiers { grid-template-columns: 1fr; }
+    .tier + .tier { border-left: 0; border-top: 1px solid var(--border); }
+    .tier .desc { min-height: 0; }
+    .faq-grid { grid-template-columns: 1fr; gap: 24px; }
+    .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid .brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 720px) {
+    .nav-links { display: none; }
+    .hero { padding: 64px 0 40px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <div class="nav-left">
+      <a href="/" class="logo" aria-label="Vercel home">
+        <svg viewBox="0 0 76 65" fill="currentColor" aria-hidden="true"><path d="M37.5 0L75 65H0L37.5 0z"/></svg>
+        Vercel
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#">Products</a></li>
+          <li><a href="#">Solutions</a></li>
+          <li><a href="#">Resources</a></li>
+          <li><a href="#">Enterprise</a></li>
+          <li><a href="#">Docs</a></li>
+          <li><a href="#" aria-current="page">Pricing</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="nav-right">
+      <a href="#" class="btn btn-sm">Log In</a>
+      <a href="#" class="btn btn-sm btn-primary">Sign Up</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Pricing</span>
+      <h1>Find a plan to power your apps.</h1>
+      <p>Vercel supports teams of all sizes, with pricing that scales. Start for free, then add capacity, collaboration, and controls as you grow.</p>
+    </div>
+  </section>
+
+  <section class="pricing" aria-label="Pricing plans">
+    <div class="container">
+      <div class="tiers">
+        <article class="tier">
+          <div class="tier-head"><h2>Hobby</h2></div>
+          <p class="desc">For personal projects, experiments, and learning the platform.</p>
+          <div class="price"><span class="amount">$0</span><span class="unit">/ forever</span></div>
+          <a href="#" class="btn btn-block">Start Deploying</a>
+          <ul class="features">
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Automatic CI/CD from Git</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Global edge network</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Preview deployments for every push</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Serverless and edge functions</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Automatic HTTPS and custom domains</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Community support</li>
+          </ul>
+        </article>
+
+        <article class="tier featured">
+          <div class="tier-head"><h2>Pro</h2><span class="badge">Popular</span></div>
+          <p class="desc">For professional developers and growing teams shipping to production.</p>
+          <div class="price"><span class="amount">$XX</span><span class="unit">/ user / month</span></div>
+          <a href="#" class="btn btn-block btn-primary">Start a Free Trial</a>
+          <ul class="features">
+            <li class="label">Everything in Hobby, plus</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Higher included usage with flexible scaling</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Team collaboration and role management</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Web Application Firewall rules</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Observability and analytics</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Spend management and alerts</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Email support</li>
+          </ul>
+        </article>
+
+        <article class="tier">
+          <div class="tier-head"><h2>Enterprise</h2></div>
+          <p class="desc">For large organizations with advanced security, performance, and support needs.</p>
+          <div class="price"><span class="amount">Custom</span><span class="unit">/ annual contract</span></div>
+          <a href="#" class="btn btn-block">Contact Sales</a>
+          <ul class="features">
+            <li class="label">Everything in Pro, plus</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Guaranteed uptime SLA</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>SSO / SAML and directory sync</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Advanced DDoS and security controls</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Multi-region compute and failover</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Audit logs and compliance support</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Dedicated success manager</li>
+          </ul>
+        </article>
+      </div>
+      <p class="note">Prices shown are placeholders. Usage beyond included amounts is billed separately.</p>
+    </div>
+  </section>
+
+  <section class="faq" aria-labelledby="faq-title">
+    <div class="container faq-grid">
+      <div>
+        <h2 id="faq-title">Frequently asked questions</h2>
+        <p class="sub">Can't find what you need? <a href="#">Contact our team</a>.</p>
+      </div>
+      <div>
+        <details>
+          <summary>Can I start for free?</summary>
+          <p>Yes. The Hobby plan is free for personal, non-commercial projects. You can upgrade to Pro at any time when you're ready to collaborate or go to production.</p>
+        </details>
+        <details>
+          <summary>How does usage-based billing work?</summary>
+          <p>Each paid plan includes a monthly allotment of resources such as bandwidth and function execution. If you go beyond it, extra usage is billed at a per-unit rate. You can set spend limits to stay in control.</p>
+        </details>
+        <details>
+          <summary>Is there a free trial for Pro?</summary>
+          <p>Yes. New teams can try Pro free for a limited period with no commitment. You can cancel or downgrade before the trial ends.</p>
+        </details>
+        <details>
+          <summary>Can I change plans later?</summary>
+          <p>You can upgrade or downgrade at any time from your dashboard. Changes are prorated on your next invoice.</p>
+        </details>
+        <details>
+          <summary>What payment methods do you accept?</summary>
+          <p>Pro plans accept major credit cards. Enterprise customers can also pay by invoice under an annual agreement.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Ready to deploy?</h2>
+    <p>Start building today, or talk to us about your team's needs.</p>
+    <div class="actions">
+      <a href="#" class="btn btn-primary">Start Deploying</a>
+      <a href="#" class="btn">Talk to Sales</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="brand">
+        <a href="/" class="logo" aria-label="Vercel home">
+          <svg viewBox="0 0 76 65" fill="currentColor" aria-hidden="true"><path d="M37.5 0L75 65H0L37.5 0z"/></svg>
+          Vercel
+        </a>
+      </div>
+      <div>
+        <h3>Products</h3>
+        <ul>
+          <li><a href="#">Previews</a></li>
+          <li><a href="#">Functions</a></li>
+          <li><a href="#">Edge Network</a></li>
+          <li><a href="#">Observability</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Resources</h3>
+        <ul>
+          <li><a href="#">Docs</a></li>
+          <li><a href="#">Guides</a></li>
+          <li><a href="#">Templates</a></li>
+          <li><a href="#">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Company</h3>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Legal</h3>
+        <ul>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+          <li><a href="#">Security</a></li>
+          <li><a href="#">Cookies</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Vercel, Inc. All rights reserved.</span>
+      <a href="#" class="status">All systems normal</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

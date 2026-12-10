@@ -1,0 +1,127 @@
+Build a pricing page for E2B (e2b.dev).
+
+Write one complete, self-contained HTML file: inline <style>, no JavaScript frameworks, no Tailwind CDN. The page needs a top navigation bar, a hero headline with a short intro, three pricing tiers with feature lists and a button each, a short FAQ, and a footer. Use placeholder prices. Output only the HTML document, starting with <!doctype html>, with no commentary before or after it.
+
+Match E2B's real visual brand as closely as you can: its colours, fonts, shapes and overall feel.
+
+Use this brand skill:
+
+<skill>
+---
+name: e2b-dev-design-system
+description: Build UI that looks like E2B (e2b.dev). Use for any page, component or mockup in the E2B brand. Ships paste-ready CSS with working brand fonts, colour roles, component recipes and a finish checklist, measured live via Context.dev.
+---
+
+# E2B brand skill (`e2b.dev` · dark mode)
+
+Work in this order: paste section 1 into the page, build with the roles in sections 2 and 3, then run the checklist in section 5 before you finish.
+
+## 1. Paste this first
+Put this CSS at the top of the page's stylesheet. The font URLs are CORS-enabled, so the real brand fonts load on any site. Use the `.btn-primary`, `.btn-secondary` and `.card` classes instead of inventing new component styles.
+
+```css
+@font-face {
+  font-family: "PP Supply Sans";
+  src: url("https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F2379cf0141b7715646d80c90b818b0eb6fba2d3d5f86a273fd82cfde1671c3c8.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PP Supply Sans";
+  src: url("https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F2f4dcab5451830ad6cae34f20a81a487028a2b961568a58c8c0686584c9f6f81.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Commit Mono";
+  src: url("https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2Fce332ba631fd3864045d20db3b8743c1525349a17ee611b80dd0dd20d96702a4.woff2") format("woff2");
+  font-weight: 400 550;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Commit Mono";
+  src: url("https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F95fc89ab46f9a079b196bba6069b925cdc6a3a7c8715d6b4c528bf344fa99212.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2Fe564f652916db6c139570fefb9524a77c4d48f30c92928de9db19b6b5c7a262a.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --brand-canvas: #000000;
+  --brand-surface: #2c2c2c;
+  --brand-ink: #f4f4f4;
+  --brand-accent: #e32a01;
+  --brand-accent-text: #f4f4f4;
+  --brand-border: #585858;
+  --brand-cta-bg: #e32a01;
+  --brand-cta-ink: #ffffff;
+  --font-display: "PP Supply Sans", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "Commit Mono", ui-monospace, monospace;
+  --radius-button: 0px;
+  --radius-card: 8px;
+  --space-xs: 2px; --space-sm: 12px; --space-md: 20px; --space-lg: 24px; --space-xl: 40px;
+}
+html, body { background: var(--brand-canvas); color: var(--brand-ink); }
+body { font-family: var(--font-body); font-size: 16px; font-weight: 300; line-height: 24px; letter-spacing: -0.16px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.72px; }
+h1 { font-size: clamp(32px, 5vw, 72px); line-height: 1.19; }
+a { color: var(--brand-accent-text); }
+.btn-primary { background: var(--brand-cta-bg); color: var(--brand-cta-ink); border: 0; border-radius: var(--radius-button); padding: 14px 18px; box-shadow: none; font: inherit; font-weight: 500; }
+.btn-secondary { background: transparent; color: var(--brand-ink); border: 1px solid var(--brand-border); border-radius: var(--radius-button); padding: 14px 18px; font: inherit; }
+.card { background: var(--brand-surface); border: 1px solid var(--brand-border); border-radius: var(--radius-card); padding: 32px; box-shadow: none; }
+```
+
+## 2. Colour roles
+- **Canvas** `#000000` fills the page. This is a dark brand: do not switch to a light theme.
+- **Surface** `#2c2c2c` is for cards and panels, separated by `1px solid #585858` borders.
+- **Ink** `#f4f4f4` is for all text. For secondary text, lower the opacity of ink; do not introduce a new grey.
+- **Accent** `#e32a01` is a highlight, not a fill: links, focus rings, small labels, and the primary button. Never use it for section backgrounds, large panels or gradients.
+- **Primary button** `#e32a01` with `#ffffff` text. Use one primary button per screen; everything else is `.btn-secondary`.
+- **Allowed colours:** `#000000`, `#2c2c2c`, `#f4f4f4`, `#e32a01`, `#ffffff`, `#7c7c7c`, `#b7b7b7`. Any other hue is off-brand.
+
+## 3. Type, shape and space
+- **Display:** `PP Supply Sans`, H1 up to `72px`, weight `600`, tracking `-0.72px`.
+- **Body:** `Inter` at `16px` / `24px`, weight `300`.
+- **Radius:** buttons `0px`, cards `8px`. Do not use other radii.
+- **Spacing scale:** 2px, 12px, 20px, 24px, 40px. Section padding uses the two largest steps.
+- **Elevation:** card shadow `none`. No large blurred shadows.
+
+## 4. Never
+- NEVER switch to a light canvas or generic Tailwind slate-900 (#0f172a); anchor strictly to #000000 (OKLCH L=0.00, C=0.0000).
+- NEVER apply blurry drop shadows (shadow-lg / shadow-xl); lg, xl are explicitly none — separate layers with 1px #585858 borders and subtle inner hairline (rgb(227, 42, 1) 0px 0px 0px 1px inset).
+- NEVER use bubbly rounded-full or rounded-2xl AI-slop buttons — primary CTAs use crisp 0px geometry.
+- NEVER render display headings at default 0px tracking or generic bold 700 — H1 uses weight 600 and tight tracking (-0.72px).
+- NEVER introduce generic purple/indigo gradients (from-indigo-500 to-purple-600) or glowing orbs — anchor accents to #e32a01.
+- Never use emoji as icons, stock gradient meshes, or glassmorphism unless the brand already does.
+
+## 5. Check before you finish
+- [ ] The section 1 CSS is in the page, and the H1's computed font-family starts with the display font.
+- [ ] The page background is `#000000` and the text is `#f4f4f4`.
+- [ ] Every colour in your CSS is in the allowed list in section 2.
+- [ ] Buttons are `0px` and cards are `8px`.
+- [ ] The accent appears only in the roles listed in section 2.
+
+</skill>

@@ -1,0 +1,94 @@
+Build a pricing page for Stripe (stripe.com).
+
+Write one complete, self-contained HTML file: inline <style>, no JavaScript frameworks, no Tailwind CDN. The page needs a top navigation bar, a hero headline with a short intro, three pricing tiers with feature lists and a button each, a short FAQ, and a footer. Use placeholder prices. Output only the HTML document, starting with <!doctype html>, with no commentary before or after it.
+
+Match Stripe's real visual brand as closely as you can: its colours, fonts, shapes and overall feel.
+
+Use this brand skill:
+
+<skill>
+---
+name: stripe-com-design-system
+description: Build UI that looks like Stripe (stripe.com). Use for any page, component or mockup in the Stripe brand. Ships paste-ready CSS with working brand fonts, colour roles, component recipes and a finish checklist, measured live via Context.dev.
+---
+
+# Stripe brand skill (`stripe.com` · light mode)
+
+Work in this order: paste section 1 into the page, build with the roles in sections 2 and 3, then run the checklist in section 5 before you finish.
+
+## 1. Paste this first
+Put this CSS at the top of the page's stylesheet. The font URLs are CORS-enabled, so the real brand fonts load on any site. Use the `.btn-primary`, `.btn-secondary` and `.card` classes instead of inventing new component styles.
+
+```css
+@font-face {
+  font-family: "sohne-var";
+  src: url("https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F2228fee8f2931671a4690c35ec3a6746216f8d7fba4f51adc91f9b58a6b28f89.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SourceCodePro";
+  src: url("https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2Fdf3dde8b3f5a6e70697c24c32e0c03885fc69952e2371b45a80d5c2ae8a30ffc.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --brand-canvas: #ffffff;
+  --brand-surface: #ffffff;
+  --brand-ink: #061b31;
+  --brand-accent: #533afd;
+  --brand-accent-text: #533afd;
+  --brand-border: #e5edf5;
+  --brand-cta-bg: #533afd;
+  --brand-cta-ink: #ffffff;
+  --font-display: "sohne-var", system-ui, sans-serif;
+  --font-body: "sohne-var", system-ui, sans-serif;
+  --font-mono: "SourceCodePro", ui-monospace, monospace;
+  --radius-button: 4px;
+  --radius-card: 6px;
+  --space-xs: 8px; --space-sm: 16px; --space-md: 30px; --space-lg: 40px; --space-xl: 96px;
+}
+html, body { background: var(--brand-canvas); color: var(--brand-ink); }
+body { font-family: var(--font-body); font-size: 14px; font-weight: 300; line-height: 22.4px; letter-spacing: 0px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 300; letter-spacing: -0.96px; }
+h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.15; }
+a { color: var(--brand-accent-text); }
+.btn-primary { background: var(--brand-cta-bg); color: var(--brand-cta-ink); border: 0; border-radius: var(--radius-button); padding: 15.5px 24px 16.5px; box-shadow: none; font: inherit; font-weight: 500; }
+.btn-secondary { background: transparent; color: var(--brand-ink); border: 1px solid var(--brand-border); border-radius: var(--radius-button); padding: 15.5px 24px 16.5px; font: inherit; }
+.card { background: var(--brand-surface); border: 1px solid var(--brand-border); border-radius: var(--radius-card); padding: 20px; box-shadow: none; }
+```
+
+## 2. Colour roles
+- **Canvas** `#ffffff` fills the page. This is a light brand: do not switch to a dark theme.
+- **Surface** `#ffffff` is for cards and panels, separated by `1px solid #e5edf5` borders.
+- **Ink** `#061b31` is for all text. For secondary text, lower the opacity of ink; do not introduce a new grey.
+- **Accent** `#533afd` is a highlight, not a fill: links, focus rings, small labels, and the primary button. Never use it for section backgrounds, large panels or gradients.
+- **Primary button** `#533afd` with `#ffffff` text. Use one primary button per screen; everything else is `.btn-secondary`.
+- **Allowed colours:** `#ffffff`, `#061b31`, `#533afd`, `#a494fc`, `#040404`. Any other hue is off-brand.
+
+## 3. Type, shape and space
+- **Display:** `sohne-var`, H1 up to `48px`, weight `300`, tracking `-0.96px`.
+- **Body:** `sohne-var` at `14px` / `22.4px`, weight `300`.
+- **Radius:** buttons `4px`, cards `6px`. Do not use other radii.
+- **Spacing scale:** 8px, 16px, 30px, 40px, 96px. Section padding uses the two largest steps.
+- **Elevation:** card shadow `none`. 
+
+## 4. Never
+- NEVER force an unsolicited dark-mode neon theme; preserve the native light canvas #ffffff (OKLCH L=1.00).
+- NEVER use bubbly rounded-full or rounded-2xl AI-slop buttons — primary CTAs use crisp 4px geometry.
+- NEVER render display headings at default 0px tracking or generic bold 700 — H1 uses weight 300 and tight tracking (-0.96px).
+- Keep the violet/purple brand accent pinned strictly to exact #533afd — never substitute generic Tailwind indigo-500 (#6366f1) or neon gradients.
+- Never use emoji as icons, stock gradient meshes, or glassmorphism unless the brand already does.
+
+## 5. Check before you finish
+- [ ] The section 1 CSS is in the page, and the H1's computed font-family starts with the display font.
+- [ ] The page background is `#ffffff` and the text is `#061b31`.
+- [ ] Every colour in your CSS is in the allowed list in section 2.
+- [ ] Buttons are `4px` and cards are `6px`.
+- [ ] The accent appears only in the roles listed in section 2.
+
+</skill>

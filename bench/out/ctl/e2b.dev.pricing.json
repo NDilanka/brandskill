@@ -1,0 +1,20 @@
+{
+ "url": "https://e2b.dev/pricing",
+ "heading_font": "PP Supply Sans",
+ "body_font": "Inter",
+ "h1_px": 72,
+ "button_radius": 0,
+ "card_radius": 8,
+ "n_buttons": 4,
+ "n_cards": 7,
+ "height": 2700,
+ "title": "Pricing | E2B — The AI Agent Cloud",
+ "ground": [
+  0.173,
+  0,
+  0
+ ],
+ "ground_share": 0.481,
+ "chromatic_share": 0.002,
+ "chromatic": []
+}

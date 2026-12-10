@@ -1,0 +1,181 @@
+{
+ "skill_md": "---\nname: stripe-com-design-system\ndescription: Build Stripe (stripe.com) UI components grounded in live computed tokens, typography, and negative anti-slop guardrails extracted via Context.dev.\n---\n\n# Stripe UI Design System Skill (`stripe.com` · `light` mode)\n\nConstrain every visual decision to the verified tokens below.\n\n## 1. Closed Token Vocabulary\n- **Canvas:** `#ffffff` (`oklch(1.000 0.0000 0.0)`)\n- **Surface / Card:** `#ffffff` (`oklch(1.000 0.0000 0.0)`) with border `1px solid #e5edf5`\n- **Primary Ink:** `#061b31` (WCAG **17.37:1 AAA** on canvas)\n- **Brand Accent:** `#533afd` (`oklch(0.521 0.2679 277.4)`)\n- **Primary CTA:** bg `#533afd`, ink `#ffffff` (WCAG **6.19:1 AA**), radius `4px`, padding `15.5px 24px 16.5px`\n- **Card Geometry:** radius `6px`, padding `20px`, shadow `none`\n\n## 2. Typography Lock\n- **Display:** `\"sohne-var\", system-ui, sans-serif` — H1 `48px` / weight `300` / line-height `55.2px` / tracking `-0.96px`\n- **Body:** `\"sohne-var\", system-ui, sans-serif` — `14px` / weight `300` / line-height `22.4px`\n- **Spacing Rhythm:** `xs=8px`, `sm=16px`, `md=30px`, `lg=40px`, `xl=96px`\n\n## 3. Hard Negative Constraints (Anti-Slop Guardrails)\n- NEVER force an unsolicited dark-mode neon theme; preserve the native light canvas #ffffff (OKLCH L=1.00).\n- NEVER use bubbly rounded-full or rounded-2xl AI-slop buttons — primary CTAs use crisp 4px geometry.\n- NEVER render display headings at default 0px tracking or generic bold 700 — H1 uses weight 300 and tight tracking (-0.96px).\n- Keep the violet/purple brand accent pinned strictly to exact #533afd — never substitute generic Tailwind indigo-500 (#6366f1) or neon gradients.\n\n## 4. Bundled Machine-Readable Assets\n- Load `tokens.css` (2 extracted @font-face rule(s)) or `tailwind-theme.css` (`@theme`) first.\n- Use `tokens.dtcg.json` (W3C DTCG 2025.10) for programmatic tooling and `DESIGN.md` for full contrast specs.\n",
+ "tokens_css": "/* Compiled by BrandSkill v2.0 from Context.dev (stripe.com · light mode) */\n@font-face {\n  font-family: \"sohne-var\";\n  src: url(\"https://media.brand.dev/fonts/2228fee8f2931671a4690c35ec3a6746216f8d7fba4f51adc91f9b58a6b28f89.woff2\") format(\"woff2\");\n  font-weight: 1 1000;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"SourceCodePro\";\n  src: url(\"https://media.brand.dev/fonts/df3dde8b3f5a6e70697c24c32e0c03885fc69952e2371b45a80d5c2ae8a30ffc.woff2\") format(\"woff2\");\n  font-weight: 500;\n  font-style: normal;\n  font-display: swap;\n}\n\n:root {\n  --brand-canvas: #ffffff;\n  --brand-surface: #ffffff;\n  --brand-ink: #061b31;\n  --brand-accent: #533afd;\n  --brand-border: #e5edf5;\n  --brand-cta-bg: #533afd;\n  --brand-cta-ink: #ffffff;\n\n  /* CSS Color 4 OKLCH equivalents */\n  --brand-canvas-oklch: oklch(1.000 0.0000 0.0);\n  --brand-surface-oklch: oklch(1.000 0.0000 0.0);\n  --brand-ink-oklch: oklch(0.219 0.0511 251.7);\n  --brand-accent-oklch: oklch(0.521 0.2679 277.4);\n\n  /* Typography */\n  --font-display: \"sohne-var\", system-ui, sans-serif;\n  --font-body: \"sohne-var\", system-ui, sans-serif;\n  --font-mono: \"SourceCodePro\", ui-monospace, monospace;\n\n  /* Radii & Spacing */\n  --radius-card: 6px;\n  --radius-button: 4px;\n  --space-xs: 8px;\n  --space-sm: 16px;\n  --space-md: 30px;\n  --space-lg: 40px;\n  --space-xl: 96px;\n\n  /* Elevation */\n  --shadow-inner: none;\n  --shadow-sm: rgba(23, 23, 23, 0.06) 0px 3px 6px 0px;\n  --shadow-md: rgba(0, 0, 0, 0.06) 0px 4px 24px 0px, rgba(0, 0, 0, 0.03) 0px 1px 2px 0px;\n  --shadow-card: none;\n  --shadow-cta: none;\n}\n",
+ "design_md": "# Stripe — Computed Design System Specification (`stripe.com`)\n\n> Extracted live via **Context.dev** (`brand.retrieve` + `web.extractStyleguide`, mode: `light`) and compiled to W3C DTCG 2025.10 + CSS Color 4 OKLCH.\n\n## 1. Brand Identity\n- **Brand:** Stripe (`stripe.com`)\n- **Summary:** Stripe is a financial services platform providing financial infrastructure and tools for businesses of all sizes. It helps companies accept and optimize payments online and in person, build flexible billing models...\n- **Primary Logo:** https://media.brand.dev/f61f9247-563f-4c87-8a96-bfef9238a35a.svg\n\n## 2. Semantic Color Tokens (Hex + CSS Color 4 OKLCH)\n| Role | Hex / Value | OKLCH |\n|---|---|---|\n| Canvas (`--brand-canvas`) | `#ffffff` | `oklch(1.000 0.0000 0.0)` |\n| Surface (`--brand-surface`) | `#ffffff` | `oklch(1.000 0.0000 0.0)` |\n| Primary Ink (`--brand-ink`) | `#061b31` | `oklch(0.219 0.0511 251.7)` |\n| Brand Accent (`--brand-accent`) | `#533afd` | `oklch(0.521 0.2679 277.4)` |\n| Primary CTA (`--brand-cta-bg`) | `#533afd` | `oklch(0.521 0.2679 277.4)` |\n| Primary CTA Ink (`--brand-cta-ink`) | `#ffffff` | `oklch(1.000 0.0000 0.0)` |\n| Hairline Border (`--brand-border`) | `#e5edf5` | — |\n\n## 3. WCAG 2.1 Contrast Verification (SC 1.4.3)\n| Pair | Tokens | Ratio | Grade |\n|---|---|---:|---|\n| Ink on Canvas | `#061b31` on `#ffffff` | **17.37:1** | **AAA** |\n| Ink on Card Surface | `#061b31` on `#ffffff` | **17.37:1** | **AAA** |\n| CTA Ink on CTA Bg | `#ffffff` on `#533afd` | **6.19:1** | **AA** |\n| Accent on Canvas | `#533afd` on `#ffffff` | **6.19:1** | **AA** |\n\n## 4. Computed Typography & Component Geometry\n- **Display Font:** `sohne-var` (font file extracted)\n- **Body Font:** `sohne-var` | **Mono Font:** `SourceCodePro`\n- **H1:** `48px` / weight `300` / line-height `55.2px` / tracking `-0.96px`\n- **Body:** `14px` / weight `300` / line-height `22.4px`\n- **Primary CTA:** radius `4px`, padding `15.5px 24px 16.5px`, shadow `none`\n- **Secondary CTA:** bg `#ffffff`, radius `4px`\n- **Card:** radius `6px`, padding `20px`, border `1px solid #e5edf5`, shadow `none`\n- **Spacing Scale:** `xs=8px`, `sm=16px`, `md=30px`, `lg=40px`, `xl=96px`\n",
+ "audit": {
+  "domain": "stripe.com",
+  "title": "Stripe",
+  "mode": "light",
+  "requested_mode": "auto",
+  "mode_enforced_by_site": false,
+  "logo_url": "https://media.brand.dev/f61f9247-563f-4c87-8a96-bfef9238a35a.svg",
+  "logo_mode": "light",
+  "logo_is_svg": true,
+  "slogan": "Financial infrastructure to grow your revenue.",
+  "description": "Stripe is a financial services platform providing financial infrastructure and tools for businesses of all sizes. It helps companies accept and optimize payments online and in person, build flexible billing models...",
+  "extract_latency_sec": 0,
+  "colors": {
+   "canvas": "#ffffff",
+   "canvas_oklch": "oklch(1.000 0.0000 0.0)",
+   "surface": "#ffffff",
+   "surface_oklch": "oklch(1.000 0.0000 0.0)",
+   "ink": "#061b31",
+   "ink_oklch": "oklch(0.219 0.0511 251.7)",
+   "raw_ink": "#000eff",
+   "ink_sanitized": true,
+   "ink_sanitize_reason": "High-chroma link ink (OKLCH C=0.31 > 0.14)",
+   "accent": "#533afd",
+   "accent_oklch": "oklch(0.521 0.2679 277.4)",
+   "accent_text_safe": "#533afd",
+   "border": "#e5edf5",
+   "cta_bg": "#533afd",
+   "cta_bg_oklch": "oklch(0.521 0.2679 277.4)",
+   "cta_ink": "#ffffff",
+   "cta_ink_oklch": "oklch(1.000 0.0000 0.0)",
+   "palette": [
+    {
+     "hex": "#533afd",
+     "name": "Meteor Shower",
+     "oklch": "oklch(0.521 0.2679 277.4)"
+    },
+    {
+     "hex": "#a494fc",
+     "name": "Cobalite",
+     "oklch": "oklch(0.724 0.1484 289.2)"
+    },
+    {
+     "hex": "#040404",
+     "name": "Armor Wash",
+     "oklch": "oklch(0.107 0.0000 0.0)"
+    }
+   ]
+  },
+  "typography": {
+   "display_font": "sohne-var",
+   "body_font": "sohne-var",
+   "mono_font": "SourceCodePro",
+   "display_font_loaded": true,
+   "emitted_font_faces": 2,
+   "h1": {
+    "size": "48px",
+    "weight": 300,
+    "line_height": "55.2px",
+    "letter_spacing": "-0.96px"
+   },
+   "body": {
+    "size": "14px",
+    "weight": 300,
+    "line_height": "22.4px",
+    "letter_spacing": "0px"
+   }
+  },
+  "geometry": {
+   "button_radius": "4px",
+   "button_padding": "15.5px 24px 16.5px",
+   "button_shadow": "none",
+   "card_radius": "6px",
+   "card_padding": "20px",
+   "card_shadow": "none",
+   "spacing": {
+    "xs": "8px",
+    "sm": "16px",
+    "md": "30px",
+    "lg": "40px",
+    "xl": "96px"
+   },
+   "shadows": {
+    "sm": "rgba(23, 23, 23, 0.06) 0px 3px 6px 0px",
+    "md": "rgba(0, 0, 0, 0.06) 0px 4px 24px 0px, rgba(0, 0, 0, 0.03) 0px 1px 2px 0px",
+    "lg": "rgba(50, 50, 93, 0.12) 0px 16px 32px 0px",
+    "xl": "none",
+    "inner": "none"
+   }
+  },
+  "wcag": [
+   {
+    "pair": "Ink on Canvas",
+    "fg": "#061b31",
+    "bg": "#ffffff",
+    "ratio": 17.37,
+    "grade": "AAA",
+    "wcag_aa": true,
+    "wcag_aa_large": true,
+    "wcag_aaa": true
+   },
+   {
+    "pair": "Ink on Card Surface",
+    "fg": "#061b31",
+    "bg": "#ffffff",
+    "ratio": 17.37,
+    "grade": "AAA",
+    "wcag_aa": true,
+    "wcag_aa_large": true,
+    "wcag_aaa": true
+   },
+   {
+    "pair": "CTA Ink on CTA Bg",
+    "fg": "#ffffff",
+    "bg": "#533afd",
+    "ratio": 6.19,
+    "grade": "AA",
+    "wcag_aa": true,
+    "wcag_aa_large": true,
+    "wcag_aaa": false
+   },
+   {
+    "pair": "Accent on Canvas",
+    "fg": "#533afd",
+    "bg": "#ffffff",
+    "ratio": 6.19,
+    "grade": "AA",
+    "wcag_aa": true,
+    "wcag_aa_large": true,
+    "wcag_aaa": false
+   }
+  ],
+  "empirical_metrics": {
+   "baseline_polarity": "light",
+   "baseline_delta_e_2000": {
+    "canvas": 0,
+    "surface": 1.62,
+    "ink": 3.92,
+    "accent": 3.47,
+    "cta_bg": 3.47
+   },
+   "baseline_mean_delta_e": 2.5,
+   "token_coverage_extracted": 8,
+   "token_coverage_total": 8,
+   "token_coverage_missing": [],
+   "skill_bytes": 1911,
+   "skill_est_tokens": 478,
+   "full_bundle_est_tokens": 3883,
+   "raw_context_json_bytes": 8844,
+   "raw_context_json_est_tokens": 2211,
+   "json_to_skill_compression_pct": 78.4
+  },
+  "anti_slop_rules": [
+   "NEVER force an unsolicited dark-mode neon theme; preserve the native light canvas #ffffff (OKLCH L=1.00).",
+   "NEVER use bubbly rounded-full or rounded-2xl AI-slop buttons — primary CTAs use crisp 4px geometry.",
+   "NEVER render display headings at default 0px tracking or generic bold 700 — H1 uses weight 300 and tight tracking (-0.96px).",
+   "Keep the violet/purple brand accent pinned strictly to exact #533afd — never substitute generic Tailwind indigo-500 (#6366f1) or neon gradients."
+  ],
+  "font_faces": [
+   {
+    "family": "sohne-var",
+    "url": "https://media.brand.dev/fonts/2228fee8f2931671a4690c35ec3a6746216f8d7fba4f51adc91f9b58a6b28f89.woff2",
+    "proxy_url": "/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2F2228fee8f2931671a4690c35ec3a6746216f8d7fba4f51adc91f9b58a6b28f89.woff2",
+    "format": "woff2",
+    "weight": "1 1000",
+    "style": "normal"
+   },
+   {
+    "family": "SourceCodePro",
+    "url": "https://media.brand.dev/fonts/df3dde8b3f5a6e70697c24c32e0c03885fc69952e2371b45a80d5c2ae8a30ffc.woff2",
+    "proxy_url": "/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2Fdf3dde8b3f5a6e70697c24c32e0c03885fc69952e2371b45a80d5c2ae8a30ffc.woff2",
+    "format": "woff2",
+    "weight": "500",
+    "style": "normal"
+   }
+  ]
+ }
+}

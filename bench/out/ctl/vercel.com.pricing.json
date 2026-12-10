@@ -1,0 +1,20 @@
+{
+ "url": "https://vercel.com/pricing",
+ "heading_font": "GeistSans",
+ "body_font": "GeistSans",
+ "h1_px": 64,
+ "button_radius": 6,
+ "card_radius": 2,
+ "n_buttons": 7,
+ "n_cards": 3,
+ "height": 2700,
+ "title": "Vercel Pricing: Hobby, Pro, and Enterprise plans",
+ "ground": [
+  0,
+  0,
+  0
+ ],
+ "ground_share": 0.83,
+ "chromatic_share": 0,
+ "chromatic": []
+}

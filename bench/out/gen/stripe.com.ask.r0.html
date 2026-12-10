@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing &amp; fees | Stripe</title>
+<style>
+  :root{
+    --blurple:#635bff;
+    --blurple-dark:#0a2540;
+    --navy:#0a2540;
+    --slate:#425466;
+    --slate-light:#697386;
+    --bg-soft:#f6f9fc;
+    --border:#e3e8ee;
+    --cyan:#00d4ff;
+    --radius:8px;
+    --shadow:0 50px 100px -20px rgba(50,50,93,.25),0 30px 60px -30px rgba(0,0,0,.3);
+    --shadow-sm:0 13px 27px -5px rgba(50,50,93,.25),0 8px 16px -8px rgba(0,0,0,.3);
+    --font:"sohne-var","Sohne","Helvetica Neue",Helvetica,Arial,system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"SFMono-Regular",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  body{font-family:var(--font);color:var(--slate);background:#fff;font-size:17px;line-height:1.6;font-feature-settings:"ss01"}
+  a{color:inherit;text-decoration:none}
+  .container{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px 9px 18px;border-radius:999px;font-weight:500;font-size:15px;line-height:1.3;cursor:pointer;border:0;transition:background .15s ease,color .15s ease,opacity .15s ease;white-space:nowrap;font-family:inherit}
+  .btn .arrow{display:inline-block;width:10px;height:10px;position:relative;top:0}
+  .btn .arrow svg{display:block;fill:none;stroke:currentColor;stroke-width:2}
+  .btn .arrow .line{opacity:0;transition:opacity .15s ease}
+  .btn .arrow .head{transition:transform .15s ease}
+  .btn:hover .arrow .line{opacity:1}
+  .btn:hover .arrow .head{transform:translateX(3px)}
+  .btn-primary{background:var(--blurple);color:#fff}
+  .btn-primary:hover{background:var(--navy)}
+  .btn-light{background:rgba(255,255,255,.2);color:#fff}
+  .btn-light:hover{background:rgba(255,255,255,.3)}
+  .btn-dark{background:var(--navy);color:#fff}
+  .btn-dark:hover{background:var(--blurple)}
+  .btn-ghost{background:transparent;color:var(--blurple);padding-left:0}
+  .btn-ghost:hover{color:var(--navy)}
+  .btn-block{width:100%;justify-content:center}
+
+  /* Nav */
+  header.nav{position:absolute;top:0;left:0;right:0;z-index:10}
+  .nav-inner{display:flex;align-items:center;height:76px;gap:32px}
+  .logo{display:flex;align-items:center;color:#fff}
+  .logo svg{height:30px;width:auto}
+  .nav-links{display:flex;gap:4px;list-style:none;flex:1}
+  .nav-links a{color:#fff;font-weight:500;font-size:15px;padding:10px 14px;border-radius:6px;transition:opacity .15s}
+  .nav-links a:hover{opacity:.65}
+  .nav-links a[aria-current]{opacity:1}
+  .nav-actions{display:flex;align-items:center;gap:8px}
+  .nav-actions .signin{color:#fff;font-weight:500;font-size:15px;padding:9px 12px}
+  .nav-actions .signin:hover{opacity:.65}
+
+  /* Hero with Stripe-style skewed gradient */
+  .hero{position:relative;overflow:hidden;padding:180px 0 150px;color:#fff}
+  .hero-bg{position:absolute;inset:0 0 0 0;transform:skewY(-8deg);transform-origin:0 100%;top:-200px;
+    background:
+      radial-gradient(60% 80% at 15% 25%, #a960ee 0%, rgba(169,96,238,0) 70%),
+      radial-gradient(50% 70% at 80% 10%, #ff333d 0%, rgba(255,51,61,0) 70%),
+      radial-gradient(55% 65% at 95% 70%, #ffcb57 0%, rgba(255,203,87,0) 70%),
+      radial-gradient(60% 80% at 55% 85%, #90e0ff 0%, rgba(144,224,255,0) 70%),
+      linear-gradient(120deg,#7a73ff 0%,#a960ee 35%,#ff6a8b 65%,#ffba27 100%);
+    background-color:#635bff}
+  .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0) 60%,rgba(255,255,255,.08))}
+  .hero .container{position:relative}
+  .eyebrow{font-weight:500;font-size:17px;color:var(--blurple);margin-bottom:12px}
+  .hero .eyebrow{color:#fff;opacity:.9}
+  .hero h1{font-size:clamp(44px,7vw,88px);line-height:1.02;letter-spacing:-.04em;font-weight:500;max-width:780px;color:var(--navy);mix-blend-mode:color-burn}
+  .hero h1 span{display:block}
+  .hero p.lead{font-size:20px;line-height:1.55;max-width:540px;margin:28px 0 32px;color:var(--navy)}
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-ctas .btn-ghost{color:var(--navy)}
+  .hero-ctas .btn-ghost:hover{opacity:.7}
+
+  /* Pricing */
+  .pricing{position:relative;margin-top:-40px;padding-bottom:96px}
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+  .tier{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:36px 32px 32px;display:flex;flex-direction:column;position:relative;border:1px solid rgba(0,0,0,.02)}
+  .tier.featured{box-shadow:var(--shadow);border-top:4px solid var(--blurple);padding-top:32px}
+  .badge{position:absolute;top:24px;right:24px;background:#efeefe;color:var(--blurple);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+  .tier h3{font-size:22px;font-weight:500;color:var(--navy);letter-spacing:-.01em}
+  .tier .desc{font-size:15px;margin:8px 0 24px;min-height:48px}
+  .price{display:flex;align-items:baseline;gap:6px;color:var(--navy);margin-bottom:4px}
+  .price .amount{font-size:44px;font-weight:500;letter-spacing:-.03em;line-height:1.1}
+  .price .unit{font-size:15px;color:var(--slate)}
+  .price-note{font-size:14px;color:var(--slate-light);margin-bottom:24px}
+  .tier .btn{margin-bottom:28px}
+  .features{list-style:none;border-top:1px solid var(--border);padding-top:24px;display:grid;gap:12px;font-size:15px}
+  .features li{display:flex;gap:12px;align-items:flex-start;line-height:1.45}
+  .features li::before{content:"";flex:0 0 16px;height:16px;margin-top:2px;border-radius:50%;
+    background:var(--blurple) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-4.9' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+  .features .heading{font-weight:600;color:var(--navy);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+  .features .heading::before{display:none}
+
+  .fine{margin-top:32px;text-align:center;font-size:14px;color:var(--slate-light)}
+  .fine a{color:var(--blurple);font-weight:500}
+
+  /* Strip */
+  .strip{background:var(--bg-soft);padding:88px 0}
+  .strip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+  .strip-item{border-left:1px solid #adbdcc;padding-left:16px}
+  .strip-item h4{color:var(--navy);font-size:15px;font-weight:600;margin-bottom:6px;position:relative}
+  .strip-item h4::before{content:"";position:absolute;left:-17px;top:3px;height:16px;width:1px;background:var(--blurple)}
+  .strip-item p{font-size:15px}
+  .section-title{color:var(--navy);font-size:clamp(30px,4vw,38px);line-height:1.2;letter-spacing:-.02em;font-weight:500;max-width:640px;margin-bottom:48px}
+
+  /* FAQ */
+  .faq{padding:96px 0}
+  .faq-grid{display:grid;grid-template-columns:1fr 2fr;gap:64px}
+  .faq-list{border-top:1px solid var(--border)}
+  details{border-bottom:1px solid var(--border)}
+  summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0;color:var(--navy);font-weight:500;font-size:17px;position:relative}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"";position:absolute;right:8px;top:50%;width:9px;height:9px;border-right:2px solid var(--blurple);border-bottom:2px solid var(--blurple);transform:translateY(-70%) rotate(45deg);transition:transform .2s ease}
+  details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+  summary:hover{color:var(--blurple)}
+  details p{padding:0 40px 24px 0;font-size:16px}
+
+  /* CTA */
+  .cta{background:var(--navy);color:#adbdcc;padding:96px 0;position:relative;overflow:hidden}
+  .cta-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:64px;align-items:center}
+  .cta h2{color:#fff;font-size:clamp(30px,4vw,38px);line-height:1.2;letter-spacing:-.02em;font-weight:500;margin-bottom:16px}
+  .cta .btn-ghost{color:var(--cyan)}
+  .cta .btn-ghost:hover{color:#fff}
+  .cta .btn-primary{background:var(--cyan);color:var(--navy)}
+  .cta .btn-primary:hover{background:#fff}
+  .code{background:#1a3a5c;border-radius:var(--radius);padding:24px;font-family:var(--mono);font-size:13px;line-height:1.8;color:#c4f0ff;box-shadow:0 30px 60px -12px rgba(0,0,0,.5)}
+  .code .k{color:#ff8ce0}.code .s{color:#ffd848}.code .c{color:#6b8aa8}
+
+  /* Footer */
+  footer{background:var(--bg-soft);padding:72px 0 48px;font-size:14px}
+  .foot-grid{display:grid;grid-template-columns:1.2fr repeat(4,1fr);gap:32px}
+  .foot-grid h5{color:var(--navy);font-size:14px;font-weight:600;margin-bottom:14px}
+  .foot-grid ul{list-style:none;display:grid;gap:10px}
+  .foot-grid a{color:var(--slate)}
+  .foot-grid a:hover{color:var(--navy)}
+  .foot-logo{color:var(--navy)}
+  .foot-logo svg{height:26px;width:auto}
+  .foot-meta{margin-top:16px;color:var(--slate-light)}
+  .foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;border-top:1px solid var(--border);margin-top:56px;padding-top:24px;color:var(--slate-light)}
+  .foot-bottom a:hover{color:var(--navy)}
+
+  @media (max-width:960px){
+    .nav-links{display:none}
+    .nav-inner{justify-content:space-between}
+    .tiers{grid-template-columns:1fr;max-width:520px;margin:0 auto}
+    .strip-grid{grid-template-columns:repeat(2,1fr)}
+    .faq-grid,.cta-grid{grid-template-columns:1fr;gap:32px}
+    .foot-grid{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:540px){
+    .hero{padding:140px 0 120px}
+    .strip-grid,.foot-grid{grid-template-columns:1fr}
+    .nav-actions .signin{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="logo" href="#" aria-label="Stripe home">
+      <svg viewBox="0 0 60 25" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M59.64 14.28h-8.06c.19 1.93 1.6 2.55 3.2 2.55 1.64 0 2.96-.37 4.05-.95v3.32a8.33 8.33 0 0 1-4.56 1.1c-4.01 0-6.83-2.5-6.83-7.48 0-4.19 2.39-7.52 6.3-7.52 3.92 0 5.96 3.28 5.96 7.5 0 .4-.04 1.26-.06 1.48zm-5.92-5.62c-1.03 0-2.17.73-2.17 2.58h4.25c0-1.85-1.07-2.58-2.08-2.58zM40.95 20.3c-1.44 0-2.32-.6-2.9-1.04l-.02 4.63-4.12.87V5.57h3.76l.08 1.02a4.7 4.7 0 0 1 3.23-1.29c2.9 0 5.62 2.6 5.62 7.4 0 5.23-2.7 7.6-5.65 7.6zM40 8.95c-.95 0-1.54.34-1.97.81l.02 6.12c.4.44.98.78 1.95.78 1.52 0 2.54-1.65 2.54-3.87 0-2.15-1.04-3.84-2.54-3.84zM28.24 5.57h4.13v14.44h-4.13V5.57zm0-4.7L32.37 0v3.36l-4.13.88V.88zm-4.32 9.35v9.79H19.8V5.57h3.7l.12 1.22c1-1.77 3.07-1.41 3.62-1.22v3.79c-.52-.17-2.29-.43-3.32.86zm-8.55 4.72c0 2.43 2.6 1.68 3.12 1.46v3.36c-.55.3-1.54.54-2.89.54a4.15 4.15 0 0 1-4.27-4.24l.01-13.17 4.02-.86v3.54h3.14V9.1h-3.13v5.85zm-4.91.7c0 2.97-2.31 4.66-5.73 4.66a11.2 11.2 0 0 1-4.46-.93v-3.93c1.38.75 3.1 1.31 4.46 1.31.92 0 1.53-.24 1.53-1C6.26 13.77 0 14.51 0 9.95 0 7.04 2.28 5.3 5.62 5.3c1.36 0 2.72.2 4.09.75v3.88a9.23 9.23 0 0 0-4.1-1.06c-.86 0-1.44.25-1.44.9 0 1.85 6.29.97 6.29 5.88z"/></svg>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#">Products</a></li>
+      <li><a href="#">Solutions</a></li>
+      <li><a href="#">Developers</a></li>
+      <li><a href="#">Resources</a></li>
+      <li><a href="#" aria-current="page">Pricing</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="signin" href="#">Sign in</a>
+      <a class="btn btn-light" href="#">Contact sales
+        <span class="arrow"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path class="line" d="M0 5h7"/><path class="head" d="M1 1l4 4-4 4"/></svg></span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="container">
+    <p class="eyebrow">Pricing</p>
+    <h1><span>Pricing built for</span><span>businesses of all sizes</span></h1>
+    <p class="lead">Get started with simple pay-as-you-go pricing. There are no setup fees, monthly fees or hidden costs. Or design a custom package for your business at scale.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-dark" href="#">Start now
+        <span class="arrow"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path class="line" d="M0 5h7"/><path class="head" d="M1 1l4 4-4 4"/></svg></span>
+      </a>
+      <a class="btn btn-ghost" href="#">Contact sales
+        <span class="arrow"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path class="line" d="M0 5h7"/><path class="head" d="M1 1l4 4-4 4"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="tiers">
+
+      <article class="tier">
+        <h3>Standard</h3>
+        <p class="desc">Access a complete payments platform with simple, pay-as-you-go pricing.</p>
+        <div class="price"><span class="amount">X.X% + XX¢</span></div>
+        <p class="price-note">per successful card transaction</p>
+        <a class="btn btn-primary btn-block" href="#">Get started
+          <span class="arrow"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path class="line" d="M0 5h7"/><path class="head" d="M1 1l4 4-4 4"/></svg></span>
+        </a>
+        <ul class="features">
+          <li class="heading">Includes</li>
+          <li>Cards, wallets and 100+ local payment methods</li>
+          <li>Prebuilt checkout and embeddable payment UI</li>
+          <li>Built-in fraud prevention with machine learning</li>
+          <li>Payouts to your bank account on a rolling basis</li>
+          <li>Dashboard reporting and real-time analytics</li>
+        </ul>
+      </article>
+
+      <article class="tier featured">
+        <span class="badge">Popular</span>
+        <h3>Plus</h3>
+        <p class="desc">Add billing, invoicing and tax tools to scale recurring revenue.</p>
+        <div class="price"><span class="amount">$XX</span><span class="unit">/ month</span></div>
+        <p class="price-note">plus standard transaction fees</p>
+        <a class="btn btn-primary btn-block" href="#">Start free trial
+          <span class="arrow"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path class="line" d="M0 5h7"/><path class="head" d="M1 1l4 4-4 4"/></svg></span>
+        </a>
+        <ul class="features">
+          <li class="heading">Everything in Standard, plus</li>
+          <li>Subscriptions, usage-based and tiered billing</li>
+          <li>Hosted invoices and a customer billing portal</li>
+          <li>Automatic sales tax, VAT and GST calculation</li>
+          <li>Smart retries to recover failed payments</li>
+          <li>Revenue recognition and accounting exports</li>
+          <li>Priority email and chat support</li>
+        </ul>
+      </article>
+
+      <article class="tier">
+        <h3>Custom</h3>
+        <p class="desc">Design a custom package for large volumes or unique business models.</p>
+        <div class="price"><span class="amount">Let's talk</span></div>
+        <p class="price-note">volume discounts and multi-product pricing</p>
+        <a class="btn btn-dark btn-block" href="#">Contact sales
+          <span class="arrow"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path class="line" d="M0 5h7"/><path class="head" d="M1 1l4 4-4 4"/></svg></span>
+        </a>
+        <ul class="features">
+          <li class="heading">Everything in Plus, plus</li>
+          <li>Interchange-plus and volume-based pricing</li>
+          <li>Country-specific rates and multi-currency settlement</li>
+          <li>Dedicated account management and solutions architects</li>
+          <li>Custom contracts, SLAs and uptime guarantees</li>
+          <li>Migration support and integration reviews</li>
+        </ul>
+      </article>
+
+    </div>
+    <p class="fine">Prices shown are placeholders. Additional fees may apply for international cards and currency conversion. <a href="#">See all fees &rarr;</a></p>
+  </div>
+</section>
+
+<section class="strip">
+  <div class="container">
+    <h2 class="section-title">No setup fees, no monthly minimums. Pay only for what you use.</h2>
+    <div class="strip-grid">
+      <div class="strip-item">
+        <h4>No hidden fees</h4>
+        <p>Transparent per-transaction pricing with no setup, monthly or cancellation charges.</p>
+      </div>
+      <div class="strip-item">
+        <h4>Global by default</h4>
+        <p>Accept payments in 135+ currencies and pay out to bank accounts around the world.</p>
+      </div>
+      <div class="strip-item">
+        <h4>99.999% uptime</h4>
+        <p>Reliable infrastructure that scales automatically during your busiest moments.</p>
+      </div>
+      <div class="strip-item">
+        <h4>Volume discounts</h4>
+        <p>Businesses with large volumes or unique models can get custom pricing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="container faq-grid">
+    <div>
+      <p class="eyebrow">FAQ</p>
+      <h2 class="section-title" style="margin-bottom:16px">Questions? Answers.</h2>
+      <p>Can't find what you're looking for? <a href="#" style="color:var(--blurple);font-weight:500">Contact our sales team &rarr;</a></p>
+    </div>
+    <div class="faq-list">
+      <details open>
+        <summary>Are there any setup or monthly fees?</summary>
+        <p>No. On the Standard plan you only pay per successful transaction. There are no setup fees, monthly fees or charges for failed payments.</p>
+      </details>
+      <details>
+        <summary>How quickly will I receive my payouts?</summary>
+        <p>Payouts are sent to your bank account on a rolling basis, typically within two business days. Instant payouts are available for an additional placeholder fee.</p>
+      </details>
+      <details>
+        <summary>Can I switch plans later?</summary>
+        <p>Yes. You can upgrade, downgrade or add products at any time from your Dashboard. Changes take effect at the start of your next billing period.</p>
+      </details>
+      <details>
+        <summary>Do you offer discounts for high volumes?</summary>
+        <p>Yes. If you process large volumes or have a unique business model, contact sales to design a custom package with volume or interchange-plus pricing.</p>
+      </details>
+      <details>
+        <summary>What happens if a customer disputes a payment?</summary>
+        <p>We notify you right away and help you respond with evidence. A placeholder dispute fee applies, which is refunded if the dispute is resolved in your favor.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container cta-grid">
+    <div>
+      <h2>Ready to get started?</h2>
+      <p style="margin-bottom:28px;font-size:18px">Create an account instantly and begin accepting payments. You can also contact us to design a custom package for your business.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#">Start now
+          <span class="arrow"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path class="line" d="M0 5h7"/><path class="head" d="M1 1l4 4-4 4"/></svg></span>
+        </a>
+        <a class="btn btn-ghost" href="#">Contact sales
+          <span class="arrow"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path class="line" d="M0 5h7"/><path class="head" d="M1 1l4 4-4 4"/></svg></span>
+        </a>
+      </div>
+    </div>
+    <div class="code" aria-hidden="true">
+      <div><span class="c">// Create a payment in a few lines</span></div>
+      <div><span class="k">const</span> stripe = require(<span class="s">'stripe'</span>)(<span class="s">'sk_test_...'</span>);</div>
+      <div>&nbsp;</div>
+      <div><span class="k">await</span> stripe.paymentIntents.create({</div>
+      <div>&nbsp;&nbsp;amount: <span class="s">2000</span>,</div>
+      <div>&nbsp;&nbsp;currency: <span class="s">'usd'</span>,</div>
+      <div>&nbsp;&nbsp;automatic_payment_methods: { enabled: <span class="k">true</span> },</div>
+      <div>});</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a class="foot-logo" href="#" aria-label="Stripe home">
+          <svg viewBox="0 0 60 25" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M59.64 14.28h-8.06c.19 1.930 1.6 2.55 3.2 2.55 1.64 0 2.96-.37 4.05-.95v3.32a8.33 8.33 0 0 1-4.56 1.1c-4.01 0-6.830-2.5-6.83-7.48 0-4.19 2.39-7.52 6.3-7.52 3.92 0 5.96 3.28 5.96 7.5 0 .4-.04 1.26-.06 1.48zm-5.92-5.62c-1.03 0-2.17.73-2.17 2.58h4.25c0-1.85-1.07-2.58-2.08-2.58zM40.95 20.3c-1.44 0-2.32-.6-2.9-1.04l-.02 4.63-4.12.87V5.57h3.76l.08 1.02a4.7 4.7 0 0 1 3.23-1.29c2.9 0 5.62 2.6 5.62 7.4 0 5.23-2.7 7.6-5.65 7.6zM40 8.95c-.95 0-1.54.34-1.97.81l.02 6.12c.4.44.98.78 1.950.78 1.52 0 2.54-1.65 2.54-3.87 0-2.15-1.04-3.84-2.54-3.84zM28.24 5.57h4.13v14.44h-4.13V5.57zm0-4.7L32.37 0v3.36l-4.13.88V.88zm-4.32 9.35v9.79H19.8V5.57h3.7l.12 1.22c1-1.77 3.07-1.41 3.62-1.22v3.79c-.52-.17-2.29-.43-3.32.86zm-8.55 4.72c0 2.43 2.6 1.68 3.12 1.46v3.36c-.55.3-1.54.54-2.89.54a4.15 4.15 0 0 1-4.27-4.24l.01-13.17 4.02-.86v3.54h3.14V9.1h-3.13v5.85zm-4.91.7c0 2.97-2.31 4.66-5.73 4.66a11.2 11.2 0 0 1-4.46-.93v-3.93c1.38.75 3.1 1.31 4.46 1.31.92 0 1.53-.24 1.53-1C6.26 13.770 0 14.51 0 9.95 0 7.04 2.28 5.3 5.62 5.3c1.36 0 2.72.2 4.09.75v3.88a9.230 9.230 0 0 0-4.1-1.06c-.86 0-1.44.25-1.44.9 0 1.85 6.29.97 6.29 5.88z"/></svg>
+        </a>
+        <p class="foot-meta">&copy; 2026 Stripe, Inc.</p>
+      </div>
+      <div>
+        <h5>Products</h5>
+        <ul>
+          <li><a href="#">Payments</a></li>
+          <li><a href="#">Billing</a></li>
+          <li><a href="#">Connect</a></li>
+          <li><a href="#">Radar</a></li>
+          <li><a href="#">Tax</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Developers</h5>
+        <ul>
+          <li><a href="#">Documentation</a></li>
+          <li><a href="#">API reference</a></li>
+          <li><a href="#">API status</a></li>
+          <li><a href="#">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Customers</a></li>
+          <li><a href="#">Jobs</a></li>
+          <li><a href="#">Newsroom</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Support</h5>
+        <ul>
+          <li><a href="#">Help center</a></li>
+          <li><a href="#">Contact sales</a></li>
+          <li><a href="#">Pricing</a></li>
+          <li><a href="#">Partners</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>United States (English)</span>
+      <span><a href="#">Privacy &amp; terms</a> &nbsp;·&nbsp; <a href="#">Cookie settings</a> &nbsp;·&nbsp; <a href="#">Sitemap</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

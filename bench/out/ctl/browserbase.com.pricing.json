@@ -1,0 +1,30 @@
+{
+ "url": "https://www.browserbase.com/pricing",
+ "heading_font": "",
+ "body_font": "",
+ "h1_px": 0,
+ "button_radius": null,
+ "card_radius": null,
+ "n_buttons": 0,
+ "n_cards": 0,
+ "height": 900,
+ "title": "Browserbase Pricing: Free, $20, $99, or Custom | Browserbase",
+ "ground": [
+  0.983,
+  -0.001,
+  -0.003
+ ],
+ "ground_share": 0.869,
+ "chromatic_share": 0.007,
+ "chromatic": [
+  {
+   "w": 0.002,
+   "lab": [
+    0.924,
+    -0.061,
+    -0.008
+   ],
+   "hex": "#b8f4ed"
+  }
+ ]
+}

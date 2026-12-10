@@ -1,0 +1,57 @@
+{
+ "url": "https://notion.com",
+ "heading_font": "Die Grotesk",
+ "body_font": "Die Grotesk",
+ "h1_px": 80,
+ "button_radius": 999,
+ "card_radius": 16,
+ "n_buttons": 5,
+ "n_cards": 4,
+ "height": 2700,
+ "title": "A shared brain for your team and agents | Notion",
+ "ground": [
+  0.999,
+  0,
+  0
+ ],
+ "ground_share": 0.86,
+ "chromatic_share": 0.049,
+ "chromatic": [
+  {
+   "w": 0.025,
+   "lab": [
+    0.512,
+    -0.075,
+    0.043
+   ],
+   "hex": "#3f744c"
+  },
+  {
+   "w": 0.012,
+   "lab": [
+    0.622,
+    -0.093,
+    0.025
+   ],
+   "hex": "#469978"
+  },
+  {
+   "w": 0.007,
+   "lab": [
+    0.423,
+    -0.056,
+    0.02
+   ],
+   "hex": "#2e5843"
+  },
+  {
+   "w": 0.003,
+   "lab": [
+    0.768,
+    -0.069,
+    0.015
+   ],
+   "hex": "#87c3ab"
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "url": "https://posthog.com/pricing",
+ "heading_font": "RoundHog",
+ "body_font": "RoundHog",
+ "h1_px": 60,
+ "button_radius": 6,
+ "card_radius": 6,
+ "n_buttons": 12,
+ "n_cards": 8,
+ "height": 900,
+ "title": "PostHog pricing – Start free, scale when you need",
+ "ground": [
+  0.872,
+  -0.015,
+  0.024
+ ],
+ "ground_share": 0.386,
+ "chromatic_share": 0.225,
+ "chromatic": [
+  {
+   "w": 0.199,
+   "lab": [
+    0.701,
+    -0.051,
+    0.069
+   ],
+   "hex": "#91a96e"
+  },
+  {
+   "w": 0.012,
+   "lab": [
+    0.843,
+    -0.035,
+    0.067
+   ],
+   "hex": "#c7d39b"
+  },
+  {
+   "w": 0.006,
+   "lab": [
+    0.748,
+    0.049,
+    0.141
+   ],
+   "hex": "#e89b29"
+  },
+  {
+   "w": 0.005,
+   "lab": [
+    0.592,
+    -0.051,
+    0.067
+   ],
+   "hex": "#70874f"
+  }
+ ]
+}

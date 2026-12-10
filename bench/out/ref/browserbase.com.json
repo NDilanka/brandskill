@@ -1,0 +1,48 @@
+{
+ "url": "https://browserbase.com",
+ "heading_font": "gtPlanar",
+ "body_font": "plain",
+ "h1_px": 45,
+ "button_radius": 99,
+ "card_radius": 0,
+ "n_buttons": 3,
+ "n_cards": 10,
+ "height": 2700,
+ "title": "Browserbase",
+ "ground": [
+  0.995,
+  0,
+  0
+ ],
+ "ground_share": 0.598,
+ "chromatic_share": 0.019,
+ "chromatic": [
+  {
+   "w": 0.008,
+   "lab": [
+    0.663,
+    0.182,
+    0.131
+   ],
+   "hex": "#fe490b"
+  },
+  {
+   "w": 0.004,
+   "lab": [
+    0.834,
+    -0.069,
+    0.159
+   ],
+   "hex": "#cad430"
+  },
+  {
+   "w": 0.002,
+   "lab": [
+    0.745,
+    -0.17,
+    0.098
+   ],
+   "hex": "#23cd64"
+  }
+ ]
+}

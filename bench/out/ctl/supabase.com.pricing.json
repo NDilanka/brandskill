@@ -1,0 +1,30 @@
+{
+ "url": "https://supabase.com/pricing",
+ "heading_font": "Manrope",
+ "body_font": "Inter",
+ "h1_px": 46,
+ "button_radius": 8.86154,
+ "card_radius": 16,
+ "n_buttons": 16,
+ "n_cards": 2,
+ "height": 2700,
+ "title": "Pricing & Fees | Supabase",
+ "ground": [
+  0.205,
+  -0.003,
+  0.001
+ ],
+ "ground_share": 0.928,
+ "chromatic_share": 0.003,
+ "chromatic": [
+  {
+   "w": 0.003,
+   "lab": [
+    0.442,
+    -0.097,
+    0.043
+   ],
+   "hex": "#026439"
+  }
+ ]
+}

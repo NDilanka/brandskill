@@ -1,0 +1,20 @@
+{
+ "url": "https://vercel.com",
+ "heading_font": "GeistSans",
+ "body_font": "GeistSans",
+ "h1_px": 64,
+ "button_radius": 6,
+ "card_radius": null,
+ "n_buttons": 7,
+ "n_cards": 0,
+ "height": 2700,
+ "title": "Agentic Infrastructure - Vercel",
+ "ground": [
+  0,
+  0,
+  0
+ ],
+ "ground_share": 0.627,
+ "chromatic_share": 0.004,
+ "chromatic": []
+}

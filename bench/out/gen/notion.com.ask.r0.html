@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing – Notion</title>
+<style>
+  :root {
+    --text: #191918;
+    --text-2: #5d5d5b;
+    --text-3: #9b9a97;
+    --bg: #ffffff;
+    --bg-soft: #f6f5f4;
+    --border: rgba(0,0,0,0.09);
+    --blue: #0075de;
+    --blue-hover: #005bab;
+    --blue-soft: #f2f9ff;
+    --radius: 12px;
+    --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol";
+    --serif: "Lyon-Text", Georgia, "Times New Roman", serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-font-smoothing: antialiased; }
+  body { font-family: var(--font); color: var(--text); background: var(--bg); line-height: 1.5; font-size: 16px; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  header.nav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,0.92); backdrop-filter: saturate(180%) blur(12px); border-bottom: 1px solid transparent; }
+  .nav-inner { display: flex; align-items: center; height: 64px; gap: 28px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; letter-spacing: -0.01em; }
+  .logo-mark { width: 30px; height: 30px; border: 2.2px solid var(--text); border-radius: 6px; display: grid; place-items: center; font-family: var(--serif); font-weight: 700; font-size: 19px; background: #fff; box-shadow: 2px 2px 0 var(--text); }
+  .nav-links { display: flex; gap: 4px; flex: 1; }
+  .nav-links a { font-size: 15px; font-weight: 500; padding: 6px 10px; border-radius: 8px; color: var(--text); }
+  .nav-links a:hover { background: var(--bg-soft); }
+  .nav-links a.active { color: var(--text); }
+  .nav-right { display: flex; align-items: center; gap: 8px; }
+  .nav-right a.link { font-size: 15px; font-weight: 500; padding: 6px 10px; border-radius: 8px; }
+  .nav-right a.link:hover { background: var(--bg-soft); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; font-family: inherit; font-weight: 500; font-size: 15px; line-height: 1; padding: 10px 16px; border-radius: 8px; border: 1px solid transparent; cursor: pointer; transition: background .15s, border-color .15s; white-space: nowrap; }
+  .btn-primary { background: var(--blue); color: #fff; }
+  .btn-primary:hover { background: var(--blue-hover); }
+  .btn-dark { background: var(--text); color: #fff; }
+  .btn-dark:hover { background: #000; }
+  .btn-ghost { background: #fff; color: var(--text); border-color: var(--border); }
+  .btn-ghost:hover { background: var(--bg-soft); }
+  .btn-soft { background: var(--blue-soft); color: var(--blue); }
+  .btn-soft:hover { background: #e0f0ff; }
+  .btn-sm { padding: 8px 12px; font-size: 14px; }
+
+  /* Hero */
+  .hero { text-align: center; padding: 88px 0 48px; }
+  .hero h1 { font-size: clamp(40px, 6vw, 64px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.05; max-width: 760px; margin: 0 auto; }
+  .hero p { font-size: 20px; color: var(--text-2); max-width: 600px; margin: 20px auto 0; letter-spacing: -0.005em; }
+  .toggle { display: inline-flex; margin-top: 36px; background: var(--bg-soft); border-radius: 10px; padding: 4px; gap: 2px; font-size: 14px; font-weight: 500; }
+  .toggle span { padding: 7px 14px; border-radius: 7px; color: var(--text-2); }
+  .toggle span.on { background: #fff; color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,0.08), 0 0 0 1px rgba(0,0,0,0.04); }
+  .toggle .save { color: var(--blue); font-weight: 600; margin-left: 4px; }
+
+  /* Doodle */
+  .doodles { display: flex; justify-content: center; gap: 18px; margin: 40px auto 0; }
+  .doodles svg { width: 64px; height: 64px; }
+
+  /* Pricing */
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 24px 0 96px; }
+  .plan { border: 1px solid var(--border); border-radius: var(--radius); padding: 28px 24px 32px; display: flex; flex-direction: column; background: #fff; position: relative; }
+  .plan.featured { border: 1.5px solid var(--blue); box-shadow: 0 12px 32px -12px rgba(0,117,222,0.25); }
+  .badge { position: absolute; top: 24px; right: 24px; font-size: 12px; font-weight: 600; color: var(--blue); background: var(--blue-soft); padding: 3px 8px; border-radius: 999px; }
+  .plan h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.015em; }
+  .plan .desc { color: var(--text-2); font-size: 15px; margin-top: 6px; min-height: 45px; }
+  .price { display: flex; align-items: baseline; gap: 6px; margin: 24px 0 4px; }
+  .price .amt { font-size: 40px; font-weight: 700; letter-spacing: -0.03em; }
+  .price .per { font-size: 14px; color: var(--text-2); line-height: 1.3; }
+  .billing { font-size: 13px; color: var(--text-3); margin-bottom: 20px; min-height: 20px; }
+  .plan .btn { width: 100%; padding: 12px 16px; }
+  .features { list-style: none; margin-top: 28px; border-top: 1px solid var(--border); padding-top: 20px; }
+  .features .lead { font-size: 13px; font-weight: 600; color: var(--text-2); margin-bottom: 12px; }
+  .features li { display: flex; gap: 10px; font-size: 15px; padding: 5px 0; color: var(--text); }
+  .features li svg { flex: none; width: 16px; height: 16px; margin-top: 4px; color: var(--text); }
+
+  /* Band */
+  .band { background: var(--bg-soft); border-radius: 20px; padding: 48px; display: flex; align-items: center; justify-content: space-between; gap: 32px; margin-bottom: 96px; }
+  .band h2 { font-size: 28px; letter-spacing: -0.02em; line-height: 1.2; }
+  .band p { color: var(--text-2); margin-top: 8px; }
+
+  /* FAQ */
+  .faq { display: grid; grid-template-columns: 1fr 2fr; gap: 48px; padding-bottom: 112px; }
+  .faq h2 { font-size: 40px; letter-spacing: -0.03em; line-height: 1.1; font-weight: 700; }
+  .faq-list details { border-bottom: 1px solid var(--border); padding: 20px 0; }
+  .faq-list details:first-child { border-top: 1px solid var(--border); }
+  .faq-list summary { list-style: none; cursor: pointer; font-weight: 600; font-size: 17px; display: flex; justify-content: space-between; align-items: center; gap: 16px; letter-spacing: -0.01em; }
+  .faq-list summary::-webkit-details-marker { display: none; }
+  .faq-list summary::after { content: "+"; font-weight: 400; font-size: 22px; color: var(--text-3); transition: transform .2s; }
+  .faq-list details[open] summary::after { transform: rotate(45deg); }
+  .faq-list details p { color: var(--text-2); margin-top: 10px; font-size: 15px; max-width: 640px; }
+
+  /* Footer */
+  footer { border-top: 1px solid var(--border); padding: 56px 0 40px; font-size: 14px; }
+  .foot-grid { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 32px; }
+  .foot-grid h4 { font-size: 14px; font-weight: 600; margin-bottom: 12px; }
+  .foot-grid ul { list-style: none; }
+  .foot-grid li { padding: 4px 0; }
+  .foot-grid li a { color: var(--text-2); }
+  .foot-grid li a:hover { color: var(--text); text-decoration: underline; }
+  .foot-bottom { display: flex; justify-content: space-between; color: var(--text-3); margin-top: 48px; font-size: 13px; }
+  .foot-brand p { color: var(--text-2); margin-top: 14px; max-width: 220px; }
+
+  @media (max-width: 900px) {
+    .plans { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+    .faq { grid-template-columns: 1fr; gap: 24px; }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+    .band { flex-direction: column; align-items: flex-start; padding: 32px; }
+    .nav-links { display: none; }
+    .nav-inner { justify-content: space-between; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#" aria-label="Notion home"><span class="logo-mark">N</span>Notion</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#">Product</a>
+      <a href="#">AI</a>
+      <a href="#">Solutions</a>
+      <a href="#">Resources</a>
+      <a href="#">Enterprise</a>
+      <a href="#" class="active">Pricing</a>
+    </nav>
+    <div class="nav-right">
+      <a class="link" href="#">Request a demo</a>
+      <a class="link" href="#">Log in</a>
+      <a class="btn btn-dark btn-sm" href="#">Get Notion free</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <h1>One tool for your whole team. Pick the plan that fits.</h1>
+    <p>Write, plan, and organize in one connected workspace. Start free and upgrade when your team is ready.</p>
+    <div class="toggle" role="group" aria-label="Billing period">
+      <span class="on">Pay yearly <span class="save">save 20%</span></span>
+      <span>Pay monthly</span>
+    </div>
+    <div class="doodles" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none" stroke="#191918" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="24" r="12"/><path d="M14 56c2-10 9-16 18-16s16 6 18 16"/><path d="M27 23h.01M37 23h.01M28 29c2 2 6 2 8 0"/></svg>
+      <svg viewBox="0 0 64 64" fill="none" stroke="#191918" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="10" width="40" height="46" rx="4"/><path d="M20 22h24M20 31h24M20 40h14"/></svg>
+      <svg viewBox="0 0 64 64" fill="none" stroke="#191918" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M32 8l6 14 15 1-11 10 4 15-14-8-14 8 4-15-11-10 15-1z"/></svg>
+    </div>
+  </section>
+
+  <section class="wrap plans" aria-label="Plans">
+    <article class="plan">
+      <h3>Free</h3>
+      <p class="desc">For individuals organizing their life and work.</p>
+      <div class="price"><span class="amt">$0</span><span class="per">per member /<br>month</span></div>
+      <div class="billing">Free forever</div>
+      <a class="btn btn-ghost" href="#">Sign up</a>
+      <ul class="features">
+        <li class="lead">Get started with:</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8.5l3 3 7-7"/></svg>Unlimited pages and blocks for individuals</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8.5l3 3 7-7"/></svg>Invite up to 10 guests</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8.5l3 3 7-7"/></svg>Basic page analytics</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8.5l3 3 7-7"/></svg>7-day page history</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8.5l3 3 7-7"/></svg>Limited AI trial</li>
+      </ul>
+    </article>
+
+    <article class="plan featured">
+      <span class="badge">Recommended</span>
+      <h3>Plus</h3>
+      <p class="desc">For small teams that plan and get work done together.</p>
+      <div class="price"><span class="amt">$XX</span><span class="per">per member /<br>month</span></div>
+      <div class="billing">Billed annually</div>
+      <a class="btn btn-primary" href="#">Get started</a>
+      <ul class="features">
+        <li class="lead">Everything in Free, plus:</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8.5l3 3 7-7"/></svg>Unlimited blocks for teams</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8.5l3 3 7-7"/></svg>Unlimited file uploads</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8.5l3 3 7-7"/></svg>30-day page history</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8.5l3 3 7-7"/></svg>Invite up to 100 guests</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8.5l3 3 7-7"/></svg>Custom sites and forms</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8.5l3 3 7-7"/></svg>Charts and database automations</li>
+      </ul>
+    </article>
+
+    <article class="plan">
+      <h3>Business</h3>
+      <p class="desc">For growing companies that connect teams, tools, and knowledge.</p>
+      <div class="price"><span class="amt">$YY</span><span class="per">per member /<br>month</span></div>
+      <div class="billing">Billed annually</div>
+      <a class="btn btn-soft" href="#">Get started</a>
+      <ul class="features">
+        <li class="lead">Everything in Plus, plus:</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8.5l3 3 7-7"/></svg>Built-in AI for search, writing, and meeting notes</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8.5l3 3 7-7"/></svg>SAML single sign-on</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8.5l3 3 7-7"/></svg>Private teamspaces</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8.5l3 3 7-7"/></svg>Bulk PDF export</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8.5l3 3 7-7"/></svg>90-day page history</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8.5l3 3 7-7"/></svg>Invite up to 250 guests</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="wrap">
+    <div class="band">
+      <div>
+        <h2>Need advanced security and control?</h2>
+        <p>Enterprise adds user provisioning, audit logs, and dedicated support for large organizations.</p>
+      </div>
+      <a class="btn btn-dark" href="#">Contact sales</a>
+    </div>
+  </section>
+
+  <section class="wrap faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Questions &amp; answers</h2>
+    <div class="faq-list">
+      <details open>
+        <summary>Can I try paid features before I upgrade?</summary>
+        <p>Yes. Every workspace starts on the Free plan, and you can start a trial of a paid plan from your settings at any time. Nothing is charged until the trial ends.</p>
+      </details>
+      <details>
+        <summary>How does billing work for members and guests?</summary>
+        <p>Paid plans are billed per member, meaning anyone with full access to your workspace. Guests are free and can be invited to specific pages up to your plan's limit.</p>
+      </details>
+      <details>
+        <summary>Can I switch between monthly and yearly billing?</summary>
+        <p>You can change your billing period whenever you like. Yearly billing comes with a discount, and any unused time is credited to your next invoice.</p>
+      </details>
+      <details>
+        <summary>Do you offer discounts for students and nonprofits?</summary>
+        <p>Students and educators can use the Plus plan for free with a school email address. Eligible nonprofits can apply for a discount on paid plans.</p>
+      </details>
+      <details>
+        <summary>What happens to my content if I downgrade?</summary>
+        <p>Your pages and data stay put. Some features from your previous plan may become read-only, but you can export your work at any time.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="#"><span class="logo-mark">N</span>Notion</a>
+        <p>The connected workspace where better, faster work happens.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul><li><a href="#">Docs</a></li><li><a href="#">Wikis</a></li><li><a href="#">Projects</a></li><li><a href="#">Calendar</a></li><li><a href="#">AI</a></li></ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul><li><a href="#">About us</a></li><li><a href="#">Careers</a></li><li><a href="#">Security</a></li><li><a href="#">Status</a></li></ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul><li><a href="#">Help center</a></li><li><a href="#">Templates</a></li><li><a href="#">Blog</a></li><li><a href="#">Community</a></li></ul>
+      </div>
+      <div>
+        <h4>Notion for</h4>
+        <ul><li><a href="#">Enterprise</a></li><li><a href="#">Small business</a></li><li><a href="#">Personal</a></li><li><a href="#">Education</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Notion Labs, Inc.</span>
+      <span><a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Cookie settings</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

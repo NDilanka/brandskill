@@ -1,0 +1,30 @@
+{
+ "url": "file:///D:/Ambassador%20programmes/Context/Everything%20Skill/apps/brandskill/bench/out/gen/posthog.com.v2.r0.html",
+ "heading_font": "RoundHog",
+ "body_font": "RoundHog",
+ "h1_px": 36,
+ "button_radius": 8,
+ "card_radius": 6,
+ "n_buttons": 1,
+ "n_cards": 4,
+ "height": 1841,
+ "title": "Pricing – PostHog",
+ "ground": [
+  0.948,
+  -0.003,
+  0.007
+ ],
+ "ground_share": 0.729,
+ "chromatic_share": 0.005,
+ "chromatic": [
+  {
+   "w": 0.005,
+   "lab": [
+    0.674,
+    0.048,
+    0.136
+   ],
+   "hex": "#cd8408"
+  }
+ ]
+}

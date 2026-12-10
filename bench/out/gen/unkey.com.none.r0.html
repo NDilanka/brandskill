@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing | Unkey</title>
+<meta name="description" content="Simple, transparent pricing for Unkey: API key management, rate limiting, and analytics for developers.">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg-elev: #111111;
+    --bg-card: #141414;
+    --border: rgba(255, 255, 255, 0.09);
+    --border-strong: rgba(255, 255, 255, 0.18);
+    --text: #f5f5f5;
+    --text-muted: rgba(255, 255, 255, 0.62);
+    --text-dim: rgba(255, 255, 255, 0.42);
+    --accent: #ffffff;
+    --accent-ink: #0a0a0a;
+    --highlight: #a78bfa;
+    --radius: 14px;
+    --max: 1160px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .container {
+    width: 100%;
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    padding: 8px 14px;
+    border-radius: 8px;
+    z-index: 100;
+  }
+  .skip-link:focus { left: 8px; }
+
+  :focus-visible {
+    outline: 2px solid var(--highlight);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* Navigation */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(10, 10, 10, 0.78);
+    backdrop-filter: saturate(160%) blur(12px);
+    -webkit-backdrop-filter: saturate(160%) blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    gap: 24px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 18px;
+    letter-spacing: -0.01em;
+  }
+  .brand-mark {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #ffffff 0%, #a78bfa 100%);
+    display: grid;
+    place-items: center;
+    color: var(--accent-ink);
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav-links a {
+    color: var(--text-muted);
+    font-size: 14px;
+    transition: color 0.15s ease;
+  }
+  .nav-links a:hover,
+  .nav-links a[aria-current="page"] { color: var(--text); }
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    white-space: nowrap;
+  }
+  .btn-sm { height: 34px; padding: 0 14px; font-size: 13px; }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); }
+  .btn-primary:hover { background: #e5e5e5; }
+  .btn-ghost { color: var(--text-muted); }
+  .btn-ghost:hover { color: var(--text); }
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+  .btn-outline:hover { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.3); }
+  .btn-block { width: 100%; height: 44px; }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    padding: 96px 0 56px;
+    text-align: center;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: -40% 10% auto 10%;
+    height: 520px;
+    background: radial-gradient(ellipse at center, rgba(167, 139, 250, 0.18), transparent 65%);
+    pointer-events: none;
+  }
+  .eyebrow {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    font-size: 13px;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.03);
+  }
+  .eyebrow-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #4ade80;
+  }
+  .hero h1 {
+    position: relative;
+    margin: 22px auto 18px;
+    max-width: 820px;
+    font-size: clamp(38px, 6vw, 64px);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+    background: linear-gradient(180deg, #ffffff 30%, rgba(255, 255, 255, 0.6) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero p {
+    position: relative;
+    margin: 0 auto;
+    max-width: 620px;
+    font-size: 18px;
+    color: var(--text-muted);
+  }
+
+  /* Pricing */
+  .pricing { padding: 24px 0 96px; }
+  .tiers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    align-items: stretch;
+  }
+  .tier {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 32px 28px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .tier.featured {
+    border-color: rgba(167, 139, 250, 0.55);
+    background:
+      linear-gradient(180deg, rgba(167, 139, 250, 0.09), rgba(167, 139, 250, 0) 45%),
+      var(--bg-card);
+    box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.15), 0 24px 60px -20px rgba(167, 139, 250, 0.35);
+  }
+  .badge {
+    position: absolute;
+    top: -12px;
+    left: 28px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--highlight);
+    color: #1a1033;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+  .tier-name {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+  }
+  .tier-desc {
+    margin: 6px 0 24px;
+    color: var(--text-muted);
+    font-size: 14px;
+    min-height: 44px;
+  }
+  .price {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .price-amount {
+    font-size: 44px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .price-period { color: var(--text-dim); font-size: 14px; }
+  .price-note {
+    margin: 0 0 24px;
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+  .features {
+    list-style: none;
+    margin: 28px 0 0;
+    padding: 24px 0 0;
+    border-top: 1px solid var(--border);
+    display: grid;
+    gap: 12px;
+    flex: 1;
+    align-content: start;
+  }
+  .features-title {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-dim);
+    margin-bottom: 2px;
+  }
+  .features li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.82);
+  }
+  .check {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    color: var(--highlight);
+  }
+  .pricing-footnote {
+    margin: 28px 0 0;
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-dim);
+  }
+  .pricing-footnote a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* FAQ */
+  .faq {
+    padding: 88px 0;
+    border-top: 1px solid var(--border);
+  }
+  .faq-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 48px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 34px;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    font-weight: 600;
+  }
+  .section-sub { margin: 0; color: var(--text-muted); }
+  .section-sub a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+  .faq-list { display: grid; gap: 12px; }
+  .faq-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-elev);
+    transition: border-color 0.15s ease;
+  }
+  .faq-item[open] { border-color: var(--border-strong); }
+  .faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+    font-weight: 500;
+    font-size: 15px;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: "+";
+    flex: none;
+    font-size: 20px;
+    line-height: 1;
+    color: var(--text-dim);
+    transition: transform 0.2s ease;
+  }
+  .faq-item[open] summary::after { transform: rotate(45deg); }
+  .faq-item p {
+    margin: 0;
+    padding: 0 20px 20px;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  /* CTA */
+  .cta {
+    padding: 0 0 96px;
+  }
+  .cta-box {
+    text-align: center;
+    padding: 56px 24px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background:
+      radial-gradient(ellipse at top, rgba(167, 139, 250, 0.14), transparent 60%),
+      var(--bg-elev);
+  }
+  .cta-box h2 { margin: 0 0 10px; font-size: 30px; letter-spacing: -0.02em; font-weight: 600; }
+  .cta-box p { margin: 0 0 26px; color: var(--text-muted); }
+  .cta-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+  /* Footer */
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 56px 0 40px;
+    font-size: 14px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr repeat(3, 1fr);
+    gap: 32px;
+  }
+  .footer-about p { color: var(--text-dim); max-width: 300px; margin: 14px 0 0; }
+  .footer h3 {
+    margin: 0 0 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .footer ul a { color: var(--text-dim); transition: color 0.15s ease; }
+  .footer ul a:hover { color: var(--text); }
+  .footer-bottom {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    color: var(--text-dim);
+    font-size: 13px;
+  }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .tiers { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
+    .tier-desc { min-height: 0; }
+    .faq-grid { grid-template-columns: 1fr; gap: 28px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-about { grid-column: 1 / -1; }
+  }
+  @media (max-width: 720px) {
+    .nav-links { display: none; }
+    .hero { padding: 72px 0 40px; }
+    .hero p { font-size: 16px; }
+  }
+  @media (max-width: 420px) {
+    .nav-actions .btn-ghost { display: none; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="Unkey home">
+        <span class="brand-mark" aria-hidden="true">U</span>
+        Unkey
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="/about">About</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/pricing" aria-current="page">Pricing</a></li>
+          <li><a href="/changelog">Changelog</a></li>
+          <li><a href="/templates">Templates</a></li>
+          <li><a href="/docs">Docs</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-ghost btn-sm" href="/auth/sign-in">Log in</a>
+        <a class="btn btn-primary btn-sm" href="/auth/sign-up">Start for free</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Free to start, no credit card required</span>
+        <h1>Simple pricing that grows with your API</h1>
+        <p>API keys, rate limiting, and usage analytics in one platform. Start free, then pay only for the verifications you use as your product scales.</p>
+      </div>
+    </section>
+
+    <section class="pricing" aria-labelledby="pricing-heading">
+      <h2 id="pricing-heading" hidden>Pricing plans</h2>
+      <div class="container">
+        <div class="tiers">
+
+          <article class="tier" aria-labelledby="tier-free">
+            <h3 class="tier-name" id="tier-free">Free</h3>
+            <p class="tier-desc">For side projects, prototypes, and trying Unkey out.</p>
+            <div class="price">
+              <span class="price-amount">$0</span>
+              <span class="price-period">/ month</span>
+            </div>
+            <p class="price-note">Free forever</p>
+            <a class="btn btn-outline btn-block" href="/auth/sign-up">Start for free</a>
+            <ul class="features">
+              <li class="features-title">Includes</li>
+              <li><svg class="check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>1,000 active keys</li>
+              <li><svg class="check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>150,000 verifications per month</li>
+              <li><svg class="check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Global rate limiting</li>
+              <li><svg class="check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>7-day analytics retention</li>
+              <li><svg class="check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Unlimited APIs</li>
+              <li><svg class="check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Community support</li>
+            </ul>
+          </article>
+
+          <article class="tier featured" aria-labelledby="tier-pro">
+            <span class="badge">Most popular</span>
+            <h3 class="tier-name" id="tier-pro">Pro</h3>
+            <p class="tier-desc">For production apps and growing teams that need more headroom.</p>
+            <div class="price">
+              <span class="price-amount">$25</span>
+              <span class="price-period">/ month</span>
+            </div>
+            <p class="price-note">Plus usage beyond included limits</p>
+            <a class="btn btn-primary btn-block" href="/auth/sign-up?plan=pro">Upgrade to Pro</a>
+            <ul class="features">
+              <li class="features-title">Everything in Free, plus</li>
+              <li><svg class="check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Unlimited active keys</li>
+              <li><svg class="check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>250,000 verifications included, then $XX per million</li>
+              <li><svg class="check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>90-day analytics retention</li>
+              <li><svg class="check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>90-day audit log retention</li>
+              <li><svg class="check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Roles and permissions (RBAC)</li>
+              <li><svg class="check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Unlimited team members</li>
+              <li><svg class="check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Email support</li>
+            </ul>
+          </article>
+
+          <article class="tier" aria-labelledby="tier-enterprise">
+            <h3 class="tier-name" id="tier-enterprise">Enterprise</h3>
+            <p class="tier-desc">For organizations with custom volume, security, and compliance needs.</p>
+            <div class="price">
+              <span class="price-amount">Custom</span>
+            </div>
+            <p class="price-note">Volume pricing and annual contracts</p>
+            <a class="btn btn-outline btn-block" href="mailto:support@unkey.dev?subject=Enterprise%20pricing">Contact sales</a>
+            <ul class="features">
+              <li class="features-title">Everything in Pro, plus</li>
+              <li><svg class="check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Custom verification volume</li>
+              <li><svg class="check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Custom analytics and audit log retention</li>
+              <li><svg class="check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>SSO and SAML</li>
+              <li><svg class="check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Uptime SLA</li>
+              <li><svg class="check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Dedicated Slack channel</li>
+              <li><svg class="check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Priority support and onboarding</li>
+            </ul>
+          </article>
+
+        </div>
+        <p class="pricing-footnote">All prices are placeholders and shown in USD. Unkey is open source, so you can also <a href="https://github.com/unkeyed/unkey">self-host it</a>.</p>
+      </div>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-heading">
+      <div class="container faq-grid">
+        <div>
+          <h2 class="section-title" id="faq-heading">Frequently asked questions</h2>
+          <p class="section-sub">Can't find what you need? <a href="mailto:support@unkey.dev">Email our team</a> and we'll get back to you.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>What counts as a verification?</summary>
+            <p>A verification is a single request to check whether an API key is valid. Rate limit checks that run as part of a key verification do not count as extra verifications.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What happens if I go over my plan's limits?</summary>
+            <p>On the Free plan, we'll let you know when you get close to your limit so you can upgrade. On Pro, usage beyond the included amount is billed at the per-unit rate. We never shut off your production traffic without warning.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I change or cancel my plan at any time?</summary>
+            <p>Yes. You can upgrade, downgrade, or cancel from your workspace settings whenever you like. Changes apply right away, and paid plans are prorated.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do I need a credit card to get started?</summary>
+            <p>No. The Free plan doesn't require a credit card. You only add payment details when you upgrade to Pro.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I self-host Unkey?</summary>
+            <p>Yes. Unkey is open source, and you can run it on your own infrastructure. Our hosted plans add managed global infrastructure, analytics, and support.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" aria-labelledby="cta-heading">
+      <div class="container">
+        <div class="cta-box">
+          <h2 id="cta-heading">Protect your API in minutes</h2>
+          <p>Create your first API key for free, with no credit card required.</p>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="/auth/sign-up">Start for free</a>
+            <a class="btn btn-outline" href="/docs">Read the docs</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="/" aria-label="Unkey home">
+            <span class="brand-mark" aria-hidden="true">U</span>
+            Unkey
+          </a>
+          <p>Open source API management for developers: keys, rate limiting, and analytics.</p>
+        </div>
+        <div>
+          <h3>Company</h3>
+          <ul>
+            <li><a href="/about">About</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="/changelog">Changelog</a></li>
+            <li><a href="/careers">Careers</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Resources</h3>
+          <ul>
+            <li><a href="/docs">Docs</a></li>
+            <li><a href="/templates">Templates</a></li>
+            <li><a href="/pricing">Pricing</a></li>
+            <li><a href="https://github.com/unkeyed/unkey">GitHub</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Legal</h3>
+          <ul>
+            <li><a href="/policies/terms">Terms of Service</a></li>
+            <li><a href="/policies/privacy">Privacy Policy</a></li>
+            <li><a href="mailto:support@unkey.dev">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Unkeyed, Inc. All rights reserved.</span>
+        <span>Prices shown are placeholders.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,8 @@
+node_modules
+.next
+.env
+.env.*
+.vercel
+*.log
+.taste-skill/
+tsconfig.tsbuildinfo

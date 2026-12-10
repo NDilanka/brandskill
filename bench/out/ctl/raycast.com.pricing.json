@@ -1,0 +1,39 @@
+{
+ "url": "https://www.raycast.com/pricing",
+ "heading_font": "Inter",
+ "body_font": "Inter",
+ "h1_px": 64,
+ "button_radius": 999,
+ "card_radius": 0,
+ "n_buttons": 4,
+ "n_cards": 6,
+ "height": 2700,
+ "title": "Raycast Pricing: Free and Pro Plans with AI",
+ "ground": [
+  0.144,
+  0,
+  -0.005
+ ],
+ "ground_share": 0.693,
+ "chromatic_share": 0.009,
+ "chromatic": [
+  {
+   "w": 0.005,
+   "lab": [
+    0.323,
+    0.103,
+    0.037
+   ],
+   "hex": "#60121b"
+  },
+  {
+   "w": 0.003,
+   "lab": [
+    0.227,
+    0.063,
+    0.017
+   ],
+   "hex": "#340c12"
+  }
+ ]
+}

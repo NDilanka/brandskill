@@ -1,0 +1,30 @@
+{
+ "url": "file:///D:/Ambassador%20programmes/Context/Everything%20Skill/apps/brandskill/bench/out/gen/posthog.com.none.r0.html",
+ "heading_font": "IBM Plex Sans",
+ "body_font": "IBM Plex Sans",
+ "h1_px": 58,
+ "button_radius": 6,
+ "card_radius": 10,
+ "n_buttons": 7,
+ "n_cards": 3,
+ "height": 2203,
+ "title": "Pricing – PostHog",
+ "ground": [
+  0.956,
+  -0.003,
+  0.007
+ ],
+ "ground_share": 0.886,
+ "chromatic_share": 0.011,
+ "chromatic": [
+  {
+   "w": 0.007,
+   "lab": [
+    0.653,
+    0.164,
+    0.129
+   ],
+   "hex": "#f3510b"
+  }
+ ]
+}

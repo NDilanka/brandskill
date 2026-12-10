@@ -1,0 +1,227 @@
+{
+ "skill_md": "---\nname: notion-com-design-system\ndescription: Build UI that looks like Notion (notion.com). Use for any page, component or mockup in the Notion brand. Ships paste-ready CSS with working brand fonts, colour roles, component recipes and a finish checklist, measured live via Context.dev.\n---\n\n# Notion brand skill (`notion.com` · light mode)\n\nWork in this order: paste section 1 into the page, build with the roles in sections 2 and 3, then run the checklist in section 5 before you finish.\n\n## 1. Paste this first\nPut this CSS at the top of the page's stylesheet. The font URLs are CORS-enabled, so the real brand fonts load on any site. Use the `.btn-primary`, `.btn-secondary` and `.card` classes instead of inventing new component styles.\n\n```css\n@font-face {\n  font-family: \"Die Grotesk\";\n  src: url(\"https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2Fccc20236a6d6c4f2db2a55adadf04e95c9bbc0cc0721f3089d547b8a226bb286.woff2\") format(\"woff2\");\n  font-weight: 100 900;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Die Grotesk\";\n  src: url(\"https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2Fd4f66f292fc0d5faa61ece240c52256b9641cf8ec529afac7886b78aa3b472e9.woff2\") format(\"woff2\");\n  font-weight: 100 900;\n  font-style: italic;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Inter\";\n  src: url(\"https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuOKfMZhrib2Bg-4.ttf\") format(\"truetype\");\n  font-weight: 300;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Inter\";\n  src: url(\"https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfMZhrib2Bg-4.ttf\") format(\"truetype\");\n  font-weight: 400;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Inter\";\n  src: url(\"https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuI6fMZhrib2Bg-4.ttf\") format(\"truetype\");\n  font-weight: 500;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Inter\";\n  src: url(\"https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuGKYMZhrib2Bg-4.ttf\") format(\"truetype\");\n  font-weight: 600;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Inter\";\n  src: url(\"https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuFuYMZhrib2Bg-4.ttf\") format(\"truetype\");\n  font-weight: 700;\n  font-style: normal;\n  font-display: swap;\n}\n\n:root {\n  --brand-canvas: #ffffff;\n  --brand-surface: #ffffff;\n  --brand-ink: #000000;\n  --brand-accent: #553b69;\n  --brand-accent-text: #553b69;\n  --brand-border: #0000001a;\n  --brand-cta-bg: #000000;\n  --brand-cta-ink: #ffffff;\n  --font-display: \"Die Grotesk\", system-ui, sans-serif;\n  --font-body: \"Die Grotesk\", system-ui, sans-serif;\n  --font-mono: ui-monospace, monospace;\n  --radius-button: 9999px;\n  --radius-card: 24px;\n  --space-xs: 6px; --space-sm: 16px; --space-md: 24px; --space-lg: 32px; --space-xl: 48px;\n}\nhtml, body { background: var(--brand-canvas); color: var(--brand-ink); }\nbody { font-family: var(--font-body); font-size: 16px; font-weight: 400; line-height: 24px; letter-spacing: 0px; }\nh1, h2, h3 { font-family: var(--font-display); font-weight: 500; letter-spacing: 0px; }\nh1 { font-size: clamp(32px, 5vw, 80px); line-height: 1; }\na { color: var(--brand-accent-text); }\n.btn-primary { background: var(--brand-cta-bg); color: var(--brand-cta-ink); border: 0; border-radius: var(--radius-button); padding: 6px 23px; box-shadow: none; font: inherit; font-weight: 500; }\n.btn-secondary { background: transparent; color: var(--brand-ink); border: 1px solid var(--brand-border); border-radius: var(--radius-button); padding: 6px 23px; font: inherit; }\n.card { background: var(--brand-surface); border: 1px solid var(--brand-border); border-radius: var(--radius-card); padding: 46px 78px; box-shadow: none; }\n```\n\n## 2. Colour roles\n- **Canvas** `#ffffff` fills the page. This is a light brand: do not switch to a dark theme.\n- **Surface** `#ffffff` is for cards and panels, separated by `1px solid #0000001a` borders.\n- **Ink** `#000000` is for all text. For secondary text, lower the opacity of ink; do not introduce a new grey.\n- **Accent** `#553b69` is a highlight, not a fill: links, focus rings, small labels. Never use it for section backgrounds, large panels or gradients.\n- **Primary button** `#000000` with `#ffffff` text. Use one primary button per screen; everything else is `.btn-secondary`.\n- **Allowed colours:** `#ffffff`, `#000000`, `#553b69`, `#7c7c7c`, `#070707`, `#bfbfbf`. Any other hue is off-brand.\n\n## 3. Type, shape and space\n- **Display:** `Die Grotesk`, H1 up to `80px`, weight `500`, tracking `0px`.\n- **Body:** `Die Grotesk` at `16px` / `24px`, weight `400`.\n- **Radius:** buttons `9999px`, cards `24px`. Do not use other radii.\n- **Spacing scale:** 6px, 16px, 24px, 32px, 48px. Section padding uses the two largest steps.\n- **Elevation:** card shadow `none`. No large blurred shadows.\n\n## 4. Never\n- NEVER force an unsolicited dark-mode neon theme; preserve the native light canvas #ffffff (OKLCH L=1.00).\n- NEVER apply blurry drop shadows (shadow-lg / shadow-xl); md, lg, xl are explicitly none — separate layers with 1px #0000001a borders.\n- NEVER use boxy 6px/8px default buttons for primary CTAs — primary buttons are full pills (9999px).\n- NEVER flood primary CTA buttons with brand accent (#553b69) — primary CTAs use #000000 with #ffffff ink; reserve #553b69 strictly for focused highlights.\n- Keep the violet/purple brand accent pinned strictly to exact #553b69 — never substitute generic Tailwind indigo-500 (#6366f1) or neon gradients.\n- Never use emoji as icons, stock gradient meshes, or glassmorphism unless the brand already does.\n\n## 5. Check before you finish\n- [ ] The section 1 CSS is in the page, and the H1's computed font-family starts with the display font.\n- [ ] The page background is `#ffffff` and the text is `#000000`.\n- [ ] Every colour in your CSS is in the allowed list in section 2.\n- [ ] Buttons are `9999px` and cards are `24px`.\n- [ ] The accent appears only in the roles listed in section 2.\n",
+ "tokens_css": "/* Compiled by BrandSkill v2.0 from Context.dev (notion.com · light mode) */\n@font-face {\n  font-family: \"Die Grotesk\";\n  src: url(\"https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2Fccc20236a6d6c4f2db2a55adadf04e95c9bbc0cc0721f3089d547b8a226bb286.woff2\") format(\"woff2\");\n  font-weight: 100 900;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Die Grotesk\";\n  src: url(\"https://brandskill.vercel.app/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2Fd4f66f292fc0d5faa61ece240c52256b9641cf8ec529afac7886b78aa3b472e9.woff2\") format(\"woff2\");\n  font-weight: 100 900;\n  font-style: italic;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Inter\";\n  src: url(\"https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuOKfMZhrib2Bg-4.ttf\") format(\"truetype\");\n  font-weight: 300;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Inter\";\n  src: url(\"https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfMZhrib2Bg-4.ttf\") format(\"truetype\");\n  font-weight: 400;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Inter\";\n  src: url(\"https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuI6fMZhrib2Bg-4.ttf\") format(\"truetype\");\n  font-weight: 500;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Inter\";\n  src: url(\"https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuGKYMZhrib2Bg-4.ttf\") format(\"truetype\");\n  font-weight: 600;\n  font-style: normal;\n  font-display: swap;\n}\n\n@font-face {\n  font-family: \"Inter\";\n  src: url(\"https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuFuYMZhrib2Bg-4.ttf\") format(\"truetype\");\n  font-weight: 700;\n  font-style: normal;\n  font-display: swap;\n}\n\n:root {\n  --brand-canvas: #ffffff;\n  --brand-surface: #ffffff;\n  --brand-ink: #000000;\n  --brand-accent: #553b69;\n  --brand-border: #0000001a;\n  --brand-cta-bg: #000000;\n  --brand-cta-ink: #ffffff;\n\n  /* CSS Color 4 OKLCH equivalents */\n  --brand-canvas-oklch: oklch(1.000 0.0000 0.0);\n  --brand-surface-oklch: oklch(1.000 0.0000 0.0);\n  --brand-ink-oklch: oklch(0.000 0.0000 0.0);\n  --brand-accent-oklch: oklch(0.402 0.0809 309.2);\n\n  /* Typography */\n  --font-display: \"Die Grotesk\", system-ui, sans-serif;\n  --font-body: \"Die Grotesk\", system-ui, sans-serif;\n  --font-mono: ui-monospace, monospace;\n\n  /* Radii & Spacing */\n  --radius-card: 24px;\n  --radius-button: 9999px;\n  --space-xs: 6px;\n  --space-sm: 16px;\n  --space-md: 24px;\n  --space-lg: 32px;\n  --space-xl: 48px;\n\n  /* Elevation */\n  --shadow-inner: none;\n  --shadow-sm: rgba(0, 0, 0, 0.01) 0px 0.175px 1.041px 0px, rgba(0, 0, 0, 0.02) 0px 0.8px 2.925px 0px, rgba(0, 0, 0, 0.027) 0px 2.025px 7.847px 0px, rgba(0, 0, 0, 0.04) 0px 4px 18px 0px;\n  --shadow-md: none;\n  --shadow-card: none;\n  --shadow-cta: none;\n}\n",
+ "design_md": "# Notion — Computed Design System Specification (`notion.com`)\n\n> Extracted live via **Context.dev** (`brand.retrieve` + `web.extractStyleguide`, mode: `light`) and compiled to W3C DTCG 2025.10 + CSS Color 4 OKLCH.\n\n## 1. Brand Identity\n- **Brand:** Notion (`notion.com`)\n- **Summary:** Notion is a productivity and collaboration platform that brings documents, projects, meetings, and connected tools together in one shared workspace. It helps teams organize and search company knowledge, manage work, and...\n- **Primary Logo:** https://media.brand.dev/94266357-5087-4c57-be50-1edd6fcfd897.svg\n\n## 2. Semantic Color Tokens (Hex + CSS Color 4 OKLCH)\n| Role | Hex / Value | OKLCH |\n|---|---|---|\n| Canvas (`--brand-canvas`) | `#ffffff` | `oklch(1.000 0.0000 0.0)` |\n| Surface (`--brand-surface`) | `#ffffff` | `oklch(1.000 0.0000 0.0)` |\n| Primary Ink (`--brand-ink`) | `#000000` | `oklch(0.000 0.0000 0.0)` |\n| Brand Accent (`--brand-accent`) | `#553b69` | `oklch(0.402 0.0809 309.2)` |\n| Primary CTA (`--brand-cta-bg`) | `#000000` | `oklch(0.000 0.0000 0.0)` |\n| Primary CTA Ink (`--brand-cta-ink`) | `#ffffff` | `oklch(1.000 0.0000 0.0)` |\n| Hairline Border (`--brand-border`) | `#0000001a` | — |\n\n## 3. WCAG 2.1 Contrast Verification (SC 1.4.3)\n| Pair | Tokens | Ratio | Grade |\n|---|---|---:|---|\n| Ink on Canvas | `#000000` on `#ffffff` | **21:1** | **AAA** |\n| Ink on Card Surface | `#000000` on `#ffffff` | **21:1** | **AAA** |\n| CTA Ink on CTA Bg | `#ffffff` on `#000000` | **21:1** | **AAA** |\n| Accent on Canvas | `#553b69` on `#ffffff` | **9.48:1** | **AAA** |\n\n## 4. Computed Typography & Component Geometry\n- **Display Font:** `Die Grotesk` (font file extracted)\n- **Body Font:** `Die Grotesk` | **Mono Font:** `ui-monospace`\n- **H1:** `80px` / weight `500` / line-height `80px` / tracking `0px`\n- **Body:** `16px` / weight `400` / line-height `24px`\n- **Primary CTA:** radius `9999px`, padding `6px 23px`, shadow `none`\n- **Secondary CTA:** bg `#f6f5f4`, radius `9999px`\n- **Card:** radius `24px`, padding `46px 78px`, border `1px solid #0000001a`, shadow `none`\n- **Spacing Scale:** `xs=6px`, `sm=16px`, `md=24px`, `lg=32px`, `xl=48px`\n",
+ "audit": {
+  "domain": "notion.com",
+  "title": "Notion",
+  "mode": "light",
+  "requested_mode": "auto",
+  "mode_enforced_by_site": false,
+  "logo_url": "https://media.brand.dev/94266357-5087-4c57-be50-1edd6fcfd897.svg",
+  "logo_mode": "dark",
+  "logo_is_svg": true,
+  "slogan": "Where teams and agents think together.",
+  "description": "Notion is a productivity and collaboration platform that brings documents, projects, meetings, and connected tools together in one shared workspace. It helps teams organize and search company knowledge, manage work, and...",
+  "extract_latency_sec": 0,
+  "colors": {
+   "canvas": "#ffffff",
+   "canvas_oklch": "oklch(1.000 0.0000 0.0)",
+   "surface": "#ffffff",
+   "surface_oklch": "oklch(1.000 0.0000 0.0)",
+   "ink": "#000000",
+   "ink_oklch": "oklch(0.000 0.0000 0.0)",
+   "raw_ink": "#000000",
+   "ink_sanitized": false,
+   "ink_sanitize_reason": null,
+   "accent": "#553b69",
+   "accent_oklch": "oklch(0.402 0.0809 309.2)",
+   "accent_text_safe": "#553b69",
+   "border": "#0000001a",
+   "cta_bg": "#000000",
+   "cta_bg_oklch": "oklch(0.000 0.0000 0.0)",
+   "cta_ink": "#ffffff",
+   "cta_ink_oklch": "oklch(1.000 0.0000 0.0)",
+   "palette": [
+    {
+     "hex": "#553b69",
+     "name": "Succinct Violet",
+     "oklch": "oklch(0.402 0.0809 309.2)"
+    },
+    {
+     "hex": "#7c7c7c",
+     "name": "Namara Grey",
+     "oklch": "oklch(0.586 0.0000 0.0)"
+    },
+    {
+     "hex": "#070707",
+     "name": "Black Metal",
+     "oklch": "oklch(0.129 0.0000 0.0)"
+    },
+    {
+     "hex": "#bfbfbf",
+     "name": "Silver",
+     "oklch": "oklch(0.805 0.0000 0.0)"
+    }
+   ]
+  },
+  "typography": {
+   "display_font": "Die Grotesk",
+   "body_font": "Die Grotesk",
+   "mono_font": "ui-monospace",
+   "display_font_loaded": true,
+   "emitted_font_faces": 7,
+   "h1": {
+    "size": "80px",
+    "weight": 500,
+    "line_height": "80px",
+    "letter_spacing": "0px"
+   },
+   "body": {
+    "size": "16px",
+    "weight": 400,
+    "line_height": "24px",
+    "letter_spacing": "0px"
+   }
+  },
+  "geometry": {
+   "button_radius": "9999px",
+   "button_padding": "6px 23px",
+   "button_shadow": "none",
+   "card_radius": "24px",
+   "card_padding": "46px 78px",
+   "card_shadow": "none",
+   "spacing": {
+    "xs": "6px",
+    "sm": "16px",
+    "md": "24px",
+    "lg": "32px",
+    "xl": "48px"
+   },
+   "shadows": {
+    "sm": "rgba(0, 0, 0, 0.01) 0px 0.175px 1.041px 0px, rgba(0, 0, 0, 0.02) 0px 0.8px 2.925px 0px, rgba(0, 0, 0, 0.027) 0px 2.025px 7.847px 0px, rgba(0, 0, 0, 0.04) 0px 4px 18px 0px",
+    "md": "none",
+    "lg": "none",
+    "xl": "none",
+    "inner": "none"
+   }
+  },
+  "wcag": [
+   {
+    "pair": "Ink on Canvas",
+    "fg": "#000000",
+    "bg": "#ffffff",
+    "ratio": 21,
+    "grade": "AAA",
+    "wcag_aa": true,
+    "wcag_aa_large": true,
+    "wcag_aaa": true
+   },
+   {
+    "pair": "Ink on Card Surface",
+    "fg": "#000000",
+    "bg": "#ffffff",
+    "ratio": 21,
+    "grade": "AAA",
+    "wcag_aa": true,
+    "wcag_aa_large": true,
+    "wcag_aaa": true
+   },
+   {
+    "pair": "CTA Ink on CTA Bg",
+    "fg": "#ffffff",
+    "bg": "#000000",
+    "ratio": 21,
+    "grade": "AAA",
+    "wcag_aa": true,
+    "wcag_aa_large": true,
+    "wcag_aaa": true
+   },
+   {
+    "pair": "Accent on Canvas",
+    "fg": "#553b69",
+    "bg": "#ffffff",
+    "ratio": 9.48,
+    "grade": "AAA",
+    "wcag_aa": true,
+    "wcag_aa_large": true,
+    "wcag_aaa": true
+   }
+  ],
+  "empirical_metrics": {
+   "baseline_polarity": "light",
+   "baseline_delta_e_2000": {
+    "canvas": 0,
+    "surface": 1.62,
+    "ink": 12.12,
+    "accent": 20.82,
+    "cta_bg": 41.37
+   },
+   "baseline_mean_delta_e": 15.19,
+   "token_coverage_extracted": 8,
+   "token_coverage_total": 8,
+   "token_coverage_missing": [],
+   "skill_bytes": 6245,
+   "skill_est_tokens": 1561,
+   "full_bundle_est_tokens": 5504,
+   "raw_context_json_bytes": 23210,
+   "raw_context_json_est_tokens": 5803,
+   "json_to_skill_compression_pct": 73.1
+  },
+  "anti_slop_rules": [
+   "NEVER force an unsolicited dark-mode neon theme; preserve the native light canvas #ffffff (OKLCH L=1.00).",
+   "NEVER apply blurry drop shadows (shadow-lg / shadow-xl); md, lg, xl are explicitly none — separate layers with 1px #0000001a borders.",
+   "NEVER use boxy 6px/8px default buttons for primary CTAs — primary buttons are full pills (9999px).",
+   "NEVER flood primary CTA buttons with brand accent (#553b69) — primary CTAs use #000000 with #ffffff ink; reserve #553b69 strictly for focused highlights.",
+   "Keep the violet/purple brand accent pinned strictly to exact #553b69 — never substitute generic Tailwind indigo-500 (#6366f1) or neon gradients."
+  ],
+  "font_faces": [
+   {
+    "family": "Die Grotesk",
+    "url": "https://media.brand.dev/fonts/ccc20236a6d6c4f2db2a55adadf04e95c9bbc0cc0721f3089d547b8a226bb286.woff2",
+    "proxy_url": "/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2Fccc20236a6d6c4f2db2a55adadf04e95c9bbc0cc0721f3089d547b8a226bb286.woff2",
+    "format": "woff2",
+    "weight": "100 900",
+    "style": "normal"
+   },
+   {
+    "family": "Die Grotesk",
+    "url": "https://media.brand.dev/fonts/d4f66f292fc0d5faa61ece240c52256b9641cf8ec529afac7886b78aa3b472e9.woff2",
+    "proxy_url": "/api/font-proxy?url=https%3A%2F%2Fmedia.brand.dev%2Ffonts%2Fd4f66f292fc0d5faa61ece240c52256b9641cf8ec529afac7886b78aa3b472e9.woff2",
+    "format": "woff2",
+    "weight": "100 900",
+    "style": "italic"
+   },
+   {
+    "family": "Inter",
+    "url": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuOKfMZhrib2Bg-4.ttf",
+    "proxy_url": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuOKfMZhrib2Bg-4.ttf",
+    "format": "truetype",
+    "weight": "300",
+    "style": "normal"
+   },
+   {
+    "family": "Inter",
+    "url": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfMZhrib2Bg-4.ttf",
+    "proxy_url": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfMZhrib2Bg-4.ttf",
+    "format": "truetype",
+    "weight": "400",
+    "style": "normal"
+   },
+   {
+    "family": "Inter",
+    "url": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuI6fMZhrib2Bg-4.ttf",
+    "proxy_url": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuI6fMZhrib2Bg-4.ttf",
+    "format": "truetype",
+    "weight": "500",
+    "style": "normal"
+   },
+   {
+    "family": "Inter",
+    "url": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuGKYMZhrib2Bg-4.ttf",
+    "proxy_url": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuGKYMZhrib2Bg-4.ttf",
+    "format": "truetype",
+    "weight": "600",
+    "style": "normal"
+   },
+   {
+    "family": "Inter",
+    "url": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuFuYMZhrib2Bg-4.ttf",
+    "proxy_url": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuFuYMZhrib2Bg-4.ttf",
+    "format": "truetype",
+    "weight": "700",
+    "style": "normal"
+   }
+  ]
+ }
+}
