@@ -40,11 +40,15 @@ export default function AuditList({ rows }: { rows: BenchmarkRow[] }) {
                 aria-label={`Load ${row.domain} in the arena`}
                 onClick={() => {
                   compile(row.domain, "auto");
-                  document.getElementById("arena")?.scrollIntoView({ block: "start" });
+                  document.getElementById("arena")?.scrollIntoView({ behavior: "smooth", block: "start" });
                 }}
               >
                 <span className="audit__domain">
-                  <i style={{ backgroundColor: row.accent }} aria-hidden="true" />
+                  <span className="audit__dna" aria-hidden="true">
+                    <i style={{ backgroundColor: row.canvas }} />
+                    <i style={{ backgroundColor: row.accent }} />
+                    <i style={{ backgroundColor: row.cta_bg }} />
+                  </span>
                   {row.domain}
                 </span>
                 <span className="audit__mode">{row.mode}</span>

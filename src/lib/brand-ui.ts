@@ -5,7 +5,19 @@ import {
   type CompiledBundle,
 } from "@/lib/compiler";
 
-export type PreviewKind = "hero" | "pricing" | "dashboard";
+export type PreviewKind = "hero" | "dashboard" | "pricing" | "site";
+export type CompareMode = "split" | "curtain" | "xray";
+
+export const LIVE_SITE_CAPTURES: Record<string, string> = {
+  "linear.app": "/images/ref/linear.app.jpg",
+  "stripe.com": "/images/ref/stripe.com.jpg",
+  "vercel.com": "/images/ref/vercel.com.jpg",
+  "raycast.com": "/images/ref/raycast.com.jpg",
+  "supabase.com": "/images/ref/supabase.com.jpg",
+  "e2b.dev": "/images/ref/e2b.dev.jpg",
+  "posthog.com": "/images/ref/posthog.com.jpg",
+  "unkey.com": "/images/ref/unkey.com.jpg",
+};
 
 export interface PreviewTheme {
   canvas: string;
@@ -63,7 +75,7 @@ export function buildThemes(bundle: CompiledBundle): { control: PreviewTheme; tr
   const a = bundle.audit;
   const isLight = a.mode === "light";
   const base = baselineFor(bundle);
-  const h1 = clampPx(a.typography.h1.size, 24, 34, 28);
+  const h1 = clampPx(a.typography.h1.size, 20, 24, 22);
   const control: PreviewTheme = {
     canvas: base.canvas,
     surface: base.surface,
@@ -80,7 +92,7 @@ export function buildThemes(bundle: CompiledBundle): { control: PreviewTheme; tr
     displayFont: TAILWIND_SANS,
     bodyFont: TAILWIND_SANS,
     monoFont: TAILWIND_MONO,
-    h1SizePx: 28,
+    h1SizePx: 22,
     h1Weight: 700,
     h1Tracking: "0px",
     bodyWeight: 400,
@@ -97,7 +109,12 @@ export function buildThemes(bundle: CompiledBundle): { control: PreviewTheme; tr
     accentTextSafe: a.colors.accent_text_safe,
     border: a.colors.border,
     ctaBg: a.colors.cta_bg,
-    ctaInk: a.colors.cta_ink,
+    ctaInk:
+      wcagContrast(a.colors.cta_ink, a.colors.cta_bg) >= 4.5
+        ? a.colors.cta_ink
+        : wcagContrast("#ffffff", a.colors.cta_bg) >= wcagContrast("#08090a", a.colors.cta_bg)
+          ? "#ffffff"
+          : "#08090a",
     ctaRadius: a.geometry.button_radius,
     ctaShadow: a.geometry.button_shadow,
     cardRadius: a.geometry.card_radius,

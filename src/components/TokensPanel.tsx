@@ -34,7 +34,11 @@ export default function TokensPanel() {
           <span className="tokens-win__note">
             Ink sanitized {a.colors.raw_ink} to {a.colors.ink}
           </span>
-        ) : null}
+        ) : (
+          <span className="tokens-win__note">
+            {a.typography.display_font} · {a.typography.emitted_font_faces} faces · {a.wcag[0]?.ratio}:1 {a.wcag[0]?.grade}
+          </span>
+        )}
       </div>
       <div className="tokens-win__switch" role="group" aria-label="Show">
         <button type="button" className="arena-chip" data-tokens-pane="colours" aria-pressed={pane === "colours"} onClick={() => setPane("colours")}>
@@ -46,6 +50,36 @@ export default function TokensPanel() {
       </div>
       <div className="tokens-win__body">
         <div className="tokens-win__col tokens-win__col--colours">
+          <div
+            className="type-specimen"
+            style={{
+              backgroundColor: a.colors.canvas,
+              color: a.colors.ink,
+              borderColor: a.colors.border,
+            }}
+          >
+            <span
+              className="type-specimen__glyph"
+              style={{
+                fontFamily: `"${a.typography.display_font}", ui-sans-serif, system-ui, sans-serif`,
+                fontWeight: a.typography.h1.weight,
+              }}
+            >
+              Aa
+            </span>
+            <div className="type-specimen__meta">
+              <strong style={{ fontFamily: `"${a.typography.display_font}", ui-sans-serif, system-ui, sans-serif` }}>
+                {a.typography.display_font}
+              </strong>
+              <span>
+                H1 {a.typography.h1.size} / w{a.typography.h1.weight} / {a.typography.h1.letter_spacing}
+              </span>
+              <span>
+                Body {a.typography.body_font} {a.typography.body.size} · Mono {a.typography.mono_font}
+              </span>
+            </div>
+          </div>
+
           <p className="tokens-win__label">Colour tokens, hex and OKLCH</p>
           <ul className="swatches">
             {swatches.map(([role, hex, oklch]) => (

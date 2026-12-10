@@ -879,11 +879,10 @@ export function compileBrandSkill(
   const btnBg = !isTransparentColor(rawBtnBg) ? normalizeHex(rawBtnBg, accentHex) : accentHex;
 
   const rawBtnFg = pick<string>(btnP, "color");
-  const btnFg = !isTransparentColor(rawBtnFg)
-    ? normalizeHex(rawBtnFg, "#ffffff")
-    : wcagContrast("#08090a", btnBg) >= 4.5
-      ? "#08090a"
-      : "#ffffff";
+  const fallbackBtnFg =
+    wcagContrast("#ffffff", btnBg) >= wcagContrast("#08090a", btnBg) ? "#ffffff" : "#08090a";
+  const candidateBtnFg = !isTransparentColor(rawBtnFg) ? normalizeHex(rawBtnFg, fallbackBtnFg) : fallbackBtnFg;
+  const btnFg = wcagContrast(candidateBtnFg, btnBg) >= 4.5 ? candidateBtnFg : fallbackBtnFg;
 
   // Contrast-safe accent for small text pills/labels on canvas/surface
   const accentTextSafe =

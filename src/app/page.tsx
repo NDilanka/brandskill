@@ -1,6 +1,8 @@
 import Arena from "@/components/Arena";
 import Artifacts from "@/components/Artifacts";
 import AuditList from "@/components/AuditList";
+import HeroStage from "@/components/HeroStage";
+import ProofCurtain from "@/components/ProofCurtain";
 import TokensPanel from "@/components/TokensPanel";
 import benchmarkRaw from "@/data/benchmark.json";
 import type { BenchmarkRow } from "@/lib/types";
@@ -19,14 +21,15 @@ export default function HomePage() {
   const count = rows.length;
   const meanCompression = (rows.reduce((s, r) => s + r.compression_pct, 0) / count).toFixed(1);
   const meanSkill = Math.round(rows.reduce((s, r) => s + r.skill_tokens, 0) / count);
+  const meanDrift = (rows.reduce((s, r) => s + r.baseline_mean_delta_e, 0) / count).toFixed(1);
   const sanitized = rows.filter((r) => r.ink_sanitized).length;
-  const demo = rows.find((r) => r.domain === "stripe.com") ?? rows[0];
+  const maxRaw = Math.max(...rows.map((r) => r.raw_json_tokens));
   const files = 6;
 
   const pipeline = {
     layout: "bowtie",
-    motion: { pulse: "none" },
-    alt: `A domain goes through brand.retrieve, web.extractStyleguide and the font proxy into the compiler, which writes SKILL.md, DESIGN.md, DTCG tokens and a Tailwind theme.`,
+    motion: { pulse: "slow" },
+    alt: "A domain goes through brand.retrieve, web.extractStyleguide and the font proxy into the compiler, which writes SKILL.md, DESIGN.md, DTCG tokens and a Tailwind theme.",
     sources: [
       { label: "brand.retrieve", icon: "ui:database", sub: "Logos, colours" },
       { label: "extractStyleguide", icon: "ui:palette", sub: "Computed CSS" },
@@ -59,6 +62,11 @@ export default function HomePage() {
               </a>
             </div>
             <div className="nav__item">
+              <a className="nav__link" href="#proof">
+                Proof
+              </a>
+            </div>
+            <div className="nav__item">
               <a className="nav__link" href="#artifacts">
                 Files
               </a>
@@ -79,10 +87,11 @@ export default function HomePage() {
               GitHub
             </a>
             <a className="btn btn--primary" href="#arena" data-focus-domain="">
-              Compile domain
+              Try compiler
               {ARROW}
             </a>
-          </div>          <button className="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+          </div>
+          <button className="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
             <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
               <path d="M2 5h14M2 13h14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
             </svg>
@@ -95,90 +104,27 @@ export default function HomePage() {
           <div className="wrap">
             <div className="hero-text">
               <div className="hero__c">
-                <a className="pill" href="#audit">
-                  <span>{count} live presets</span>
-                  <span className="muted">See the audit</span>
+                <a className="pill" href="#proof">
+                  <span>+38.6 blinded fidelity</span>
+                  <span className="muted">See live renders</span>
                 </a>
                 <h1 id="hero-h">Design system compiler for coding agents</h1>
                 <p className="hero__lead">
-                  BrandSkill reads a live site through Context.dev and compiles its colours, fonts and spacing into SKILL.md,
-                  DTCG tokens and CSS. {count} presets average {meanCompression}% fewer tokens than raw JSON.
+                  BrandSkill reads any public site through Context.dev and compiles its real fonts, OKLCH colours and
+                  geometry into SKILL.md, DTCG tokens and CSS. {count} presets average {meanCompression}% fewer tokens
+                  and ΔE00 {meanDrift} closer to the live brand.
                 </p>
                 <div className="btn-row">
                   <a className="btn btn--primary" href="#arena" data-focus-domain="">
                     Compile domain
                     {ARROW}
                   </a>
-                  <a className="btn btn--secondary" href="#audit">
-                    Inspect presets
+                  <a className="btn btn--secondary" href="#proof">
+                    Inspect blinded eval
                   </a>
                 </div>
               </div>
-              <div
-                className="hero__window"
-                data-fx="grain-gradient"
-                data-fx-seed="31"
-                data-fx-params='{"speed":0,"grainMotion":0,"calm":0.2,"calmX":0.5,"calmY":0.4,"tint":0.6,"contrast":0.55}'
-                role="img"
-                aria-label={`The BrandSkill CLI compiling ${demo.domain}: ${demo.coverage} token groups, ${demo.display_font}, ${demo.compression_pct}% smaller than the raw JSON`}
-              >
-                <div className="ly-piece" aria-hidden="true">
-                  <div className="ui ui-panel ui-term" data-ui="terminal-run">
-                    <div className="ui-term__head">
-                      <span className="ui-dots" aria-hidden="true">
-                        <i />
-                        <i />
-                        <i />
-                      </span>
-                      <span className="ui-term__title">brandskill</span>
-                      <span className="ui-meta">node 18</span>
-                      <span className="ui-spacer" />
-                      <span className="ui-chip ui-chip--plain ui-term__branch">{demo.mode}</span>
-                    </div>
-                    <div className="ui-term__screen" data-term-screen="">
-                      <div className="ui-term__track" data-term-track="">
-                        <div className="ui-term__ln ui-term__cmd">
-                          <span className="ui-term__cwd">~/</span>
-                          <span className="ui-term__sig">$</span>
-                          <span className="ui-term__typed" data-term-cmd="">
-                            {`curl -fsSL brandskill.vercel.app/cli.js | node - ${demo.domain}`}
-                          </span>
-                        </div>
-                        <div className="ui-term__ln ui-term__meter" data-term-out="" data-term-meter="">
-                          <span className="ui-term__bar" style={{ ["--p" as string]: 1 }}>
-                            <i />
-                          </span>
-                          <span className="ui-term__count" data-term-count="">
-                            {demo.coverage.replace("/", " of ")} token groups
-                          </span>
-                        </div>
-                        <TermStep path="Display font" n={demo.display_font} t={`${demo.emitted_font_faces} faces`} />
-                        <TermStep path="Ink" n={demo.ink} t={demo.ink_sanitized ? "sanitized" : "clean"} />
-                        <TermStep path="WCAG ink" n={`${demo.wcag_ink_ratio}:1`} t={demo.wcag_ink_grade} />
-                        <TermStep path="SKILL.md" n={`${demo.skill_tokens} tokens`} t={`-${demo.compression_pct}%`} />                        <div className="ui-term__ln ui-term__sum" data-term-out="">
-                          <span className="ui-term__key">Files</span>
-                          <span className="ui-term__val">{files} written</span>
-                        </div>
-                        <div className="ui-term__ln ui-term__done" data-term-out="" data-term-done="">
-                          <span className="ui-term__ok">
-                            <svg viewBox="0 0 16 16" aria-hidden="true">
-                              <path d="m4.5 8.3 2.4 2.4 4.6-5" />
-                            </svg>
-                          </span>
-                          <b>Done</b>
-                          <span className="ui-term__dim">in {demo.latency_s.toFixed(2)}s</span>
-                        </div>
-                        <div className="ui-term__ln ui-term__cmd" data-term-next="">
-                          <span className="ui-term__cwd">~/</span>
-                          <span className="ui-term__sig">$</span>
-                          <span className="ui-term__typed" />
-                          <i className="ui-term__caret" aria-hidden="true" />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <HeroStage />
             </div>
           </div>
         </section>
@@ -191,8 +137,8 @@ export default function HomePage() {
                   Baseline against compiled tokens
                 </h2>
                 <p className="span-6 start-7">
-                  Both panes render one component with the same copy. The left takes generic Tailwind defaults of the same
-                  polarity; the right takes the compiled tokens and the site&apos;s own font files.
+                  Compare generic Tailwind defaults against live compiled Brand DNA. Switch between Split, draggable
+                  Optical Curtain, and X-Ray Token Diff across Hero, Telemetry, Pricing and the captured live site.
                 </p>
               </div>
               <Arena />
@@ -200,6 +146,21 @@ export default function HomePage() {
             <div className="group">
               <TokensPanel />
             </div>
+          </div>
+        </section>
+
+        <section className="section" id="proof" aria-labelledby="proof-h">
+          <div className="wrap">
+            <div className="grid grid--top section-split">
+              <h2 id="proof-h" className="span-5">
+                Same prompt, real agent renders
+              </h2>
+              <p className="span-6 start-7">
+                Four coding-agent runs built the same pricing brief twice: once ungrounded, once with BrandSkill
+                SKILL.md attached. Drag the curtain to inspect how typography, colour and shape lock onto the brand.
+              </p>
+            </div>
+            <ProofCurtain />
           </div>
         </section>
 
@@ -230,20 +191,33 @@ export default function HomePage() {
               <div className="section-head span-5">
                 <h2 id="moment-h">{meanCompression}% fewer tokens for the agent to read</h2>
                 <p>
-                  SKILL.md keeps the tokens, the type scale and the guardrails, and drops the rest of the raw Context.dev
-                  response. {sanitized} of {count} inks needed sanitizing for contrast.
+                  SKILL.md keeps the closed token vocabulary, live @font-face stack and anti-slop guardrails while
+                  dropping raw Context.dev JSON noise. {sanitized} of {count} inks needed automatic contrast repair.
                 </p>
               </div>
               <ul className="moment-rows span-6 start-7" aria-label="Raw JSON tokens against SKILL.md tokens">
-                {rows.map((r) => (
-                  <li key={r.domain}>
-                    <b>{r.domain}</b>
-                    <span>
-                      {fmt(r.raw_json_tokens)} to {r.skill_tokens}
-                    </span>
-                    <span className="moment-rows__pct">{r.compression_pct}%</span>
-                  </li>
-                ))}
+                {rows.map((r) => {
+                  const rawW = Math.max(12, Math.round((r.raw_json_tokens / maxRaw) * 100));
+                  const skillW = Math.max(6, Math.round((r.skill_tokens / maxRaw) * 100));
+                  return (
+                    <li key={r.domain}>
+                      <span className="moment-rows__head">
+                        <b>
+                          <i className="moment-rows__dot" style={{ backgroundColor: r.accent }} aria-hidden="true" />
+                          {r.domain}
+                        </b>
+                        <span className="moment-rows__nums">
+                          {fmt(r.raw_json_tokens)} → {fmt(r.skill_tokens)}
+                        </span>
+                        <span className="moment-rows__pct">-{r.compression_pct}%</span>
+                      </span>
+                      <span className="moment-rows__bars" aria-hidden="true">
+                        <span className="moment-rows__bar-raw" style={{ width: `${rawW}%` }} />
+                        <span className="moment-rows__bar-skill" style={{ width: `${skillW}%`, backgroundColor: r.accent }} />
+                      </span>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           </div>
@@ -256,12 +230,45 @@ export default function HomePage() {
                 The pipeline: one request, {files} files
               </h2>
               <p className="span-6 start-7">
-                The compiler calls brand.retrieve and web.extractStyleguide once, proxies the font files, then writes every
-                artifact from the same tokens.
+                The compiler calls brand.retrieve and web.extractStyleguide once, proxies the font files with CORS, runs
+                the OKLCH contrast sanitizer, and emits every file from one verified graph.
               </p>
             </div>
-            <div className="panel pipeline-panel fill">
-              <div className="dg" data-diagram={JSON.stringify(pipeline)} />
+            <div className="pipeline-grid fill">
+              <div className="panel pipeline-panel">
+                <div className="dg" data-diagram={JSON.stringify(pipeline)} />
+              </div>
+              <div className="pipeline-aside">
+                <div className="pipeline-photo">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/art/calibration-loupe.webp"
+                    alt="Color calibration swatch fan beside an anodized aluminum loupe and frosted optical glass block"
+                    width={1408}
+                    height={768}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <dl className="pipeline-specs">
+                  <div>
+                    <dt>Median compile</dt>
+                    <dd>0.49s live</dd>
+                  </div>
+                  <div>
+                    <dt>Token format</dt>
+                    <dd>W3C DTCG 2025.10</dd>
+                  </div>
+                  <div>
+                    <dt>Contrast gate</dt>
+                    <dd>WCAG 2.1 SC 1.4.3</dd>
+                  </div>
+                  <div>
+                    <dt>Font delivery</dt>
+                    <dd>7/7 proxied faces</dd>
+                  </div>
+                </dl>
+              </div>
             </div>
           </div>
         </section>
@@ -273,8 +280,8 @@ export default function HomePage() {
                 {count} domains, one compiler
               </h2>
               <p className="span-6 start-7">
-                ΔE00 measures each brand against generic Tailwind defaults of the same polarity. Select a row to load it in
-                the arena.
+                ΔE00 measures each brand against generic Tailwind defaults of the same polarity. Select any row to load
+                its live tokens, fonts and guardrails in the arena above.
               </p>
             </div>
             <AuditList rows={rows} />
@@ -288,7 +295,7 @@ export default function HomePage() {
             <div className="section-head--split">
               <div>
                 <h2 id="close-h">Compile your first domain</h2>
-                <p className="t-lead">Paste a public domain and get {files} files back.</p>
+                <p className="t-lead">Paste any public domain and get {files} agent-ready files back.</p>
               </div>
               <a className="btn btn--primary" href="#arena" data-focus-domain="">
                 Compile domain
@@ -306,13 +313,16 @@ export default function HomePage() {
                   <span className="mark" data-mark="arc" aria-hidden="true" />
                   BrandSkill
                 </a>
-                <p className="footer__lede">Compiles live sites into design files for coding agents.</p>
+                <p className="footer__lede">Compiles live sites into verified design files for coding agents.</p>
               </div>
               <div className="span-2 footer__col">
                 <h3>Product</h3>
                 <ul>
                   <li>
-                    <a href="#arena">Arena</a>
+                    <a href="#arena">Token lab</a>
+                  </li>
+                  <li>
+                    <a href="#proof">Blinded eval</a>
                   </li>
                   <li>
                     <a href="#artifacts">Artifacts</a>
@@ -364,18 +374,5 @@ export default function HomePage() {
         </div>
       </footer>
     </>
-  );
-}
-
-function TermStep({ path, n, t }: { path: string; n: string; t: string }) {
-  return (
-    <div className="ui-term__ln ui-term__log" data-term-out="" data-term-step="">
-      <svg className="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true">
-        <path d="m3.5 8.4 2.8 2.8 6.2-6.4" />
-      </svg>
-      <span className="ui-term__path">{path}</span>
-      <span className="ui-term__n">{n}</span>
-      <span className="ui-term__t">{t}</span>
-    </div>
   );
 }

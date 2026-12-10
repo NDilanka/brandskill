@@ -9,19 +9,21 @@ export type Mode = "auto" | "dark" | "light";
 export const PRESETS = presetsRaw as unknown as Record<string, CompiledBundle>;
 
 export const PRESET_ORDER = [
-  "linear.app",
-  "stripe.com",
   "anthropic.com",
-  "vercel.com",
-  "raycast.com",
+  "linear.app",
   "supabase.com",
+  "raycast.com",
+  "vercel.com",
+  "stripe.com",
   "context.dev",
 ].filter((d) => PRESETS[d]);
 
-const INITIAL_DOMAIN = PRESETS["stripe.com"] ? "stripe.com" : PRESET_ORDER[0];
+const INITIAL_DOMAIN = PRESETS["anthropic.com"] ? "anthropic.com" : PRESET_ORDER[0];
 
 export interface BrandState {
   bundle: CompiledBundle;
+  customBundles: Record<string, CompiledBundle>;
+  customOrder: string[];
   domainInput: string;
   mode: Mode;
   loading: boolean;
@@ -31,11 +33,13 @@ export interface BrandState {
 
 let state: BrandState = {
   bundle: { ...PRESETS[INITIAL_DOMAIN], cache_status: "PRESET" },
+  customBundles: {},
+  customOrder: [],
   domainInput: INITIAL_DOMAIN,
   mode: "auto",
   loading: false,
   error: null,
-  status: `Showing the ${INITIAL_DOMAIN} preset.`,
+  status: `Showing the ${INITIAL_DOMAIN} preset (${PRESETS[INITIAL_DOMAIN]?.audit.mode ?? "light"}).`,
 };
 
 const listeners = new Set<() => void>();
@@ -70,7 +74,7 @@ export async function compile(targetDomain?: string, targetMode?: Mode, opts: { 
   const raw = (targetDomain ?? state.domainInput).trim();
   const mode = targetMode ?? state.mode;
   if (!raw) {
-    setState({ error: "Type a domain first, for example stripe.com.", status: "Type a domain first, for example stripe.com." });
+    setState({ error: "Type a domain first, for example anthropic.com.", status: "Type a domain first, for example anthropic.com." });
     return;
   }
   const clean = normalizeDomain(raw);
@@ -81,6 +85,15 @@ export async function compile(targetDomain?: string, targetMode?: Mode, opts: { 
     setState({
       bundle: { ...preset, cache_status: "PRESET" },
       status: `Loaded the ${clean} preset (${preset.audit.mode}).`,
+    });
+    return;
+  }
+
+  const cachedCustom = state.customBundles[clean];
+  if (!opts.network && cachedCustom && (mode === "auto" || cachedCustom.audit.mode === mode)) {
+    setState({
+      bundle: cachedCustom,
+      status: `Loaded compiled ${clean} (${cachedCustom.audit.mode}).`,
     });
     return;
   }
@@ -105,8 +118,15 @@ export async function compile(targetDomain?: string, targetMode?: Mode, opts: { 
     const bundle = data as CompiledBundle;
     const a = bundle.audit;
     const note = a.mode_enforced_by_site ? ` The site serves ${a.mode} mode only.` : "";
+    const isCustom = !PRESET_ORDER.includes(a.domain);
+    const nextCustomBundles = isCustom ? { ...state.customBundles, [a.domain]: bundle } : state.customBundles;
+    const nextCustomOrder = isCustom
+      ? [a.domain, ...state.customOrder.filter((d) => d !== a.domain)]
+      : state.customOrder;
     setState({
       bundle,
+      customBundles: nextCustomBundles,
+      customOrder: nextCustomOrder,
       loading: false,
       status: `Compiled ${a.domain} (${a.mode}) in ${a.extract_latency_sec.toFixed(2)}s.${note}`,
     });

@@ -15,11 +15,6 @@ const FILES: Array<{ key: FileKey; name: string; icon: string; field: "skill_md"
   { key: "tailwind", name: "tailwind-theme.css", icon: "/assets/icons/tailwindcss.svg", field: "tailwind_theme_css" },
 ];
 
-/**
- * The code view shows as many whole lines as its box holds, never a line cut by the edge or a scroller:
- * the full file is one click away through Copy and Download. Lines are measured on a detached clone so
- * React keeps owning the rendered text node.
- */
 function useFitLines(content: string) {
   const preRef = useRef<HTMLPreElement>(null);
   const lines = useMemo(() => content.split("\n"), [content]);
@@ -52,7 +47,7 @@ function useFitLines(content: string) {
       pre.parentElement.appendChild(probe);
       const fits = (n: number) => {
         code.textContent = lines.slice(0, n).join("\n");
-        return probe.scrollHeight <= room;
+        return probe.scrollHeight <= room - 4;
       };
       let n = lines.length;
       if (!fits(n)) {
@@ -84,7 +79,7 @@ function useFitLines(content: string) {
     };
   }, [lines]);
 
-  return { preRef, shown: Math.min(shown, lines.length), total: lines.length, text: lines.slice(0, shown).join("\n") };
+  return { preRef, shown: Math.min(shown, lines.length), total: lines.length, lines: lines.slice(0, shown) };
 }
 
 export default function Artifacts() {
@@ -96,6 +91,7 @@ export default function Artifacts() {
   const content = bundle[active.field];
   const cli = cliCommand(bundle, mode);
   const fit = useFitLines(content);
+  const estTokens = Math.max(1, Math.round(content.length / 4));
 
   const onKey = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
     const d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
@@ -129,7 +125,8 @@ export default function Artifacts() {
       </div>
       <div className="artifacts__meta">
         <span>
-          {bundle.audit.domain} / <b>{active.name}</b> · {fit.shown < fit.total ? `${fit.shown} of ${fit.total} lines` : `${fit.total} lines`}
+          {bundle.audit.domain} / <b>{active.name}</b> · ~{estTokens.toLocaleString("en-US")} tokens ·{" "}
+          {fit.shown < fit.total ? `${fit.shown} of ${fit.total} lines` : `${fit.total} lines`}
         </span>
         <span className="artifacts__actions">
           <button type="button" className="btn btn--secondary" onClick={() => copy("file", content)}>
@@ -151,7 +148,16 @@ export default function Artifacts() {
         >
           {tab === f.key ? (
             <pre className="artifacts__code" ref={fit.preRef}>
-              <code>{fit.text}</code>
+              <code>
+                {fit.lines.map((line, idx) => (
+                  <span key={idx} className="artifacts__ln">
+                    <i className="artifacts__ln-no" aria-hidden="true">
+                      {String(idx + 1).padStart(2, "0")}
+                    </i>
+                    <span>{line || " "}</span>
+                  </span>
+                ))}
+              </code>
             </pre>
           ) : null}
         </div>
