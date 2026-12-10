@@ -3,7 +3,8 @@
 //   node bench/fidelity.mjs profile <url> <out.json> [--shot out.png]
 //   node bench/fidelity.mjs compare <ref.json> <page.json>
 import { spawn } from 'node:child_process';
-import { writeFileSync, readFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, readFileSync, mkdirSync, realpathSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 
@@ -224,7 +225,15 @@ export function explain(ref, page, res) {
   return lines;
 }
 
-const isMain = (() => { try { return process.argv[1] && import.meta.url === new URL('file:///' + resolve(process.argv[1]).replace(/\\/g, '/')).href; } catch { return false; } })();
+// Compare real paths: on Windows argv[1] can be an 8.3 short path (C:\Users\ASUS~1\...) while
+// import.meta.url is the long form, and a plain string compare silently skips the CLI.
+const isMain = (() => {
+  if (process.env.BRANDSKILL_GATE_MAIN === '1') return true;
+  try {
+    const a = realpathSync.native(process.argv[1]); const b = realpathSync.native(fileURLToPath(import.meta.url));
+    return process.platform === 'win32' ? a.toLowerCase() === b.toLowerCase() : a === b;
+  } catch { return false; }
+})();
 if (isMain) {
   const [cmd, a, b2, ...rest] = process.argv.slice(2);
   if (cmd === 'gate' || (cmd && /^https?:|^file:/.test(cmd))) {

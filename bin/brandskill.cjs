@@ -34,7 +34,10 @@ const DEFAULT_API = "https://brandskill.vercel.app";
       gatePath = path.join(os.tmpdir(), "brandskill-gate.mjs");
       fs.writeFileSync(gatePath, await res.text());
     }
-    const run = spawnSync(process.execPath, [gatePath, ...process.argv.slice(3)], { stdio: "inherit" });
+    const run = spawnSync(process.execPath, [gatePath, ...process.argv.slice(3)], {
+      stdio: "inherit",
+      env: { ...process.env, BRANDSKILL_GATE_MAIN: "1" },
+    });
     process.exit(run.status ?? 2);
   }
 
