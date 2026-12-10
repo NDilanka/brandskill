@@ -12,14 +12,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: "BrandSkill — URL to Agent Design System Compiler (Powered by Context.dev)",
     description:
-      "Stop getting generic purple AI slop. Compile any live domain into a 550-token SKILL.md, W3C DTCG JSON, and real @font-face CSS in 2 seconds.",
+      "Compile any live domain into W3C DTCG 2025.10 tokens, real extracted @font-face CSS, WCAG 2.1 audits, and a compact Agent SKILL.md.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "BrandSkill — URL to Agent SKILL.md Compiler",
     description:
-      "Compile any live website into W3C DTCG 2025.10 tokens + anti-slop SKILL.md via Context.dev. Empirically cuts perceptual drift from dE00=42 -> 0.0.",
+      "Compile any live domain into W3C DTCG 2025.10 tokens, real @font-face CSS, and negative anti-slop SKILL.md guardrails via Context.dev.",
   },
 };
 

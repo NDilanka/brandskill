@@ -1,36 +1,43 @@
 # BrandSkill — URL to Grounded Agent Design System Compiler
 
-> Compile any live domain into a **W3C DTCG 2025.10** token IR, **CSS Color 4 OKLCH** palette, **WCAG 2.1 SC 1.4.3** contrast audit, real extracted `@font-face` CSS, Tailwind v4 `@theme`, and an `agentskills.io`-compliant **`SKILL.md`** with negative anti-slop guardrails — powered by **[Context.dev](https://context.dev)**.
+> Live Web Arena: **https://brandskill.vercel.app**
+> Powered by **[Context.dev](https://context.dev)** (`brand.retrieve` + `web.extractStyleguide`)
 
-## Quick Start (CLI — Works in Claude Code, Cursor, Antigravity, Droid)
+BrandSkill extracts live computed design systems from any public domain—including real `.woff2`/`.ttf` font faces, computed button/card geometry, spacing scales, and shadows—and compiles them from a single canonical TypeScript compiler into:
+
+- `SKILL.md` — `agentskills.io`-compliant skill (~529 est. tokens) with a closed token vocabulary and auto-derived negative anti-slop guardrails
+- `DESIGN.md` — Human + agent specification with exact **WCAG 2.1 SC 1.4.3** contrast ratios & grades
+- `tokens.dtcg.json` — **W3C Design Tokens Format Module 2025.10** structured JSON IR
+- `tokens.css` — CSS custom properties + sanitized `@font-face` declarations
+- `tailwind-theme.css` — Drop-in Tailwind CSS v4 `@theme` block
+- `audit.json` — Polarity-matched CIEDE2000 drift, token coverage, OKLCH audit, and compression telemetry
+
+## Zero-Dependency 1-Second CLI (Node 18+)
+
+No `npm install` needed—stream directly from the deployed edge script:
 
 ```bash
-npx github:NDilanka/brandskill stripe.com
-npx github:NDilanka/brandskill linear.app --mode dark
-npx github:NDilanka/brandskill anthropic.com --out .claude/skills
+curl -fsSL https://brandskill.vercel.app/cli.mjs | node - stripe.com
+curl -fsSL https://brandskill.vercel.app/cli.mjs | node - linear.app --mode dark --out .claude/skills
 ```
 
-Generates 6 deterministic artifacts inside `.claude/skills/<brand>-design-system/`:
-- `SKILL.md` — Closed token vocabulary + negative anti-slop guardrails (~550 tokens)
-- `DESIGN.md` — Full human + agent spec with WCAG 2.1 luminance contrast ratios
-- `tokens.dtcg.json` — Strict W3C Design Tokens Format Module 2025.10 IR
-- `tokens.css` — CSS custom properties + real extracted `.woff2`/`.ttf` `@font-face` rules
-- `tailwind-theme.css` — Drop-in Tailwind CSS v4 `@theme`
-- `audit.json` — CIEDE2000 ($\Delta E_{00}$) drift metrics, OKLCH stats, and context compression ratio
+Or run locally from this repo:
 
-## Live Empirical Benchmark (7 Production Domains · Dec 10, 2026)
+```bash
+node bin/brandskill.mjs anthropic.com --out .claude/skills
+```
 
-| Domain | Mode | Display Font | Context.dev Latency | Perceptual Drift $\Delta E_{00}$ (AI Slop → Skill) | Raw HTML → `SKILL.md` Tokens | Context Compression |
-|---|---|---|---:|---:|---:|---:|
-| `linear.app` | dark | `Inter Variable` | 2.90s | `14.2 → 0.0` | `257,966 → 644` | **99.75%** |
-| `stripe.com` | light | `sohne-var` | 3.10s | `54.8 → 0.0` | `167,254 → 568` | **99.66%** |
-| `vercel.com` | dark | `GeistSans` | 1.42s | `23.9 → 0.0` | `154,133 → 576` | **99.63%** |
-| `anthropic.com` | light | `anthropicSerif` | 3.63s | `68.7 → 0.0` | `48,839 → 619` | **98.73%** |
-| `raycast.com` | dark | `Inter` | 8.92s | `21.9 → 0.0` | `157,410 → 551` | **99.65%** |
-| `supabase.com` | dark | `Manrope` | 2.09s | `24.6 → 0.0` | `338,976 → 514` | **99.85%** |
-| `context.dev` | dark | `rethinkSans` | 3.10s | `63.3 → 0.0` | `329,026 → 709` | **99.78%** |
+## Live 7-Domain Extraction Audit (Dec 10, 2026)
 
-*Empirical edge case caught & repaired:* On `stripe.com`, computed style extraction captured hyper-saturated link blue (`#000eff`, OKLCH chroma `C > 0.14`) as text ink; BrandSkill's **OKLCH Chroma Ink Sanitizer** automatically detected the anomaly and repaired primary body ink to `#0a2540`.
+| Domain | Mode | Display Font | Latency | Baseline ΔE₀₀ (Polarity-Matched) | Token Coverage | Raw JSON → `SKILL.md` Tokens | Ink/Bg WCAG | OKLCH Sanitizer |
+|---|---|---|---:|---:|---:|---:|---:|---|
+| `linear.app` | dark | `Inter Variable` (8 faces) | 8.09s | `14.2` (dark) | 8/8 | `5,347 → 588` (**89%**) | 18.73:1 (AAA) | Clean |
+| `stripe.com` | light | `sohne-var` (2 faces) | 4.60s | `2.5` (light) | 8/8 | `2,194 → 511` (**76.7%**) | 17.37:1 (AAA) | Repaired `#000eff` → `#061b31` |
+| `anthropic.com` | light | `anthropicSerif` (6 faces) | 5.22s | `21.0` (light) | 8/8 | `2,281 → 551` (**75.9%**) | 17.5:1 (AAA) | Clean |
+| `vercel.com` | dark | `GeistSans` (6 faces) | 0.91s | `23.9` (dark) | 8/8 | `3,370 → 528` (**84.3%**) | 17.94:1 (AAA) | Clean |
+| `raycast.com` | dark | `Inter` (5 faces) | 0.98s | `21.9` (dark) | 8/8 | `3,704 → 500` (**86.5%**) | 20.04:1 (AAA) | Clean |
+| `supabase.com` | dark | `Manrope` (12 faces) | 1.17s | `24.6` (dark) | 8/8 | `6,096 → 472` (**92.3%**) | 15.99:1 (AAA) | Clean |
+| `context.dev` | light | `rethinkSans` (2 faces) | 0.68s | `15.7` (light) | 8/8 | `2,284 → 556` (**75.6%**) | 21:1 (AAA) | Clean |
 
 ## Local Development
 

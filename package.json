@@ -1,8 +1,11 @@
 {
   "name": "brandskill",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": false,
   "description": "Compile any live website's computed Brand DNA, W3C DTCG 2025.10 tokens, OKLCH palette, WCAG 2.1 audit, and negative anti-slop SKILL.md via Context.dev.",
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "bin": {
     "brandskill": "./bin/brandskill.mjs"
   },
@@ -13,7 +16,7 @@
   },
   "dependencies": {
     "@vercel/functions": "^3.9.0",
-    "context.dev": "latest",
+    "context.dev": "^3.32.0",
     "lucide-react": "^0.511.0",
     "next": "^15.3.2",
     "react": "^19.1.0",
