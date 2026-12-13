@@ -1,0 +1,26 @@
+{
+  "name": "brandskill",
+  "displayName": "BrandSkill",
+  "version": "2.1.0",
+  "description": "Compile any live website's computed Brand DNA, W3C DTCG tokens, OKLCH palette, WCAG 2.1 audit, and anti-slop SKILL.md via Context.dev. Ships MCP tools (brandskill_extract, brandskill_generate, brandskill_inspect) plus the agentskills.io SKILL.md workflow.",
+  "author": {
+    "name": "NDilanka",
+    "url": "https://github.com/NDilanka"
+  },
+  "homepage": "https://brandskill.vercel.app",
+  "repository": "https://github.com/NDilanka/brandskill",
+  "license": "MIT",
+  "keywords": [
+    "brand",
+    "design-system",
+    "design-tokens",
+    "dtcg",
+    "oklch",
+    "wcag",
+    "mcp",
+    "skill",
+    "context-dev"
+  ],
+  "skills": "./skills",
+  "mcpServers": "./.mcp.json"
+}

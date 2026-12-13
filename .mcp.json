@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "brandskill": {
+      "command": "node",
+      "args": ["./bin/brandskill-mcp.cjs"],
+      "env": {
+        "CONTEXT_API_KEY": "${CONTEXT_API_KEY}"
+      }
+    }
+  }
+}

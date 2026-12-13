@@ -1,0 +1,444 @@
+{
+  "$comment": "Offline raw Context.dev API fixtures for BrandSkill. Each entry mimics the exact envelopes returned by client.brand.retrieve({ domain, type: 'by_domain' }) and client.web.extractStyleguide({ domain, colorScheme }), so passing brandPayload/styleguidePayload into compileBrandSkill() in src/lib/compiler.ts reproduces rich 8/8-coverage bundles with zero network calls. Values mirror the captured live payloads behind src/data/presets.json (bench/out/raw/linear.app.json for linear.app).",
+  "fixtures": {
+    "linear.app": {
+      "domain": "linear.app",
+      "requestedMode": "dark",
+      "brandPayload": {
+        "status": "ok",
+        "brand": {
+          "domain": "linear.app",
+          "title": "Linear",
+          "description": "Linear is a product development system for teams and AI agents. It brings customer feedback, planning, specifications, issues, projects, code, and reviews together in one shared workspace. Teams use Linear to organize product work, coordinate software development, start and manage coding-agent work, and review changes against their original intent.",
+          "slogan": "Where your team plans, builds, and reviews software.",
+          "colors": [
+            { "hex": "#7170ff", "name": "Stargate Shimmer", "source": "site" },
+            { "hex": "#000000", "name": "Black", "source": "site" },
+            { "hex": "#8c9494", "name": "Millennium Silver", "source": "logo" },
+            { "hex": "#202022", "name": "Lead", "source": "logo" },
+            { "hex": "#d7d7d7", "name": "Cape Hope", "source": "logo" }
+          ],
+          "logos": [
+            {
+              "url": "https://media.brand.dev/a316745e-1eaa-4d4f-a072-528b8fca9452.svg",
+              "mode": "light",
+              "colors": [{ "hex": "#040404", "name": "Armor Wash" }],
+              "resolution": { "width": 88, "height": 22, "aspect_ratio": 4 },
+              "type": "logo"
+            },
+            {
+              "url": "https://media.brand.dev/d4918f82-1885-421f-b5cb-512cf5c6cb1d.png",
+              "mode": "has_opaque_background",
+              "colors": [
+                { "hex": "#8c9494", "name": "Millennium Silver" },
+                { "hex": "#202022", "name": "Lead" },
+                { "hex": "#d7d7d7", "name": "Cape Hope" }
+              ],
+              "resolution": { "width": 180, "height": 180, "aspect_ratio": 1 },
+              "type": "icon"
+            },
+            {
+              "url": "https://media.brand.dev/c0a97f9a-d342-4c6d-a9ef-eede60d1ce31.png",
+              "mode": "dark",
+              "colors": [
+                { "hex": "#7c7c7c", "name": "Namara Grey" },
+                { "hex": "#090909", "name": "Badab Black Wash" },
+                { "hex": "#c6c6c6", "name": "Silver Polish" }
+              ],
+              "resolution": { "width": 144, "height": 144, "aspect_ratio": 1 },
+              "type": "icon"
+            }
+          ],
+          "backdrops": [
+            {
+              "url": "https://media.brand.dev/581ec3fd-02ab-44f4-9f83-6ab40fdba527.jpg",
+              "colors": [
+                { "hex": "#555a64", "name": "Turbulence" },
+                { "hex": "#44484a", "name": "Little Black Dress" }
+              ],
+              "resolution": { "width": 1000, "height": 333, "aspect_ratio": 3 }
+            }
+          ],
+          "address": {
+            "city": "San Francisco",
+            "country": "United States",
+            "country_code": "US",
+            "state_province": "California",
+            "state_code": "CA",
+            "postal_code": "94103"
+          },
+          "socials": [
+            { "type": "x", "url": "https://x.com/linear" },
+            { "type": "github", "url": "https://github.com/linear" }
+          ],
+          "employees": { "range": "51 to 200" },
+          "email": null,
+          "is_nsfw": false,
+          "primary_language": "english"
+        },
+        "code": 200,
+        "cache_metadata": { "status": "hit", "age_ms": 46610671 },
+        "key_metadata": { "credits_consumed": 10, "credits_remaining": 100176 },
+        "request_id": "e71bf9cb-e984-4654-b7ad-b500c47eabf8"
+      },
+      "styleguidePayload": {
+        "status": "ok",
+        "finalDOMState": "loaded",
+        "domain": "linear.app",
+        "styleguide": {
+          "mode": "dark",
+          "colors": {
+            "background": "#08090a",
+            "text": "#f7f8f8",
+            "accent": "#7170ff"
+          },
+          "typography": {
+            "headings": {
+              "h1": {
+                "fontFamily": "Inter Variable",
+                "fontSize": "72px",
+                "fontWeight": 510,
+                "lineHeight": "86px",
+                "letterSpacing": "-1.408px",
+                "fontFallbacks": ["Inter Variable", "SF Pro Display", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Open Sans", "Helvetica Neue", "sans-serif"]
+              },
+              "h2": {
+                "fontFamily": "Inter Variable",
+                "fontSize": "49px",
+                "fontWeight": 510,
+                "lineHeight": "72px",
+                "letterSpacing": "-1.584px",
+                "fontFallbacks": ["Inter Variable", "SF Pro Display", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Open Sans", "Helvetica Neue", "sans-serif"]
+              },
+              "h3": {
+                "fontFamily": "Inter Variable",
+                "fontSize": "34px",
+                "fontWeight": 510,
+                "lineHeight": "41px",
+                "letterSpacing": "-0.24px",
+                "fontFallbacks": ["Inter Variable", "SF Pro Display", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Open Sans", "Helvetica Neue", "sans-serif"]
+              },
+              "h4": {
+                "fontFamily": "Inter Variable",
+                "fontSize": "23px",
+                "fontWeight": 510,
+                "lineHeight": "28px",
+                "letterSpacing": "0px",
+                "fontFallbacks": ["Inter Variable", "SF Pro Display", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Open Sans", "Helvetica Neue", "sans-serif"]
+              }
+            },
+            "p": {
+              "fontFamily": "Inter Variable",
+              "fontSize": "15px",
+              "fontWeight": 400,
+              "lineHeight": "24px",
+              "letterSpacing": "-0.16px",
+              "fontFallbacks": ["Inter Variable", "SF Pro Display", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Open Sans", "Helvetica Neue", "sans-serif"]
+            }
+          },
+          "elementSpacing": { "xs": "8px", "sm": "20px", "md": "36px", "lg": "48px", "xl": "78px" },
+          "shadows": {
+            "sm": "rgba(0, 0, 0, 0.4) 0px 1px 0px 0px",
+            "md": "none",
+            "lg": "none",
+            "xl": "none",
+            "inner": "rgba(255, 255, 255, 0.08) 0px 0px 0px 0.5px inset"
+          },
+          "components": {
+            "button": {
+              "primary": {
+                "backgroundColor": "#e5e5e6",
+                "color": "#08090a",
+                "borderColor": "#e5e5e6",
+                "borderRadius": "9999px",
+                "borderWidth": "1px",
+                "borderStyle": "solid",
+                "padding": "14px 20px",
+                "fontSize": "16px",
+                "fontWeight": 510,
+                "minWidth": "127px",
+                "minHeight": "44px",
+                "textDecoration": "none",
+                "boxShadow": "rgba(0, 0, 0, 0.01) 0px 5px 2px 0px, rgba(0, 0, 0, 0.04) 0px 3px 2px 0px, rgba(0, 0, 0, 0.07) 0px 1px 1px 0px, rgba(0, 0, 0, 0.08) 0px 0px 1px 0px",
+                "fontFamily": "Inter Variable",
+                "fontFallbacks": ["Inter Variable", "SF Pro Display", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Open Sans", "Helvetica Neue", "sans-serif"]
+              },
+              "secondary": {
+                "backgroundColor": "#141516",
+                "color": "#f7f8f8",
+                "borderColor": "#f7f8f8",
+                "borderRadius": "9999px",
+                "borderWidth": "0px",
+                "borderStyle": "none",
+                "padding": "14px 20px",
+                "fontSize": "16px",
+                "fontWeight": 510,
+                "minWidth": "127px",
+                "minHeight": "44px",
+                "textDecoration": "none",
+                "boxShadow": "rgba(255, 255, 255, 0.03) 0px 0px 0px 1px inset, rgba(255, 255, 255, 0.04) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.6) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 4px 0px",
+                "fontFamily": "Inter Variable",
+                "fontFallbacks": ["Inter Variable", "SF Pro Display", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Open Sans", "Helvetica Neue", "sans-serif"]
+              }
+            },
+            "card": {
+              "backgroundColor": "#0f1011",
+              "borderColor": "#ffffff14",
+              "borderRadius": "9px",
+              "borderWidth": "1px",
+              "borderStyle": "solid",
+              "padding": "12px 16px 16px",
+              "boxShadow": "rgba(0, 0, 0, 0.2) 0px 0px 0px 1px",
+              "textColor": "#f7f8f8"
+            }
+          },
+          "fontLinks": {
+            "Inter Variable": {
+              "type": "custom",
+              "displayName": "Inter Variable",
+              "files": {
+                "400": "https://media.brand.dev/fonts/693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3.woff2",
+                "510": "https://media.brand.dev/fonts/693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3.woff2",
+                "700": "https://media.brand.dev/fonts/693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3.woff2"
+              },
+              "faces": [
+                {
+                  "url": "https://media.brand.dev/fonts/693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3.woff2",
+                  "style": "normal",
+                  "weight": "100 900"
+                },
+                {
+                  "url": "https://media.brand.dev/fonts/e564f652916db6c139570fefb9524a77c4d48f30c92928de9db19b6b5c7a262a.woff2",
+                  "style": "italic",
+                  "weight": "100 900"
+                }
+              ]
+            },
+            "Berkeley Mono": {
+              "type": "custom",
+              "displayName": "Berkeley Mono",
+              "files": {
+                "400": "https://media.brand.dev/fonts/8fdf6ce1312d8a4230f30d90e7758500d6574311bce306ff1433e90f5ba0c094.woff2"
+              },
+              "faces": [
+                {
+                  "url": "https://media.brand.dev/fonts/8fdf6ce1312d8a4230f30d90e7758500d6574311bce306ff1433e90f5ba0c094.woff2",
+                  "style": "normal",
+                  "weight": "100 900"
+                }
+              ]
+            },
+            "Roboto": {
+              "type": "google",
+              "displayName": "Roboto",
+              "faces": [
+                { "url": "https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuaabWmTggvWl0Qn.ttf", "style": "normal", "weight": "300" },
+                { "url": "https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWubEbWmTggvWl0Qn.ttf", "style": "normal", "weight": "400" },
+                { "url": "https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuYaammTggvWl0Qn.ttf", "style": "normal", "weight": "500" },
+                { "url": "https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuYjammTggvWl0Qn.ttf", "style": "normal", "weight": "600" },
+                { "url": "https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuYjammTggvWl0Qn.ttf", "style": "normal", "weight": "700" }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "context.dev": {
+      "domain": "context.dev",
+      "requestedMode": "light",
+      "brandPayload": {
+        "status": "ok",
+        "brand": {
+          "domain": "context.dev",
+          "title": "Context",
+          "description": "Context.dev provides web search, scraping, crawling, and data retrieval infrastructure for AI products and agents. Its APIs and MCP server let developers search the live web, extract pages as clean Markdown, discover brand and styleguide data, and ground agents in fresh, structured information.",
+          "slogan": "Powering agents and products with the world's data.",
+          "colors": [
+            { "hex": "#2563eb", "name": "Azul", "source": "site" },
+            { "hex": "#ffffff", "name": "White", "source": "site" },
+            { "hex": "#8cacf4", "name": "Kitten’s Eye", "source": "logo" },
+            { "hex": "#040404", "name": "Armor Wash", "source": "logo" }
+          ],
+          "logos": [
+            {
+              "url": "https://media.brand.dev/22332d9a-46c5-4262-8734-9afe07883d4f.svg",
+              "mode": "light",
+              "colors": [
+                { "hex": "#040404", "name": "Armor Wash" },
+                { "hex": "#2563eb", "name": "Azul" }
+              ],
+              "resolution": { "width": 120, "height": 24, "aspect_ratio": 5 },
+              "type": "logo"
+            },
+            {
+              "url": "https://media.brand.dev/9b1c4d2e-7a3f-4e21-8c5d-2f6a0b1e9d44.png",
+              "mode": "has_opaque_background",
+              "colors": [
+                { "hex": "#2563eb", "name": "Azul" },
+                { "hex": "#ffffff", "name": "White" }
+              ],
+              "resolution": { "width": 180, "height": 180, "aspect_ratio": 1 },
+              "type": "icon"
+            }
+          ],
+          "socials": [
+            { "type": "x", "url": "https://x.com/context_dev" },
+            { "type": "github", "url": "https://github.com/contextdotdev" }
+          ],
+          "employees": { "range": "11 to 50" },
+          "email": null,
+          "is_nsfw": false,
+          "primary_language": "english"
+        },
+        "code": 200,
+        "cache_metadata": { "status": "hit", "age_ms": 86400000 },
+        "key_metadata": { "credits_consumed": 10, "credits_remaining": 100176 },
+        "request_id": "b2f8c1a4-5d6e-4f70-9a1b-3c4d5e6f7081"
+      },
+      "styleguidePayload": {
+        "status": "ok",
+        "finalDOMState": "loaded",
+        "domain": "context.dev",
+        "styleguide": {
+          "mode": "light",
+          "colors": {
+            "background": "#ffffff",
+            "text": "#000000",
+            "accent": "#2563eb"
+          },
+          "typography": {
+            "headings": {
+              "h1": {
+                "fontFamily": "rethinkSans",
+                "fontSize": "56px",
+                "fontWeight": 400,
+                "lineHeight": "60.48px",
+                "letterSpacing": "-1.96px",
+                "fontFallbacks": ["rethinkSans", "system-ui", "-apple-system", "Segoe UI", "sans-serif"]
+              },
+              "h2": {
+                "fontFamily": "rethinkSans",
+                "fontSize": "40px",
+                "fontWeight": 400,
+                "lineHeight": "44px",
+                "letterSpacing": "-1.2px",
+                "fontFallbacks": ["rethinkSans", "system-ui", "-apple-system", "Segoe UI", "sans-serif"]
+              },
+              "h3": {
+                "fontFamily": "rethinkSans",
+                "fontSize": "28px",
+                "fontWeight": 500,
+                "lineHeight": "34px",
+                "letterSpacing": "-0.56px",
+                "fontFallbacks": ["rethinkSans", "system-ui", "-apple-system", "Segoe UI", "sans-serif"]
+              },
+              "h4": {
+                "fontFamily": "rethinkSans",
+                "fontSize": "20px",
+                "fontWeight": 500,
+                "lineHeight": "26px",
+                "letterSpacing": "0px",
+                "fontFallbacks": ["rethinkSans", "system-ui", "-apple-system", "Segoe UI", "sans-serif"]
+              }
+            },
+            "p": {
+              "fontFamily": "rethinkSans",
+              "fontSize": "16.2px",
+              "fontWeight": 400,
+              "lineHeight": "26.33px",
+              "letterSpacing": "0px",
+              "fontFallbacks": ["rethinkSans", "system-ui", "-apple-system", "Segoe UI", "sans-serif"]
+            }
+          },
+          "elementSpacing": { "xs": "2px", "sm": "10px", "md": "22px", "lg": "36px", "xl": "58px" },
+          "shadows": {
+            "sm": "oklab(0 0 0 / 0.08) 0px 0px 0px 1px",
+            "md": "none",
+            "lg": "none",
+            "xl": "none",
+            "inner": "color(display-p3 0.1608 0.1608 0.1608 / 0.06) 0px 3.6px 7.2px 0px, color(display-p3 0.1608 0.1608 0.1608 / 0.04) 0px 1.8px 3.6px 0px, color(display-p3 0.1608 0.1608 0.1608 / 0.04) 0px 0.9px 1.8px 0px, color(display-p3 0.1608 0.1608 0.1608 / 0.08) 0px 0px 0px 0.9px, color(display-p3 0.1608 0.1608 0.1608 / 0.08) 0px -0.45px 0.45px 0px inset"
+          },
+          "components": {
+            "button": {
+              "primary": {
+                "backgroundColor": "#ffffff",
+                "color": "#2563eb",
+                "borderColor": "#2563eb",
+                "borderRadius": "9999px",
+                "borderWidth": "1px",
+                "borderStyle": "solid",
+                "padding": "10.8px 18px",
+                "fontSize": "16.2px",
+                "fontWeight": 400,
+                "minWidth": "120px",
+                "minHeight": "44px",
+                "textDecoration": "none",
+                "boxShadow": "none",
+                "fontFamily": "rethinkSans",
+                "fontFallbacks": ["rethinkSans", "system-ui", "-apple-system", "Segoe UI", "sans-serif"]
+              },
+              "secondary": {
+                "backgroundColor": "rgba(0, 0, 0, 0.04)",
+                "color": "#000000",
+                "borderColor": "rgba(0, 0, 0, 0.08)",
+                "borderRadius": "9999px",
+                "borderWidth": "1px",
+                "borderStyle": "solid",
+                "padding": "10.8px 18px",
+                "fontSize": "16.2px",
+                "fontWeight": 400,
+                "minWidth": "120px",
+                "minHeight": "44px",
+                "textDecoration": "none",
+                "boxShadow": "none",
+                "fontFamily": "rethinkSans",
+                "fontFallbacks": ["rethinkSans", "system-ui", "-apple-system", "Segoe UI", "sans-serif"]
+              }
+            },
+            "card": {
+              "backgroundColor": "#ffffff",
+              "borderColor": "#e6e6e6",
+              "borderRadius": "7.2px",
+              "borderWidth": "1px",
+              "borderStyle": "solid",
+              "padding": "28.8px",
+              "boxShadow": "oklab(0 0 0 / 0.08) 0px 0px 0px 1px",
+              "textColor": "#000000"
+            }
+          },
+          "fontLinks": {
+            "rethinkSans": {
+              "type": "custom",
+              "displayName": "rethinkSans",
+              "files": {
+                "400": "https://media.brand.dev/fonts/5239013b59abd712f67f27baaf105617590d07574435374ce7751cd08adce1e6.woff2",
+                "800": "https://media.brand.dev/fonts/5239013b59abd712f67f27baaf105617590d07574435374ce7751cd08adce1e6.woff2"
+              },
+              "faces": [
+                {
+                  "url": "https://media.brand.dev/fonts/5239013b59abd712f67f27baaf105617590d07574435374ce7751cd08adce1e6.woff2",
+                  "style": "normal",
+                  "weight": "400 800"
+                }
+              ]
+            },
+            "Doto": {
+              "type": "custom",
+              "displayName": "Doto",
+              "files": {
+                "400": "https://media.brand.dev/fonts/fca04d45068838ea4d8de4ef51ce887f73c82a0f67aad1c27391deaf51fea2ba.woff2"
+              },
+              "faces": [
+                {
+                  "url": "https://media.brand.dev/fonts/fca04d45068838ea4d8de4ef51ce887f73c82a0f67aad1c27391deaf51fea2ba.woff2",
+                  "style": "normal",
+                  "weight": "100 900"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

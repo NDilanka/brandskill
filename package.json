@@ -7,12 +7,14 @@
     "node": ">=18.0.0"
   },
   "bin": {
-    "brandskill": "./bin/brandskill.cjs"
+    "brandskill": "./bin/brandskill.cjs",
+    "brandskill-mcp": "./bin/brandskill-mcp.cjs"
   },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "test:plugin": "node --test tests/plugin.test.mjs"
   },
   "dependencies": {
     "@vercel/functions": "^3.9.0",
